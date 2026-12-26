@@ -3,12 +3,13 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 interface UseInactivityTimerOptions {
   enabled: boolean
   overlayTimeoutMs?: number
+  /** Infinity where there is nothing to lock */
   lockTimeoutMs?: number
   onLock: () => void
 }
 
 const DEFAULT_OVERLAY_MS = 30 * 1000 // 30 seconds
-const DEFAULT_LOCK_MS = 5 * 60 * 1000 // 5 minutes
+export const AUTO_LOCK_MS = 5 * 60 * 1000 // 5 minutes
 const CLOCK_CHECK_MS = 1000
 
 /**
@@ -20,7 +21,7 @@ const CLOCK_CHECK_MS = 1000
 export function useInactivityTimer({
   enabled,
   overlayTimeoutMs = DEFAULT_OVERLAY_MS,
-  lockTimeoutMs = DEFAULT_LOCK_MS,
+  lockTimeoutMs = AUTO_LOCK_MS,
   onLock
 }: UseInactivityTimerOptions) {
   const [showOverlay, setShowOverlay] = useState(false)
@@ -73,9 +74,12 @@ export function useInactivityTimer({
       }, remainingOverlay)
     }
 
-    lockTimerRef.current = window.setTimeout(() => {
-      lock()
-    }, remainingLock)
+    // A timer set to Infinity would go off at once
+    if (Number.isFinite(remainingLock)) {
+      lockTimerRef.current = window.setTimeout(() => {
+        lock()
+      }, remainingLock)
+    }
   }, [clearTimers, enabled, lock, lockTimeoutMs, overlayTimeoutMs])
 
   const resetActivity = useCallback(() => {

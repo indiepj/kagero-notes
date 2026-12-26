@@ -41,6 +41,18 @@ describe('useInactivityTimer', () => {
     expect(result.current.showOverlay).toBe(false)
   })
 
+  it('only covers the screen where there is nothing to lock', () => {
+    const onLock = vi.fn()
+    const { result } = renderHook(() =>
+      useInactivityTimer({ enabled: true, lockTimeoutMs: Number.POSITIVE_INFINITY, onLock })
+    )
+    act(() => void vi.advanceTimersByTime(29_000))
+    expect(result.current.showOverlay).toBe(false)
+    act(() => void vi.advanceTimersByTime(3_600_000))
+    expect(result.current.showOverlay).toBe(true)
+    expect(onLock).not.toHaveBeenCalled()
+  })
+
   it('dismisses overlay and resets timers on user resume before lock deadline', () => {
     const onLock = vi.fn()
     const { result } = renderHook(() =>

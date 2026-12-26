@@ -7,7 +7,7 @@ import { UnlockVaultScreen } from '@/components/UnlockVaultScreen'
 import { ConfirmProvider } from '@/context/ConfirmContext'
 import { ToastProvider, useToast } from '@/context/ToastContext'
 import { useVault, VaultProvider } from '@/context/VaultContext'
-import { useInactivityTimer } from '@/hooks/useInactivityTimer'
+import { AUTO_LOCK_MS, useInactivityTimer } from '@/hooks/useInactivityTimer'
 import { t, useLanguage } from '@/i18n'
 
 function VaultShell() {
@@ -15,7 +15,9 @@ function VaultShell() {
   const { showInfo } = useToast()
 
   const { showOverlay, dismissOverlay } = useInactivityTimer({
-    enabled: isUnlocked,
+    // On every screen: a recovery key or a password may be in sight before the notes are open
+    enabled: !isBooting,
+    lockTimeoutMs: isUnlocked ? AUTO_LOCK_MS : Number.POSITIVE_INFINITY,
     onLock: () => {
       lockVault()
       showInfo(t('自動ロックしました'), t('5分間さわらなかったので、ロックしました。'))
@@ -31,18 +33,10 @@ function VaultShell() {
     )
   }
 
-  if (!hasVault) {
-    return <SetupVaultFlow />
-  }
-
-  if (!isUnlocked) {
-    return <UnlockVaultScreen />
-  }
-
   return (
     <>
-      <PrivacyOverlay visible={showOverlay} onDismiss={dismissOverlay} />
-      <NoteDashboard />
+      <PrivacyOverlay visible={showOverlay} locks={isUnlocked} onDismiss={dismissOverlay} />
+      {!hasVault ? <SetupVaultFlow /> : !isUnlocked ? <UnlockVaultScreen /> : <NoteDashboard />}
     </>
   )
 }

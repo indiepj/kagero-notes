@@ -9,6 +9,7 @@ import { t } from '@/i18n'
 import { CryptoError, unlockVaultWithPassword, type VaultDocument } from '@/lib/crypto'
 import { isAcceptedPassword, usePasswordStrength } from '@/lib/passwordStrength'
 import { cn } from '@/lib/utils'
+import { AppVersion } from './AppVersion'
 import { LanguageLink } from './LanguageSwitch'
 import { MasterPasswordCreatorField } from './MasterPasswordCreatorField'
 import { MasterPasswordRecallStep, RecallMismatchError } from './MasterPasswordRecallStep'
@@ -71,8 +72,7 @@ export function UnlockVaultScreen() {
     setMode('recovery')
   }
 
-  // UnlockVaultScreen does not render PrivacyOverlay, so keep overlayTimeoutMs equal to lockTimeoutMs
-  // to avoid silently pausing activity detection after 30s.
+  // The screen is covered by App. This one only ends the session, so its own overlay never comes
   useInactivityTimer({
     enabled: recoverySession !== null,
     overlayTimeoutMs: RECOVERY_SESSION_TIMEOUT_MS,
@@ -482,18 +482,21 @@ export function UnlockVaultScreen() {
         </form>
       </main>
 
-      <footer className="mx-auto mt-auto w-full max-w-md px-6 pt-8 pb-2 flex items-center justify-between gap-4">
-        <button
-          type="button"
-          onClick={() => {
-            setError('')
-            setMode('recovery')
-          }}
-          className="kagero-link min-h-12 text-sm"
-        >
-          {t('マスターパスワードを忘れたとき')}
-        </button>
-        <LanguageLink className="min-h-12 shrink-0" />
+      <footer className="mx-auto mt-auto w-full max-w-md px-6 pt-8 pb-3">
+        <div className="flex items-center justify-between gap-4">
+          <button
+            type="button"
+            onClick={() => {
+              setError('')
+              setMode('recovery')
+            }}
+            className="kagero-link min-h-12 text-sm"
+          >
+            {t('マスターパスワードを忘れたとき')}
+          </button>
+          <LanguageLink className="min-h-12 shrink-0" />
+        </div>
+        <AppVersion {...__APP_VERSION__} />
       </footer>
     </div>
   )

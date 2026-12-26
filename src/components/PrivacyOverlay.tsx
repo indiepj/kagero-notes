@@ -5,16 +5,22 @@ import { HazyLogo } from './HazyLogo'
 
 interface PrivacyOverlayProps {
   visible: boolean
+  /** Whether Kagero locks if nobody comes back: only while the notes are open */
+  locks: boolean
   onDismiss: () => void
 }
 
-export function PrivacyOverlay({ visible, onDismiss }: PrivacyOverlayProps) {
+export function PrivacyOverlay({ visible, locks, onDismiss }: PrivacyOverlayProps) {
   const overlayRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    if (visible) {
-      announceCovered()
-      overlayRef.current?.focus()
+    if (!visible) return
+    const before = document.activeElement
+    announceCovered()
+    overlayRef.current?.focus()
+    return () => {
+      // Back to typing where one was, such as the password on the lock screen
+      if (before instanceof HTMLElement && before.isConnected) before.focus()
     }
   }, [visible])
 
@@ -29,7 +35,12 @@ export function PrivacyOverlay({ visible, onDismiss }: PrivacyOverlayProps) {
       // biome-ignore lint/a11y/noNoninteractiveTabindex: Full-screen privacy shield must receive focus to dismiss via any key
       tabIndex={0}
       onClick={onDismiss}
-      onKeyDown={onDismiss}
+      onKeyDown={(e) => {
+        // The key only uncovers: it is not typed below, and Escape closes nothing there
+        e.stopPropagation()
+        if (!e.metaKey && !e.ctrlKey) e.preventDefault()
+        onDismiss()
+      }}
       className="vault-backdrop safe-top safe-bottom fixed inset-0 z-[90] flex cursor-pointer flex-col overflow-hidden select-none outline-none"
     >
       <div className="flex min-h-0 flex-1 items-center justify-center px-6">
@@ -42,8 +53,12 @@ export function PrivacyOverlay({ visible, onDismiss }: PrivacyOverlayProps) {
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-[var(--kagero-muted)]">
           {t('画面を押すか、キーを押すと戻ります。')}
-          <br />
-          {t('5分間さわらないと自動でロックします。')}
+          {locks && (
+            <>
+              <br />
+              {t('5分間さわらないと自動でロックします。')}
+            </>
+          )}
         </p>
       </div>
     </div>

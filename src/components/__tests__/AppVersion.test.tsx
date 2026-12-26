@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-import { AppVersion } from '../settings/AppVersion'
+import { AppVersion } from '../AppVersion'
 
 describe('AppVersion', () => {
   it('names the day and the commit, and links to that code', () => {

@@ -127,7 +127,7 @@ describe('NotePane & PrivacyOverlay security', () => {
   it('hides the notes behind an opaque screen even where the haze cannot be drawn', () => {
     // happy-dom has no WebGL, like a browser that has turned it off
     const onDismiss = vi.fn()
-    render(<PrivacyOverlay visible={true} onDismiss={onDismiss} />)
+    render(<PrivacyOverlay visible={true} locks={true} onDismiss={onDismiss} />)
     const overlay = screen.getByRole('dialog', { name: 'プライバシー保護画面' })
     expect(overlay.className).toContain('vault-backdrop')
     expect(overlay.className).toContain('inset-0')
@@ -137,7 +137,7 @@ describe('NotePane & PrivacyOverlay security', () => {
   })
 
   it('H-2: renders PrivacyOverlay above modals, toasts, and update banners (z-[90])', () => {
-    render(<PrivacyOverlay visible={true} onDismiss={vi.fn()} />)
+    render(<PrivacyOverlay visible={true} locks={true} onDismiss={vi.fn()} />)
     const overlay = screen.getByRole('dialog', { name: 'プライバシー保護画面' })
     expect(overlay.className).toContain('z-[90]')
   })
