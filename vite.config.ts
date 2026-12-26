@@ -30,12 +30,12 @@ export default defineConfig(({ command }) => ({
       // Never reloads by itself: PwaUpdateBanner asks, and a new version waits until then
       registerType: 'prompt',
       includeAssets: [
-        'icons/favicon-32.png',
-        'icons/favicon-16.png',
-        'icons/apple-touch-icon.png',
-        'icons/icon-192.png',
-        'icons/icon-512.png',
-        'icons/icon-maskable-512.png'
+        'icons/favicon-32-white.png',
+        'icons/favicon-16-white.png',
+        'icons/apple-touch-icon-white.png',
+        'icons/icon-192-white.png',
+        'icons/icon-512-white.png',
+        'icons/icon-maskable-512-white.png'
       ],
       manifest: {
         name: 'Kagero 陽炎',
@@ -49,17 +49,17 @@ export default defineConfig(({ command }) => ({
         scope: '/',
         icons: [
           {
-            src: '/icons/icon-192.png',
+            src: '/icons/icon-192-white.png',
             sizes: '192x192',
             type: 'image/png'
           },
           {
-            src: '/icons/icon-512.png',
+            src: '/icons/icon-512-white.png',
             sizes: '512x512',
             type: 'image/png'
           },
           {
-            src: '/icons/icon-maskable-512.png',
+            src: '/icons/icon-maskable-512-white.png',
             sizes: '512x512',
             type: 'image/png',
             purpose: 'maskable'
