@@ -233,7 +233,6 @@ export const en = {
   この端末のデータをすべて消す: 'Erase all data on this device',
   '端末を手放すときや、最初からやり直したいときに使います。':
     'For when you give the device away or want to start over.',
-  すべてのメモはこの端末内で暗号化されます: 'All notes are encrypted on this device',
   '共有ボタン（四角から矢印が出ているアイコン）をタップします。見当たらないときは「…」をタップしてから「共有」を選びます。':
     'Tap the Share button (a square with an arrow). If you don’t see it, tap “…” and then “Share”.',
   '「ホーム画面に追加」を選び、「追加」をタップします。一覧にないときは、下へスクロールすると出てきます。':

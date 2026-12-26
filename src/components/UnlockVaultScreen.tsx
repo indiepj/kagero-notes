@@ -9,7 +9,6 @@ import { t } from '@/i18n'
 import { CryptoError, unlockVaultWithPassword, type VaultDocument } from '@/lib/crypto'
 import { isAcceptedPassword, usePasswordStrength } from '@/lib/passwordStrength'
 import { cn } from '@/lib/utils'
-import { AppVersion } from './AppVersion'
 import { LanguageLink } from './LanguageSwitch'
 import { MasterPasswordCreatorField } from './MasterPasswordCreatorField'
 import { MasterPasswordRecallStep, RecallMismatchError } from './MasterPasswordRecallStep'
@@ -18,6 +17,7 @@ import { ResetDevicePanel } from './ResetDevicePanel'
 import { recoveryKeyInputHint } from './recoveryKit'
 import { StepHeading } from './StepHeading'
 import { StepIndicator } from './StepIndicator'
+import { VersionFooter } from './VersionFooter'
 
 const RECOVERY_SESSION_TIMEOUT_MS = 5 * 60 * 1000 // 5 minutes
 
@@ -224,7 +224,7 @@ export function UnlockVaultScreen() {
 
   if (mode === 'reset') {
     return (
-      <div className="vault-backdrop relative min-h-dvh overflow-x-clip safe-top safe-bottom flex flex-col items-center px-4">
+      <div className="vault-backdrop relative min-h-dvh overflow-x-clip safe-top flex flex-col items-center px-4">
         <header className="w-full max-w-lg px-1 pt-10 pb-5 sm:pt-16">
           <h1>
             <Wordmark place="full" className="w-[70%] max-w-[270px]" />
@@ -257,13 +257,14 @@ export function UnlockVaultScreen() {
             <ResetDevicePanel inputId="unlock-reset-confirm" onReset={handleResetLocalDevice} />
           </div>
         </div>
+        <VersionFooter className="safe-bottom mt-auto" />
       </div>
     )
   }
 
   if (mode === 'recovery') {
     return (
-      <div className="vault-backdrop relative min-h-dvh overflow-x-clip safe-top safe-bottom flex flex-col items-center px-4">
+      <div className="vault-backdrop relative min-h-dvh overflow-x-clip safe-top flex flex-col items-center px-4">
         <header className="w-full max-w-lg px-1 pt-10 pb-5 sm:pt-16">
           <h1>
             <Wordmark place="full" className="w-[70%] max-w-[270px]" />
@@ -430,12 +431,13 @@ export function UnlockVaultScreen() {
             )}
           </div>
         </div>
+        <VersionFooter className="safe-bottom mt-auto" />
       </div>
     )
   }
 
   return (
-    <div className="vault-backdrop safe-top safe-bottom flex min-h-dvh flex-col">
+    <div className="vault-backdrop safe-top flex min-h-dvh flex-col">
       {/* Kept high on the screen, so the phone keyboard never covers the button */}
       <main className="mx-auto w-full max-w-md px-6 pt-14 sm:pt-28">
         <h1 className="mb-7">
@@ -482,7 +484,7 @@ export function UnlockVaultScreen() {
         </form>
       </main>
 
-      <footer className="mx-auto mt-auto w-full max-w-md px-6 pt-8 pb-3">
+      <div className="mx-auto mt-auto w-full max-w-md px-6 pt-8">
         <div className="flex items-center justify-between gap-4">
           <button
             type="button"
@@ -496,8 +498,8 @@ export function UnlockVaultScreen() {
           </button>
           <LanguageLink className="min-h-12 shrink-0" />
         </div>
-        <AppVersion {...__APP_VERSION__} />
-      </footer>
+      </div>
+      <VersionFooter className="safe-bottom" />
     </div>
   )
 }

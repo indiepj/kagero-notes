@@ -26,6 +26,7 @@ import { NotePane, type NotePaneHandle } from './NotePane'
 import { OverwriteCloudVaultModal } from './OverwriteCloudVaultModal'
 import { type SectionKey, SettingsDialog } from './settings/SettingsDialog'
 import { TrashList } from './TrashList'
+import { VersionFooter } from './VersionFooter'
 
 /** The note on screen. `session` changes with every opening, so each one starts fresh */
 interface OpenNote {
@@ -399,11 +400,7 @@ export function NoteDashboard() {
 
       <main
         ref={listRef}
-        className={cn(
-          'flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain *:shrink-0',
-          // Without a footer the trash is the lowest thing on the screen
-          empty && !wide && 'safe-bottom'
-        )}
+        className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain *:shrink-0"
       >
         {vaultMismatch && (
           <div
@@ -528,7 +525,7 @@ export function NoteDashboard() {
       </main>
 
       {sorting ? (
-        <footer className="safe-bottom shrink-0 border-t border-[var(--kagero-text)] px-5 pt-4 text-sm lg:px-6">
+        <footer className="shrink-0 border-t border-[var(--kagero-text)] px-5 py-4 text-sm lg:px-6">
           {t('3本線を押したまま、上下に動かします。')}
         </footer>
       ) : wide ? (
@@ -554,7 +551,7 @@ export function NoteDashboard() {
         </footer>
       ) : (
         !empty && (
-          <footer className="safe-bottom shrink-0 border-t border-[var(--kagero-text)] px-5 pt-2.5">
+          <footer className="shrink-0 border-t border-[var(--kagero-text)] px-5 pt-2.5">
             {newNoteButton('kagero-btn-large w-full')}
           </footer>
         )
@@ -563,54 +560,59 @@ export function NoteDashboard() {
   )
 
   return (
-    <div className="vault-backdrop safe-top flex h-dvh overflow-hidden text-[var(--kagero-text)]">
-      <div
-        className={cn(
-          'flex min-h-0 min-w-0 flex-col',
-          wide
-            ? 'w-[36%] max-w-[460px] min-w-[340px] border-r border-[var(--kagero-text)]'
-            : 'flex-1'
-        )}
-      >
-        {view === 'trash' ? (
-          <TrashList
-            notes={trashedNotes}
-            onClose={() => setView('list')}
-            onRestore={handleRestore}
-            onDelete={(note) => void handlePermanentDelete(note)}
+    <div className="vault-backdrop safe-top flex h-dvh flex-col overflow-hidden text-[var(--kagero-text)]">
+      <div className="flex min-h-0 flex-1">
+        <div
+          className={cn(
+            'flex min-h-0 min-w-0 flex-col',
+            wide
+              ? 'w-[36%] max-w-[460px] min-w-[340px] border-r border-[var(--kagero-text)]'
+              : 'flex-1'
+          )}
+        >
+          {view === 'trash' ? (
+            <TrashList
+              notes={trashedNotes}
+              onClose={() => setView('list')}
+              onRestore={handleRestore}
+              onDelete={(note) => void handlePermanentDelete(note)}
+            />
+          ) : (
+            list
+          )}
+        </div>
+
+        {opened && (
+          <NotePane
+            key={opened.session}
+            ref={paneRef}
+            note={currentNote}
+            layout={wide ? 'side' : 'screen'}
+            active={!dialogOpen}
+            onClose={() => setOpened(null)}
+            onSaved={(savedId) =>
+              setOpened((prev) => (prev && prev.id === null ? { ...prev, id: savedId } : prev))
+            }
           />
-        ) : (
-          list
+        )}
+        {!opened && wide && (
+          <section
+            aria-label={t('メモ')}
+            className="flex flex-1 items-start bg-[var(--kagero-surface)] p-16"
+          >
+            <button
+              type="button"
+              onClick={openNewNote}
+              className="kagero-btn-primary kagero-btn-large"
+            >
+              {t('最初のメモを書く')}
+            </button>
+          </section>
         )}
       </div>
-
-      {opened && (
-        <NotePane
-          key={opened.session}
-          ref={paneRef}
-          note={currentNote}
-          layout={wide ? 'side' : 'screen'}
-          active={!dialogOpen}
-          onClose={() => setOpened(null)}
-          onSaved={(savedId) =>
-            setOpened((prev) => (prev && prev.id === null ? { ...prev, id: savedId } : prev))
-          }
-        />
-      )}
-      {!opened && wide && (
-        <section
-          aria-label={t('メモ')}
-          className="flex flex-1 items-start bg-[var(--kagero-surface)] p-16"
-        >
-          <button
-            type="button"
-            onClick={openNewNote}
-            className="kagero-btn-primary kagero-btn-large"
-          >
-            {t('最初のメモを書く')}
-          </button>
-        </section>
-      )}
+      <VersionFooter
+        className={wide ? 'border-t border-[var(--kagero-text)] py-0.5' : 'safe-bottom pt-2'}
+      />
 
       {settings && <SettingsDialog section={settings} onClose={() => setSettings(null)} />}
 

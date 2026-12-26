@@ -20,6 +20,7 @@ import { onBeforeUpdate } from '@/lib/beforeUpdate'
 import { cn, describeTitle, formatDateTime } from '@/lib/utils'
 import { PasswordGeneratorModal } from './PasswordGeneratorModal'
 import { ReadView } from './ReadView'
+import { VersionFooter } from './VersionFooter'
 
 export interface NotePaneHandle {
   /** Store what is typed. False when it could not be stored: keep the note open */
@@ -427,6 +428,8 @@ export function NotePane({ note, layout, active = true, onClose, onSaved, ref }:
         className="safe-top fixed inset-x-0 top-0 z-40 flex h-dvh flex-col bg-[var(--kagero-surface)]"
       >
         {children}
+        {/* While writing, the keyboard leaves no room to spare */}
+        {!writing && <VersionFooter className="safe-bottom" />}
       </div>
     ) : (
       <section
@@ -603,7 +606,12 @@ export function NotePane({ note, layout, active = true, onClose, onSaved, ref }:
         )}
       </div>
 
-      <footer className="safe-bottom shrink-0 border-t border-[var(--kagero-text)]">
+      <footer
+        className={cn(
+          'shrink-0 border-t border-[var(--kagero-text)]',
+          (writing || !screen) && 'safe-bottom'
+        )}
+      >
         <div className={cn('flex h-[72px] items-end gap-2', inset)}>
           {writing ? (
             [

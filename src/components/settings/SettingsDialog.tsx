@@ -1,4 +1,4 @@
-import { Lock, X } from 'lucide-react'
+import { X } from 'lucide-react'
 import { Activity, type ReactNode, useEffect, useRef, useState } from 'react'
 import { useVault } from '@/context/VaultContext'
 import { useFocusTrap } from '@/hooks/useFocusTrap'
@@ -7,10 +7,10 @@ import { useVisualViewportFrame } from '@/hooks/useVisualViewportFrame'
 import { t } from '@/i18n'
 import { install, useCanInstall } from '@/lib/installPrompt'
 import { cn } from '@/lib/utils'
-import { AppVersion } from '../AppVersion'
 import { IconButton } from '../IconButton'
 import { LanguagePicker } from '../LanguageSwitch'
 import { TestDataPanel } from '../TestDataPanel'
+import { VersionFooter } from '../VersionFooter'
 import { BackupSettings } from './BackupSettings'
 import { DriveSettings } from './DriveSettings'
 import { ExportSettings } from './ExportSettings'
@@ -206,17 +206,9 @@ export function SettingsDialog({
                   </Activity>
                 ))}
             </div>
-
-            <footer className="shrink-0 border-t border-[var(--kagero-border)]/60 px-5 pt-3 text-center safe-bottom">
-              <p className="inline-flex items-center gap-1.5 text-xs text-[var(--kagero-muted)]">
-                <Lock className="h-3 w-3" />
-                {t('すべてのメモはこの端末内で暗号化されます')}
-              </p>
-              <div>
-                <AppVersion {...__APP_VERSION__} />
-              </div>
-            </footer>
           </Activity>
+          {/* On a wider screen the page behind still shows its own */}
+          <VersionFooter className="safe-bottom pt-2 sm:hidden" />
         </div>
       </div>
     </>

@@ -73,7 +73,7 @@ export function SettingsSteps({
       </header>
       <div
         data-step-scroller
-        className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-1 pb-5 safe-bottom sm:px-6 sm:pb-6"
+        className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-1 pb-5 sm:px-6 sm:pb-6"
       >
         <div className="kagero-section p-5 sm:p-8">{children}</div>
       </div>

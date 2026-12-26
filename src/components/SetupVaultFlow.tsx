@@ -19,6 +19,7 @@ import { MasterPasswordRecallStep, RecallMismatchError } from './MasterPasswordR
 import { RecoveryKeyBlocks } from './RecoveryKeyBlocks'
 import { StepHeading } from './StepHeading'
 import { StepIndicator } from './StepIndicator'
+import { VersionFooter } from './VersionFooter'
 
 export function SetupVaultFlow() {
   const {
@@ -184,7 +185,7 @@ export function SetupVaultFlow() {
   }
 
   return (
-    <div className="vault-backdrop relative min-h-dvh overflow-x-clip safe-top safe-bottom flex flex-col items-center px-4">
+    <div className="vault-backdrop relative min-h-dvh overflow-x-clip safe-top flex flex-col items-center px-4">
       <header className="w-full max-w-lg px-1 pt-10 pb-5 sm:pt-16">
         <h1>
           <Wordmark place="full" className="w-[70%] max-w-[270px]" />
@@ -402,6 +403,7 @@ export function SetupVaultFlow() {
           </div>
         )}
       </div>
+      <VersionFooter className="safe-bottom mt-auto" />
     </div>
   )
 }
