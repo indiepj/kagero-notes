@@ -105,7 +105,7 @@ export function VaultProvider({ children }: { children: ReactNode }) {
           setSyncError(
             authError === 'access_denied'
               ? t('Googleの画面で許可されなかったので、つなげませんでした。')
-              : t('Googleにつなげませんでした（{0}）。', authError)
+              : t('Google Driveにつなげませんでした（{0}）。', authError)
           )
           setCloudSyncState('error')
         }
@@ -118,7 +118,7 @@ export function VaultProvider({ children }: { children: ReactNode }) {
           } else {
             setGoogleAccountEmail(null)
             if (authStatus === 'connected') {
-              setSyncError(t('Googleにつなげませんでした（{0}）。', 'not_connected'))
+              setSyncError(t('Google Driveにつなげませんでした（{0}）。', 'not_connected'))
               setCloudSyncState('error')
             }
           }

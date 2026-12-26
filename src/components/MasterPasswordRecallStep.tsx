@@ -38,7 +38,9 @@ export function MasterPasswordRecallStep({
   submitLabel,
   submittingLabel = t('確かめています…'),
   restartLabel,
-  restartHint = t('思い出せない場合は、今回決めた分を捨てて、決め直せます。'),
+  restartHint = t(
+    '思い出せない場合は、マスターパスワードを決め直せます。今回書き写した紙は捨ててください。'
+  ),
   mismatchMessage,
   onVerifyAndCommit,
   onRestart,

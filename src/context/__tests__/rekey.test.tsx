@@ -150,7 +150,7 @@ describe('replacing the key while Google Drive is connected', () => {
     await act(async () => void (await tab.now.commitRekey(next)))
 
     await act(async () => {
-      await expect(other.now.saveNote({ title: 'late', content: '' })).rejects.toThrow(/別の画面/)
+      await expect(other.now.saveNote({ title: 'late', content: '' })).rejects.toThrow(/別のタブ/)
       await other.now.syncNow()
     })
     expect(other.now.isUnlocked).toBe(false)

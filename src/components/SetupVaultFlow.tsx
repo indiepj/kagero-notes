@@ -119,7 +119,7 @@ export function SetupVaultFlow() {
       showSuccess(
         t('バックアップから戻しました'),
         t(
-          '{0}件のメモが入っています。バックアップしたときのマスターパスワードで開いてください。',
+          '{0}件のメモが入っています。バックアップを保存したときのマスターパスワードで開いてください。',
           archive.notes.length
         )
       )
@@ -273,7 +273,7 @@ export function SetupVaultFlow() {
                 <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--kagero-warn)]" />
                 <p>
                   {t(
-                    'Kageroはマスターパスワードをどこにも保存しません。忘れても、開発者を含めて誰にも調べられません。紙に書いて、次の画面に出る'
+                    'Kageroはマスターパスワードをどこにも保存しません。忘れても、開発者を含めて誰にも調べられません。紙に書き写して、次の画面に出る'
                   )}
                   <strong className="text-[var(--kagero-warn)]">
                     {t('緊急用リカバリーキー‖文中')}
@@ -329,7 +329,7 @@ export function SetupVaultFlow() {
                   onBack={handleBackToPassword}
                 />
                 <p className="text-sm leading-relaxed text-[var(--kagero-muted)]">
-                  {t('マスターパスワードを忘れたときに、メモを取り戻すための鍵です。')}
+                  {t('マスターパスワードを忘れたときに、メモを取り戻すために使います。')}
                 </p>
               </div>
 
@@ -339,12 +339,12 @@ export function SetupVaultFlow() {
               >
                 <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--kagero-warn)]" />
                 <p>
-                  {t('このキーは今だけ表示されます。')}
+                  {t('緊急用リカバリーキーは今だけ表示されます。')}
                   <strong className="text-[var(--kagero-warn)]">
-                    {t('このキーだけでメモを開ける')}
+                    {t('緊急用リカバリーキーだけでメモを開ける')}
                   </strong>
                   {t(
-                    'ため、写真やクラウドには残さず、紙に書き写してマスターパスワードの控えと一緒に金庫などに保管してください。'
+                    'ため、写真やクラウドには残さないでください。紙に書き写して、マスターパスワードを書き写した紙と一緒に金庫などに保管してください。'
                   )}
                 </p>
               </div>
@@ -376,7 +376,7 @@ export function SetupVaultFlow() {
               step={3}
               inputId="setup-verify"
               description={t(
-                'Step 01で決めたマスターパスワードを、画面を見ずに入力してください。思い出せないときは、控えた紙を見てもかまいません。'
+                'Step 01で決めたマスターパスワードを、画面を見ずに入力してください。思い出せないときは、書き写した紙を見てもかまいません。'
               )}
               submitLabel={t('初期設定を終えて、Kageroを開く')}
               submittingLabel={t('確かめています…')}
@@ -384,7 +384,7 @@ export function SetupVaultFlow() {
               mismatchMessage={t('Step 01で決めたマスターパスワードと一致しません。')}
               onVerifyAndCommit={handleVerifyAndCommit}
               restartHint={t(
-                '思い出せない場合は、マスターパスワードだけを決め直せます。緊急用リカバリーキーは、書き写したものをそのまま使えます。前のマスターパスワードの控えは捨ててください。'
+                '思い出せない場合は、マスターパスワードだけを決め直せます。緊急用リカバリーキーは、書き写したものをそのまま使えます。前のマスターパスワードを書き写した紙は捨ててください。'
               )}
               onRestart={restartPassword}
               onBack={handleBackToRecovery}

@@ -124,7 +124,7 @@ export function usePasswordStrength(password: string): PasswordStrengthResult {
   if (!evaluator) {
     return {
       ...EMPTY_RESULT,
-      label: '強さを調べています…',
+      label: '強度を調べています…',
       ready: false
     }
   }

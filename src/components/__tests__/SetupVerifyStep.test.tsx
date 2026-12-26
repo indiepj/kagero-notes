@@ -63,7 +63,7 @@ async function goToRecoveryStep() {
 
   // Step 02: キーは番号付きのブロックで表示し、コピーボタンも確認欄もない
   const blocks = await screen.findByRole('list', { name: '緊急用リカバリーキー（ブロックごと）' })
-  expect(screen.getByRole('note').textContent).toContain('このキーだけでメモを開ける')
+  expect(screen.getByRole('note').textContent).toContain('緊急用リカバリーキーだけでメモを開ける')
   return { rk, blockTexts: Array.from(blocks.querySelectorAll('li')).map((li) => li.textContent) }
 }
 

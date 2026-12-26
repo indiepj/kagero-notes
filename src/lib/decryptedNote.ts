@@ -39,7 +39,7 @@ export async function decryptRecord(
     return {
       id: record.id,
       title: t('開けないメモ'),
-      content: t('このメモは開けませんでした。データが壊れているか、鍵が合いません。'),
+      content: t('このメモは開けませんでした。データが壊れているか、暗号鍵が合いません。'),
       pinned: false,
       created_at: record.document.created_at,
       updated_at: record.updated_at,

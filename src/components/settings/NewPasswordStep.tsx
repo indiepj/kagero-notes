@@ -59,7 +59,7 @@ export function NewPasswordStep({
         <StepHeading step={2} title={t('新しいマスターパスワードを決める')} onBack={onBack} />
         <p className="text-sm leading-relaxed text-[var(--kagero-muted)]">
           {t(
-            'これからKageroを開くたびに入力する新しいパスワードです。これまでのメモはそのまま開けます。'
+            'これからKageroを開くたびに入力するマスターパスワードです。これまでのメモはそのまま開けます。'
           )}
         </p>
       </div>

@@ -53,7 +53,7 @@ export function PasswordChangeSteps({ onLeave }: { onLeave: () => void }) {
     }
     showSuccess(
       t('マスターパスワードを変更しました'),
-      t('メモはそのまま使えます。次に開くときから、新しいほうを使ってください。')
+      t('メモはそのまま使えます。次に開くときから、新しいマスターパスワードを使ってください。')
     )
     onLeave()
   }
@@ -91,7 +91,7 @@ export function PasswordChangeSteps({ onLeave }: { onLeave: () => void }) {
           step={3}
           inputId="safety-verify-pw"
           description={t(
-            'Step 02で決めた新しいマスターパスワードを、画面を見ずに入力してください。思い出せないときは、控えた紙を見てもかまいません。'
+            'Step 02で決めた新しいマスターパスワードを、画面を見ずに入力してください。思い出せないときは、書き写した紙を見てもかまいません。'
           )}
           submitLabel={t('変更する')}
           restartLabel={t('新しいマスターパスワードを決め直す')}

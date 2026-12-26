@@ -61,8 +61,10 @@ export function useVaultCore() {
           await refreshDirtyCount()
         } else if (seal === 'invalid') {
           showWarning(
-            t('鍵のファイルが書き換えられたおそれがあります'),
-            t('メモは開けています。設定の「緊急用リカバリーキー」で、新しいキーに替えてください。')
+            t('暗号鍵のファイルが書き換えられたおそれがあります'),
+            t(
+              'メモは開けています。設定の「緊急用リカバリーキー」で、新しい緊急用リカバリーキーに切り替えてください。'
+            )
           )
         }
         const pendingDeleted = await applyPendingSoftDeletes(key)

@@ -39,9 +39,9 @@ describe('MasterPasswordGuideModal', () => {
     expect(screen.getByText('Step')).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'おすすめの作り方' }))
 
-    const dialog = screen.getByRole('dialog', { name: 'マスターパスワード作成ガイド' })
+    const dialog = screen.getByRole('dialog', { name: 'マスターパスワードの作り方' })
     expect(dialog).toBeTruthy()
-    expect(screen.getByText('3ステップで作るパスフレーズ')).toBeTruthy()
+    expect(screen.getByText('3ステップで作るマスターパスワード')).toBeTruthy()
     expect(screen.getByText('避けたい作り方')).toBeTruthy()
     expect(screen.getByText(/この例は使わないでください/)).toBeTruthy()
     expect(screen.queryByText(/Penguin_Sorawotonde/)).toBeNull()
@@ -51,16 +51,16 @@ describe('MasterPasswordGuideModal', () => {
     expect(screen.queryByText('NG')).toBeNull()
 
     fireEvent.keyDown(window, { key: 'Escape' })
-    expect(screen.queryByRole('dialog', { name: 'マスターパスワード作成ガイド' })).toBeNull()
+    expect(screen.queryByRole('dialog', { name: 'マスターパスワードの作り方' })).toBeNull()
 
     fireEvent.click(screen.getByRole('button', { name: 'おすすめの作り方' }))
     fireEvent.click(screen.getByRole('button', { name: 'ガイドを閉じる' }))
-    expect(screen.queryByRole('dialog', { name: 'マスターパスワード作成ガイド' })).toBeNull()
+    expect(screen.queryByRole('dialog', { name: 'マスターパスワードの作り方' })).toBeNull()
   })
 
   it('uses z-[60] overlay so it stays below PrivacyOverlay (z-[90])', () => {
     render(<MasterPasswordGuideModal onClose={vi.fn()} onStartGenerate={vi.fn()} />)
-    const dialog = screen.getByRole('dialog', { name: 'マスターパスワード作成ガイド' })
+    const dialog = screen.getByRole('dialog', { name: 'マスターパスワードの作り方' })
     expect(dialog.parentElement?.className).toContain('z-[60]')
   })
 
@@ -75,7 +75,7 @@ describe('MasterPasswordGuideModal', () => {
     fireEvent.click(screen.getByRole('button', { name: 'おすすめの作り方' }))
     fireEvent.click(screen.getByRole('button', { name: '今すぐランダムな単語で作る' }))
 
-    expect(screen.queryByRole('dialog', { name: 'マスターパスワード作成ガイド' })).toBeNull()
+    expect(screen.queryByRole('dialog', { name: 'マスターパスワードの作り方' })).toBeNull()
     expect(await screen.findByTestId('passphrase-value')).toBeTruthy()
   })
 })

@@ -34,14 +34,14 @@ const steps = () =>
       key: 'pick',
       title: t('単語は自分で選ばず、Kageroに引かせる'),
       desc: t(
-        'パスワードを決める画面で「ランダムな単語で作る」を押すと、Kageroが2,048語の日本語の単語表から6語を引きます。人が「適当に」選んだ単語には偏りが出るので、自分では選ばないでください。'
+        'マスターパスワードを決める画面で「ランダムな単語で作る」を押すと、Kageroが2,048語の日本語の単語表から6語を引きます。人が「適当に」選んだ単語には偏りが出るので、自分では選ばないでください。'
       )
     },
     {
       key: 'join',
       title: t('出てきた6語を、そのまま使う'),
       desc: t(
-        'ハイフンも含めて、出てきたとおりに使います。単語を差し替えると、その部分は自分で考えた文と同じ弱さになります。引き直しは数回までにしてください。大文字や記号を足しても、強さはほとんど変わりません。'
+        'ハイフンも含めて、出てきたとおりに使います。単語を差し替えると、その部分は自分で考えた文と同じ弱さになります。引き直しは数回までにしてください。大文字や記号を足しても、強度はほとんど変わりません。'
       )
     },
     {
@@ -83,16 +83,16 @@ const tips = () =>
       Icon: Keyboard
     },
     {
-      title: t('紙に書いて、リカバリーキーと一緒に保管する'),
+      title: t('紙に書き写して、緊急用リカバリーキーと一緒に保管する'),
       desc: t(
-        'Kageroはマスターパスワードをどこにも保存しません。紙に書いて、緊急用リカバリーキーと一緒に金庫などにしまってください。リカバリーキーはそれだけでメモを開けるので、一緒に置いても危険は増えません。財布には入れないでください。'
+        'Kageroはマスターパスワードをどこにも保存しません。紙に書き写して、緊急用リカバリーキーと一緒に金庫などに保管してください。緊急用リカバリーキーはそれだけでメモを開けるので、一緒に置いても危険は増えません。財布には入れないでください。'
       ),
       Icon: BookOpen
     },
     {
       title: t('ブラウザには保存しない'),
       desc: t(
-        'ブラウザから「パスワードを保存しますか？」と聞かれたら、「保存しない」を選んでください。保存先がGoogleアカウントだと、同期したメモと同じアカウントにパスワードが並んでしまいます。'
+        'ブラウザから「パスワードを保存しますか？」と聞かれたら、「保存しない」を選んでください。保存先がGoogleアカウントだと、同期したメモと同じアカウントにマスターパスワードが並んでしまいます。'
       ),
       Icon: Ban
     },
@@ -141,7 +141,7 @@ export function MasterPasswordGuideModal({
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
-        aria-label={t('マスターパスワード作成ガイド')}
+        aria-label={t('マスターパスワードの作り方')}
         onClick={(e) => e.stopPropagation()}
         className="vault-backdrop relative flex h-dvh w-full flex-col overflow-hidden safe-top sm:h-auto sm:max-h-[90dvh] sm:max-w-2xl sm:rounded-3xl sm:border sm:border-[var(--kagero-border)]"
       >
@@ -173,14 +173,14 @@ export function MasterPasswordGuideModal({
         <div className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain px-5 py-2 sm:px-6">
           <p className="text-sm leading-relaxed text-[var(--kagero-muted)]">
             {t(
-              '保存したメモやバックアップを手に入れた人は、手元のコンピューターでパスワードを何度でも試せます。それを防ぐ守りは、マスターパスワードの強さだけです。'
+              '保存したメモやバックアップを手に入れた人は、手元のパソコンでマスターパスワードを何度でも試せます。それを防ぐ守りは、マスターパスワードの強度だけです。'
             )}
           </p>
 
           {/* 1. How to make it */}
           <section className="kagero-section space-y-4 p-4">
             <h3 className="text-sm font-semibold text-[var(--kagero-text)]">
-              {t('3ステップで作るパスフレーズ')}
+              {t('3ステップで作るマスターパスワード')}
             </h3>
 
             <ol className="space-y-3">
@@ -271,7 +271,7 @@ export function MasterPasswordGuideModal({
         {/* Footer CTA */}
         <div className="shrink-0 border-t border-[var(--kagero-border)]/60 px-5 pt-3 safe-bottom sm:px-6 sm:pb-5">
           <button type="button" onClick={onClose} className="kagero-btn-primary w-full">
-            {t('パスワードの入力に戻る')}
+            {t('マスターパスワードの入力に戻る')}
           </button>
         </div>
       </div>

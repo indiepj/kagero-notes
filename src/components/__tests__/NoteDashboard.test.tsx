@@ -412,7 +412,9 @@ describe('NoteDashboard', () => {
 
     fireEvent.click(screen.getByRole('button', { name: '設定' }))
     expect(
-      screen.getByText(/以前のバックアップやGoogle Driveの履歴は古いキーで開けます/)
+      screen.getByText(
+        /以前のバックアップやGoogle Driveの履歴は、前の緊急用リカバリーキーで開けます/
+      )
     ).toBeTruthy()
 
     const rkInput = screen.getByLabelText('確認する緊急用リカバリーキー') as HTMLTextAreaElement
@@ -497,7 +499,7 @@ describe('NoteDashboard', () => {
 
     fireEvent.click(
       screen.getByRole('checkbox', {
-        name: 'Google Driveの古いデータと履歴が消え、元に戻せないことを理解しました'
+        name: 'Google Driveの古いデータとGoogle Driveの履歴が消え、元に戻せないことを理解しました'
       })
     )
     expect(submitBtn.disabled).toBe(true)

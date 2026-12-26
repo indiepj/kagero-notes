@@ -147,7 +147,7 @@ export function SettingsDialog({
                 {storagePersisted === false && (
                   <span className="mt-1 block">
                     {t(
-                      'メモがブラウザに消されることがあります。ホーム画面に追加すると、防ぎやすくなります。'
+                      'メモがブラウザに消されることがあります。Kageroをインストール（ホーム画面に追加）すると、防ぎやすくなります。'
                     )}
                   </span>
                 )}

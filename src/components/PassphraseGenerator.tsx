@@ -44,7 +44,11 @@ export function PassphraseGenerator({
       setDraws((n) => n + 1)
       setUsed(false)
     } catch {
-      setError(t('パスフレーズを作れませんでした。ページを再読み込みしてもう一度お試しください。'))
+      setError(
+        t(
+          'マスターパスワードの候補を作れませんでした。ページを読み込み直して、もう一度お試しください。'
+        )
+      )
     } finally {
       setBusy(false)
     }
@@ -112,7 +116,7 @@ export function PassphraseGenerator({
             <div
               role="dialog"
               aria-modal="true"
-              aria-label={t('パスフレーズの候補')}
+              aria-label={t('マスターパスワードの候補')}
               onClick={(e) => e.stopPropagation()}
               className="vault-backdrop relative flex max-h-[90dvh] w-full flex-col overflow-hidden rounded-t-3xl border-t border-[var(--kagero-border)] safe-bottom sm:max-w-md sm:rounded-3xl sm:border"
             >
@@ -128,7 +132,7 @@ export function PassphraseGenerator({
                   </div>
                   <IconButton
                     icon={X}
-                    label={t('パスフレーズの候補を閉じる')}
+                    label={t('マスターパスワードの候補を閉じる')}
                     onClick={close}
                     className="-mr-3 shrink-0"
                   />
@@ -191,7 +195,7 @@ export function PassphraseGenerator({
                     }}
                     className="kagero-btn-primary"
                   >
-                    {t('このパスフレーズを使う')}
+                    {t('このマスターパスワードを使う')}
                   </button>
                 </div>
               </div>

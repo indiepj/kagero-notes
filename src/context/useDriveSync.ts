@@ -148,16 +148,18 @@ export function useDriveSync({
         }
         if (result.vaultRepaired) {
           showWarning(
-            t('Google Driveの鍵を、この端末の正しい鍵で直しました'),
+            t('Google Driveにある暗号鍵のファイルを、この端末の正しいもので直しました'),
             t(
-              'Google Driveの鍵が、壊れていたか、書き換えられていました。心当たりがなければ、Googleアカウントのパスワードを変えてください。'
+              'Google Driveにある暗号鍵のファイルが、壊れていたか、書き換えられていました。心当たりがなければ、Googleアカウントのパスワードを変えてください。'
             )
           )
         }
         if (result.vaultSuspect) {
           showWarning(
-            t('鍵のファイルが書き換えられたおそれがあります'),
-            t('メモは開けています。設定の「緊急用リカバリーキー」で、新しいキーに替えてください。')
+            t('暗号鍵のファイルが書き換えられたおそれがあります'),
+            t(
+              'メモは開けています。設定の「緊急用リカバリーキー」で、新しい緊急用リカバリーキーに切り替えてください。'
+            )
           )
         }
         if (result.remoteInvalid.length > 0) {
@@ -353,12 +355,12 @@ export function useDriveSync({
       const files = await drive.listAppDataFiles()
       const vaultFile = files.find((f) => f.name === VAULT_FILENAME)
       if (!vaultFile) {
-        throw new Error(t('Google Driveに鍵が見つかりません。'))
+        throw new Error(t('Google Driveに暗号鍵のファイルが見つかりませんでした。'))
       }
       const rawCurrent = await drive.downloadFile(vaultFile.id)
       const currentRemote = JSON.parse(rawCurrent) as unknown
       if (!validateVaultDocument(currentRemote)) {
-        throw new Error(t('Google Driveにある今の鍵が壊れています。'))
+        throw new Error(t('Google Driveにある暗号鍵のファイルが壊れています。'))
       }
       const raw = await drive.downloadRevision(vaultFile.id, revisionId)
       const parsed = JSON.parse(raw) as unknown
@@ -366,14 +368,14 @@ export function useDriveSync({
         !validateVaultDocument(parsed) ||
         (await checkVaultSeal(parsed, vaultKey)) === 'invalid'
       ) {
-        throw new Error(t('選んだ鍵は壊れているため、戻せません。'))
+        throw new Error(t('選んだ日時の暗号鍵のファイルは壊れているため、戻せません。'))
       }
       const localMeta = await noteRepository.getVaultMeta()
       if (
         parsed.vault_id !== currentRemote.vault_id ||
         (localMeta && parsed.vault_id !== localMeta.vault.vault_id)
       ) {
-        throw new Error(t('選んだ鍵は、別のデータのものです。'))
+        throw new Error(t('選んだ日時の暗号鍵のファイルは、別のデータのものです。'))
       }
       const nextVersion =
         Math.max(currentRemote.version, localMeta?.vault.version ?? 0, parsed.version) + 1

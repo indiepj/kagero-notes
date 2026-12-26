@@ -25,7 +25,7 @@ describe('setup caution', () => {
       .getAllByRole('note')
       .find((n) => n.textContent?.includes('マスターパスワード'))
     expect(note?.textContent).toContain('Kageroはマスターパスワードをどこにも保存しません')
-    expect(note?.textContent).toContain('紙に書いて')
+    expect(note?.textContent).toContain('紙に書き写して')
     expect(note?.textContent).toContain('一緒に、金庫などに保管してください')
     expect(note?.textContent).not.toContain('唯一の復旧手段')
   })

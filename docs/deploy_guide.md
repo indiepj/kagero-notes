@@ -101,4 +101,4 @@ pnpm tailscale:down
    - `https://kagero.indiepj.com/api/health` が `{"ok":true}` を返すこと
    - 各画面のいちばん下のバージョンが、アプリを最後に変えたコミットになっていること（`scripts/appVersion.ts`）。文書だけの変更では番号は変わらず、更新の案内も出ない
    - レスポンスヘッダに `Content-Security-Policy`（`unsafe-eval` なし・`'wasm-unsafe-eval'` のみ）と `Strict-Transport-Security` が付いていること
-   - iOS Safari / Android Chrome で「ホーム画面に追加」し、オフライン起動＋Google Drive 同期＋緊急用リカバリキー動作確認（ドライラン）ができること
+   - iOS Safari / Android Chrome で「ホーム画面に追加」し、オフライン起動＋Google Drive 同期＋緊急用リカバリーキー動作確認（ドライラン）ができること

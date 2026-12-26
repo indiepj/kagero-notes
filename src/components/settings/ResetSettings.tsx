@@ -18,7 +18,7 @@ export function ResetSettings({ onClose }: { onClose: () => void }) {
 
   return (
     <section className="kagero-section space-y-4 border-[var(--kagero-warn)]/35 p-4">
-      <SettingsHeading icon={Trash2} title={t('この端末のデータをすべて消す')} tone="warn">
+      <SettingsHeading icon={Trash2} title={t('この端末のデータを初期化する')} tone="warn">
         <p className="text-sm leading-relaxed text-[var(--kagero-text)]">
           {t('端末を手放すときや、最初からやり直したいときに使います。')}
         </p>

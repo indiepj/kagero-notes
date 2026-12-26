@@ -9,7 +9,7 @@ Google Identity Services (GIS) の純クライアント Token Model は `refresh
 ## 2. ゼロ知識の境界線
 
 - **プロキシが触れるもの**: Google OAuth の `code`, `access_token`, `refresh_token` のみ。
-- **プロキシが絶対に触れないもの**: マスターパスワード、`Vault Key`、リカバリキー、ノート暗号文（Google Drive API 通信はブラウザから `https://www.googleapis.com` へ直接行う）。
+- **プロキシが絶対に触れないもの**: マスターパスワード、`Vault Key`、緊急用リカバリーキー、メモ暗号文（Google Drive API 通信はブラウザから `https://www.googleapis.com` へ直接行う）。
 
 ## 3. エンドポイント仕様（`functions/api/[[route]].ts`）
 

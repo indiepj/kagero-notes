@@ -33,7 +33,7 @@ export function SettingsSteps({
       (await confirm({
         title: t('途中でやめますか'),
         description: t(
-          '何も変わらず、今のマスターパスワードのままです。新しく紙に書いた控えは捨ててください。'
+          '何も変わらず、今のマスターパスワードのままです。今回書き写した紙は捨ててください。'
         ),
         confirmLabel: t('途中でやめる'),
         cancelLabel: t('続ける')
@@ -61,7 +61,7 @@ export function SettingsSteps({
       {/* On a phone the number goes under the name: side by side, they do not fit in English */}
       <header className="flex shrink-0 items-start justify-between gap-3 px-5 pt-2 pb-3 sm:items-center sm:px-6 sm:pb-1">
         <div className="flex min-w-0 flex-1 flex-col items-start gap-1.5 pt-3 sm:flex-row sm:items-center sm:justify-between sm:pt-0">
-          <p className="text-sm font-semibold">{label}</p>
+          <p className="text-balance text-sm font-semibold [word-break:auto-phrase]">{label}</p>
           <StepIndicator step={step} total={total} />
         </div>
         <IconButton

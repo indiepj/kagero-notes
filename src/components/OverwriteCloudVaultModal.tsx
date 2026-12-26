@@ -244,7 +244,7 @@ export function OverwriteCloudVaultModal({
             )}
             <p className="leading-relaxed text-[var(--kagero-muted)]">
               {t(
-                'パスワードが分からなくても保存できます。あとで開くには、このデータを作ったときのマスターパスワードか緊急用リカバリーキーが必要です。'
+                'マスターパスワードが分からなくても保存できます。あとで開くには、そのデータのマスターパスワードか緊急用リカバリーキーが必要です。'
               )}
             </p>
           </div>
@@ -254,7 +254,11 @@ export function OverwriteCloudVaultModal({
             className="kagero-notice-caution space-y-1.5 p-3 text-sm leading-relaxed text-[var(--kagero-text)]"
           >
             <ul className="list-disc space-y-1 pl-4">
-              <li>{t('Google Driveにある古いデータ（すべてのメモ、鍵、以前の鍵）が消えます。')}</li>
+              <li>
+                {t(
+                  'Google Driveにある古いデータ（すべてのメモ、暗号鍵のファイル、Google Driveの履歴）が消えます。'
+                )}
+              </li>
               <li>{t('一度消すと、二度と戻せません。')}</li>
               <li>
                 {t(
@@ -277,7 +281,9 @@ export function OverwriteCloudVaultModal({
                 className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--kagero-warn)]"
               />
               <span>
-                {t('Google Driveの古いデータと履歴が消え、元に戻せないことを理解しました')}
+                {t(
+                  'Google Driveの古いデータとGoogle Driveの履歴が消え、元に戻せないことを理解しました'
+                )}
               </span>
             </label>
 

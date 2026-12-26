@@ -16,6 +16,16 @@ AI エージェントは、作業の最初にこのファイルを読む。
 - CSP（`public/_headers`）を緩めない。
 - 作業の完了前に `pnpm check:push` をエラー0で通す。
 
+## 言葉の決まり
+くどくなっても、同じものは同じ名前で呼ぶ。画面、README、プライバシーポリシー、設計書のすべてに当てはめる（`src/i18n/names.test.ts` が見張る）。
+- **マスターパスワード**（master password）：「パスワード」「パスフレーズ」「新しいほう」と略さない。「パスワード」だけなら、メモに書く各サービスのパスワードを指す。
+- **緊急用リカバリーキー**（recovery key）：「リカバリーキー」「キー」「鍵」と略さない。
+- **暗号鍵**（encryption key）：メモを暗号化している鍵。上の2つとは別のもの。「鍵」と略さない。`vault.json` は「暗号鍵のファイル」（encryption key file）。
+- **Google Drive**：「Drive」と略さない。接続の相手も「Google」ではなく「Google Drive」。
+- **書き写した紙**：「控え」とは言わない。
+- 入れ替わる前のものは「前の」（previous）。「古い」「以前の」と混ぜない。以前に保存したバックアップは「以前のバックアップ」。
+- 運営者も「開発者」と呼ぶ。端末のデータを消す操作は「初期化」、強さの判定は「強度」。
+
 ## 安全性に関わる設計（変えるなら、先に人間に確認する）
 - マスターパスワードの入力欄は `type="password"`。CSS（`-webkit-text-security`）の伏せ字に置き換えない。
 - 初期設定：マスターパスワードの確認欄は置かない。最後のステップで `unlockVaultWithPassword` により照合し、通るまで `commitNewVault` を呼ばない（平文との文字列比較はしない）。Step 03 中に `password` と `generatedKey` を state に保持するのは「戻る」操作のためのみとし、`commitNewVault` 成功時に必ず破棄する。Step 03 で決め直すときは `password` だけを破棄し、紙に書き写し済みの `generatedKey` は残して `rewrapPendingVaultPassword` でパスワード用スロットだけを巻き直す。

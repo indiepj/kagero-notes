@@ -73,14 +73,14 @@ export async function getValidGoogleAccessToken(forceRefresh = false): Promise<s
         clearCachedAccessToken()
         throw new AuthSessionError(
           'REAUTH_REQUIRED',
-          t('Googleとの接続が切れました。つなぎ直してください。')
+          t('Google Driveとの接続が切れました。つなぎ直してください。')
         )
       }
 
       if (!res.ok) {
         throw new AuthSessionError(
           'SERVER_ERROR',
-          t('Googleにつなげませんでした（{0}）。', res.status)
+          t('Google Driveにつなげませんでした（{0}）。', res.status)
         )
       }
 
@@ -93,7 +93,7 @@ export async function getValidGoogleAccessToken(forceRefresh = false): Promise<s
       if (err instanceof AuthSessionError) throw err
       throw new AuthSessionError(
         'OFFLINE',
-        t('Googleにつなげませんでした。通信を確かめてください。')
+        t('Google Driveにつなげませんでした。通信を確かめてください。')
       )
     } finally {
       inflightRefresh = null

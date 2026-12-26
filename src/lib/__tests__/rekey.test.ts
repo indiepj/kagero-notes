@@ -115,11 +115,11 @@ describe('rekeyVault', () => {
     const { old, next, write } = await setUp()
     const before = (await repo.getNote('a'))!.document
     await rekeyVault(old.vaultKey, next, repo)
-    await expect(write('a', 'late')).rejects.toThrow(/別の画面/)
-    await expect(repo.saveNotePosition(before, before)).rejects.toThrow(/別の画面/)
+    await expect(write('a', 'late')).rejects.toThrow(/別のタブ/)
+    await expect(repo.saveNotePosition(before, before)).rejects.toThrow(/別のタブ/)
     await expect(
       repo.softDeleteNote('a', { ...before, deleted_at: before.updated_at })
-    ).rejects.toThrow(/別の画面/)
-    await expect(repo.restoreNote('b', before)).rejects.toThrow(/別の画面/)
+    ).rejects.toThrow(/別のタブ/)
+    await expect(repo.restoreNote('b', before)).rejects.toThrow(/別のタブ/)
   })
 })

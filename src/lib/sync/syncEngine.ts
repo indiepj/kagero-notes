@@ -231,7 +231,7 @@ export async function runDeltaSync(options: SyncEngineOptions): Promise<SyncResu
     const raw = await drive.downloadFile(remoteVaultFile.id)
     const parsed = parseJsonStrict(raw)
     if (!validateVaultDocument(parsed)) {
-      throw new Error(t('Google Driveにある鍵が壊れています。'))
+      throw new Error(t('Google Driveにある暗号鍵のファイルが壊れています。'))
     }
     localVaultMeta = await repo.saveVaultMeta(parsed, {
       drive_file_id: remoteVaultFile.id,
@@ -271,7 +271,7 @@ export async function runDeltaSync(options: SyncEngineOptions): Promise<SyncResu
       const raw = await drive.downloadFile(remoteVaultFile.id)
       const parsed = parseJsonStrict(raw)
       if (!validateVaultDocument(parsed)) {
-        throw new Error(t('Google Driveにある鍵が壊れています。'))
+        throw new Error(t('Google Driveにある暗号鍵のファイルが壊れています。'))
       }
 
       // CRITICAL GUARD: Refuse to overwrite or mix different Vaults!

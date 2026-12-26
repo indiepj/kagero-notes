@@ -81,7 +81,7 @@ export async function backupCloudVault(
   const files = await drive.listAppDataFiles()
   const vaultFile = files.find((f) => f.name === VAULT_FILENAME)
   if (!vaultFile) {
-    throw new Error(t('Google Driveに鍵が見つかりませんでした。'))
+    throw new Error(t('Google Driveに暗号鍵のファイルが見つかりませんでした。'))
   }
   const vault = parseJson(await drive.downloadFile(vaultFile.id))
   if (!validateVaultDocument(vault) || (vault as VaultDocument).vault_id !== expectedVaultId) {

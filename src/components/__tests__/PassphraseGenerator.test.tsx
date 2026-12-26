@@ -25,12 +25,12 @@ describe('PassphraseGenerator', () => {
 
     fireEvent.click(screen.getByRole('button', { name: '新しく始める' }))
     fireEvent.click(screen.getByRole('button', { name: 'ランダムな単語で作る' }))
-    expect(await screen.findByRole('dialog', { name: 'パスフレーズの候補' })).toBeTruthy()
+    expect(await screen.findByRole('dialog', { name: 'マスターパスワードの候補' })).toBeTruthy()
     const value = (await screen.findByTestId('passphrase-value')).textContent ?? ''
     expect(value).toMatch(SIX_WORDS)
 
-    fireEvent.click(screen.getByRole('button', { name: 'このパスフレーズを使う' }))
-    expect(screen.queryByRole('dialog', { name: 'パスフレーズの候補' })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'このマスターパスワードを使う' }))
+    expect(screen.queryByRole('dialog', { name: 'マスターパスワードの候補' })).toBeNull()
 
     const pw = document.getElementById('setup-pw') as HTMLInputElement
     expect(pw.value).toBe(value)
@@ -58,7 +58,7 @@ describe('PassphraseGenerator', () => {
     }
     expect(screen.getByText(/引き直しは数回まで/)).toBeTruthy()
 
-    fireEvent.click(screen.getByRole('button', { name: 'パスフレーズの候補を閉じる' }))
+    fireEvent.click(screen.getByRole('button', { name: 'マスターパスワードの候補を閉じる' }))
     expect(screen.queryByTestId('passphrase-value')).toBeNull()
     expect(onUse).not.toHaveBeenCalled()
   })
@@ -67,10 +67,10 @@ describe('PassphraseGenerator', () => {
     render(<PassphraseGenerator onUse={vi.fn()} />)
 
     fireEvent.click(screen.getByRole('button', { name: 'ランダムな単語で作る' }))
-    const dialog = await screen.findByRole('dialog', { name: 'パスフレーズの候補' })
+    const dialog = await screen.findByRole('dialog', { name: 'マスターパスワードの候補' })
     expect(dialog.parentElement?.className).toContain('z-[60]')
 
     fireEvent.keyDown(window, { key: 'Escape' })
-    expect(screen.queryByRole('dialog', { name: 'パスフレーズの候補' })).toBeNull()
+    expect(screen.queryByRole('dialog', { name: 'マスターパスワードの候補' })).toBeNull()
   })
 })

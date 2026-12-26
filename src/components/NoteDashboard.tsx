@@ -466,7 +466,9 @@ export function NoteDashboard() {
               onClick={() => void handleSyncClick()}
               className="kagero-btn-primary kagero-action"
             >
-              {googleConnected && !needsReauth ? t('もう一度同期する') : t('Googleにつなぎ直す')}
+              {googleConnected && !needsReauth
+                ? t('もう一度同期する')
+                : t('Google Driveにつなぎ直す')}
             </button>
           </div>
         )}
@@ -481,7 +483,7 @@ export function NoteDashboard() {
             <h2 className="kagero-title text-2xl leading-snug">{t('まだメモがありません')}</h2>
             <p className="mt-2.5 mb-7 text-base leading-[30px]">
               {t(
-                'パスワード、暗証番号、人に見せたくない控えなどを書いておけます。書いたものは、この端末の中で暗号化して保存します。'
+                'パスワード、暗証番号、人に見せたくない情報などを書いておけます。書いたものは、この端末の中で暗号化して保存します。'
               )}
             </p>
             {!wide && (

@@ -12,7 +12,7 @@ export function MasterPasswordSettings({ onStart }: { onStart: (flow: SettingsFl
         <SettingsHeading icon={KeyRound} title={t('マスターパスワードを変える')}>
           <p className="text-sm leading-relaxed text-[var(--kagero-muted)]">
             {t(
-              '変えても、メモはそのまま使えます。以前に保存したバックアップは、そのときのマスターパスワードで開きます。人に知られたおそれがあるときは、下の「緊急用リカバリーキーと一緒に作り直す」を使ってください。'
+              '変えても、メモはそのまま使えます。以前のバックアップは、保存したときのマスターパスワードで開きます。マスターパスワードを人に知られたおそれがあるときは、下の「緊急用リカバリーキーと一緒に作り直す」を使ってください。'
             )}
           </p>
         </SettingsHeading>
@@ -32,7 +32,7 @@ export function MasterPasswordSettings({ onStart }: { onStart: (flow: SettingsFl
         >
           <p className="text-sm leading-relaxed text-[var(--kagero-muted)]">
             {t(
-              'マスターパスワードやリカバリーキーを、人に知られたおそれがあるときに使います。新しい鍵ですべてのメモを暗号化し直すので、これから書く内容は、前のパスワードやキーでは読めません。'
+              'マスターパスワードや緊急用リカバリーキーを、人に知られたおそれがあるときに使います。新しい暗号鍵ですべてのメモを暗号化し直すので、これから書く内容は、前のマスターパスワードや前の緊急用リカバリーキーでは読めません。'
             )}
           </p>
         </SettingsHeading>

@@ -104,7 +104,7 @@ export function BackupSettings() {
     const isForeignVault = loadedArchive.vault.vault_id !== vaultDoc.vault_id
     if (isForeignVault && !verifyCredValue) {
       showError(
-        t('マスターパスワードかリカバリーキーが必要です'),
+        t('マスターパスワードか緊急用リカバリーキーが必要です'),
         t(
           '別のデータのバックアップです。そのバックアップのマスターパスワードか緊急用リカバリーキーを入力してください。'
         )
@@ -174,7 +174,7 @@ export function BackupSettings() {
           className="kagero-btn-primary kagero-action"
         >
           {exportingBackup && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-          {t('バックアップをダウンロード')}
+          {t('バックアップを保存する')}
         </button>
       </section>
 

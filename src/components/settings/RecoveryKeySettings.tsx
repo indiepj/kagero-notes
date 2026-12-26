@@ -70,7 +70,7 @@ export function RecoveryKeySettings() {
       showSuccess(
         t('新しい緊急用リカバリーキーに切り替えました'),
         t(
-          '古いキーでも、以前のバックアップやGoogle Driveの履歴は開けます。古いキーを書いた紙は、安全に処分してください。'
+          '前の緊急用リカバリーキーでも、以前のバックアップやGoogle Driveの履歴は開けます。前の緊急用リカバリーキーを書き写した紙は、安全に処分してください。'
         )
       )
     } catch (err) {
@@ -88,10 +88,10 @@ export function RecoveryKeySettings() {
     <>
       {/* Dry-Run Verification */}
       <section className="kagero-section space-y-3 p-4">
-        <SettingsHeading icon={ShieldCheck} title={t('控えたキーを確かめる')}>
+        <SettingsHeading icon={ShieldCheck} title={t('書き写した緊急用リカバリーキーを確かめる')}>
           <p className="text-sm leading-relaxed text-[var(--kagero-muted)]">
             {t(
-              '紙に控えた緊急用リカバリーキーで、本当に開けるかを試します。データは何も変わりません。'
+              '紙に書き写した緊急用リカバリーキーで、本当に開けるかを試します。データは何も変わりません。'
             )}
           </p>
         </SettingsHeading>
@@ -139,7 +139,7 @@ export function RecoveryKeySettings() {
                 className="inline-flex items-center gap-1 text-sm font-medium text-[var(--kagero-warn)]"
               >
                 <XCircle className="h-4 w-4" />
-                {t('合いません。書き間違いか、古いキーです。')}
+                {t('合いません。書き間違いか、前の緊急用リカバリーキーです。')}
               </span>
             )}
           </div>
@@ -148,10 +148,14 @@ export function RecoveryKeySettings() {
 
       {/* Rotate Recovery Key */}
       <section className="kagero-section space-y-3 p-4">
-        <SettingsHeading icon={RefreshCw} title={t('新しいキーに替える')} tone="care">
+        <SettingsHeading
+          icon={RefreshCw}
+          title={t('新しい緊急用リカバリーキーに切り替える')}
+          tone="care"
+        >
           <p className="text-sm leading-relaxed text-[var(--kagero-muted)]">
             {t(
-              '控えをなくしたときに使います。「切り替える」を押すまでは、今のキーのままです。切り替えたあとも、以前のバックアップやGoogle Driveの履歴は古いキーで開けます。控えを人に見られたおそれがあるときは、「マスターパスワード」にある「緊急用リカバリーキーと一緒に作り直す」を使ってください。'
+              '書き写した紙をなくしたときに使います。「切り替える」を押すまでは、今の緊急用リカバリーキーのままです。切り替えたあとも、以前のバックアップやGoogle Driveの履歴は、前の緊急用リカバリーキーで開けます。紙を人に見られたおそれがあるときは、「マスターパスワード」にある「緊急用リカバリーキーと一緒に作り直す」を使ってください。'
             )}
           </p>
         </SettingsHeading>
@@ -175,7 +179,7 @@ export function RecoveryKeySettings() {
               className="kagero-btn-ghost kagero-action"
             >
               {rotating && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-              {t('新しいキーを作る')}
+              {t('新しい緊急用リカバリーキーを作る')}
             </button>
           </form>
         ) : (

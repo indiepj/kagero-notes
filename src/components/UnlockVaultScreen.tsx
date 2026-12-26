@@ -136,7 +136,7 @@ export function UnlockVaultScreen() {
         } else {
           setError(
             t(
-              'この緊急用リカバリーキーでは開けません。古いキーか、別のデータのキーかもしれません。'
+              'この緊急用リカバリーキーでは開けません。前の緊急用リカバリーキーか、別のデータの緊急用リカバリーキーかもしれません。'
             )
           )
         }
@@ -239,7 +239,7 @@ export function UnlockVaultScreen() {
           <div className="kagero-section space-y-6 p-6 sm:p-8">
             <div className="space-y-2">
               <StepHeading
-                title={t('端末のデータをすべて消す')}
+                title={t('この端末のデータを初期化する')}
                 backLabel={t('前の画面に戻る')}
                 onBack={() => {
                   setError('')
@@ -249,7 +249,7 @@ export function UnlockVaultScreen() {
               />
               <p className="text-sm leading-relaxed text-[var(--kagero-muted)]">
                 {t(
-                  'マスターパスワードも緊急用リカバリーキーもないときは、この端末のデータをすべて消して、最初からやり直せます。'
+                  'マスターパスワードも緊急用リカバリーキーもないときは、この端末のデータを初期化して、最初からやり直せます。'
                 )}
               </p>
             </div>
@@ -273,7 +273,9 @@ export function UnlockVaultScreen() {
 
         <div className="relative z-10 w-full max-w-lg space-y-4 pb-8">
           <div className="flex items-center justify-between px-1">
-            <p className="text-sm font-semibold">{t('忘れたとき')}</p>
+            <p className="text-balance pr-3 text-sm font-semibold [word-break:auto-phrase]">
+              {t('マスターパスワードを忘れたとき')}
+            </p>
             <StepIndicator
               step={recoveryStep === 'key' ? 1 : recoveryStep === 'new-password' ? 2 : 3}
               total={3}
@@ -287,12 +289,12 @@ export function UnlockVaultScreen() {
                   <StepHeading
                     step={1}
                     title={t('緊急用リカバリーキーを入力')}
-                    backLabel={t('マスターパスワード入力に戻る')}
+                    backLabel={t('マスターパスワードの入力に戻る')}
                     onBack={exitRecoveryMode}
                   />
                   <p className="text-sm leading-relaxed text-[var(--kagero-muted)]">
                     {t(
-                      '紙に控えた緊急用リカバリーキーを入力してください。合っていれば、新しいマスターパスワードを決められます。'
+                      '紙に書き写した緊急用リカバリーキーを入力してください。合っていれば、新しいマスターパスワードを決められます。'
                     )}
                   </p>
                 </div>
@@ -375,7 +377,7 @@ export function UnlockVaultScreen() {
                   />
                   <p className="text-sm leading-relaxed text-[var(--kagero-muted)]">
                     {t(
-                      'これからKageroを開くたびに入力する新しいパスワードです。これまでのメモはそのまま開けます。'
+                      'これからKageroを開くたびに入力するマスターパスワードです。これまでのメモはそのまま開けます。'
                     )}
                   </p>
                 </div>
@@ -419,7 +421,7 @@ export function UnlockVaultScreen() {
                 step={3}
                 inputId="recover-verify"
                 description={t(
-                  'Step 02で決めた新しいマスターパスワードを、画面を見ずに入力してください。思い出せないときは、控えた紙を見てもかまいません。'
+                  'Step 02で決めた新しいマスターパスワードを、画面を見ずに入力してください。思い出せないときは、書き写した紙を見てもかまいません。'
                 )}
                 submitLabel={t('変更して開く')}
                 submittingLabel={t('確かめています…')}

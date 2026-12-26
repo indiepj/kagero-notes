@@ -116,7 +116,7 @@ export function MasterPasswordCreatorField({
             {isPasswordValid && value !== drawn && (
               <p className="text-sm text-[var(--kagero-text)]">
                 {t(
-                  '自分で考えた文は、この判定より弱いことがあります。確実なのは「ランダムな単語で作る」です。'
+                  '自分で考えた文は、表示される強度より弱いことがあります。確実なのは「ランダムな単語で作る」です。'
                 )}
               </p>
             )}

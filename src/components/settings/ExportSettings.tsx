@@ -35,7 +35,7 @@ export function ExportSettings({ onOpenBackup }: { onOpenBackup: () => void }) {
       )
       setEscapeConsent(false)
       showSuccess(
-        t('メモを取り出しました'),
+        t('メモをエクスポートしました'),
         t('暗号化されていないファイルです。使い終わったら削除してください。')
       )
     } catch {
@@ -55,7 +55,7 @@ export function ExportSettings({ onOpenBackup }: { onOpenBackup: () => void }) {
         {t('を使ってください。')}
       </p>
       <section className="kagero-section space-y-4 border-[var(--kagero-warn)]/35 p-4">
-        <SettingsHeading icon={AlertTriangle} title={t('暗号化せずに取り出す')} tone="warn">
+        <SettingsHeading icon={AlertTriangle} title={t('暗号化せずにエクスポートする')} tone="warn">
           <p className="text-sm leading-relaxed text-[var(--kagero-text)]">
             {t('すべてのメモを、ほかのアプリでも開けるMarkdownファイルにして、ZIPにまとめます。')}
             <strong className="text-[var(--kagero-warn)]">
@@ -106,7 +106,7 @@ export function ExportSettings({ onOpenBackup }: { onOpenBackup: () => void }) {
             className="kagero-btn-ghost kagero-action"
           >
             {exportingEscape && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-            {t('ZIPをダウンロード')}
+            {t('ZIPを保存する')}
           </button>
         </form>
       </section>

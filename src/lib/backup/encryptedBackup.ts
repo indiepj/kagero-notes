@@ -93,14 +93,14 @@ export async function parseAndVerifyBackupArchive(
   const obj = parsed as Record<string, unknown>
   if (obj.format_version !== BACKUP_FORMAT_VERSION) {
     throw new Error(
-      t('この版のKageroでは読めない形式です（形式{0}）。', String(obj.format_version))
+      t('このバージョンのKageroでは読めない形式です（形式{0}）。', String(obj.format_version))
     )
   }
   if (typeof obj.exported_at !== 'string' || typeof obj.integrity_sha256 !== 'string') {
     throw new Error(t('バックアップファイルの一部が欠けています。'))
   }
   if (!validateVaultDocument(obj.vault)) {
-    throw new Error(t('バックアップの中の鍵が壊れています。'))
+    throw new Error(t('バックアップの中の暗号鍵のファイルが壊れています。'))
   }
   if (!Array.isArray(obj.notes) || !obj.notes.every((n) => validateEncryptedNoteDocument(n))) {
     throw new Error(t('バックアップの中に、形式のおかしいメモがあります。'))

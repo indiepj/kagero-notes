@@ -1,0 +1,60 @@
+import { describe, expect, it } from 'vitest'
+import { en } from './en'
+
+/*
+ * One thing, one name, even where it reads heavily: a recovery key called just "key" was taken for
+ * the encryption key, which is something else. The names are listed in AGENTS.md.
+ */
+const pages = Object.values(
+  import.meta.glob(['/README.md', '/public/privacy.html'], {
+    query: '?raw',
+    import: 'default',
+    eager: true
+  }) as Record<string, string>
+)
+const pagesInEnglish = Object.values(
+  import.meta.glob(['/README.en.md', '/public/privacy-en.html'], {
+    query: '?raw',
+    import: 'default',
+    eager: true
+  }) as Record<string, string>
+)
+
+const japanese = [...Object.keys(en), ...pages]
+const english = [...Object.values(en), ...pagesInEnglish]
+
+/** What is left of each text around the shortened name, for a message that shows where it is */
+const found = (texts: string[], shortened: RegExp) =>
+  texts.flatMap((text) =>
+    [...text.matchAll(shortened)].map((m) => text.slice(Math.max(0, m.index - 20), m.index + 20))
+  )
+
+describe('names', () => {
+  it('never shortens the recovery key', () => {
+    expect(found(japanese, /(?<!緊急用)リカバリ/g)).toEqual([])
+    // The keys of a keyboard are another matter
+    expect(found(japanese, /(?<!緊急用リカバリー|矢印)キー(?!ボード|を押す)/g)).toEqual([])
+    expect(found(english, /(?<!recovery |encryption |note |a |arrow )\bkeys?\b/gi)).toEqual([])
+  })
+
+  it('never shortens the encryption key', () => {
+    // A door is unlocked in the example of a made-up scene
+    expect(found(japanese, /(?<!暗号|メモの)鍵(?!を開けると)/g)).toEqual([])
+  })
+
+  it('never shortens Google Drive', () => {
+    expect(found(japanese, /(?<!Google )Drive/g)).toEqual([])
+    expect(found(english, /(?<!Google )\bDrive\b/g)).toEqual([])
+  })
+
+  it('says master password for the master password, and password only for others', () => {
+    expect(found(japanese, /パスフレーズ|控え/g)).toEqual([])
+    expect(found(english, /(?<!lib\/)passphrase/gi)).toEqual([])
+    const others =
+      /^(パスワード|パスワードを作る|パスワードをコピーしました|よく使われているパスワード|Kageroを開くたびに入力する、ただひとつの|パスワード、暗証番号)|パスワードを破る|「パスワードを保存しますか|Googleアカウントのパスワード|メモに書いてあるパスワード/
+    const shortened = Object.keys(en).filter(
+      (text) => /(?<!マスター)パスワード/.test(text) && !others.test(text)
+    )
+    expect(shortened).toEqual([])
+  })
+})

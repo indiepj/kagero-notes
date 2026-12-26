@@ -53,7 +53,7 @@ export function useRekey(
           void syncNow({ silent: true })
           throw new RekeyCloudError(
             t(
-              'この端末は新しい鍵に切り替わりましたが、Google Driveの入れ替えが終わっていません。設定を閉じて、一覧の上の案内を見てください。{0}',
+              'この端末は新しい暗号鍵に切り替わりましたが、Google Driveの入れ替えが終わっていません。設定を閉じて、一覧の上の案内を見てください。{0}',
               err instanceof Error ? t('（原因：{0}）', err.message) : ''
             )
           )

@@ -25,7 +25,7 @@ export class OtherVaultError extends Error {
   constructor() {
     super(
       t(
-        '別の画面で、鍵が作り直されました。書いた内容をほかの場所に控えてから、ページを読み込み直してください。'
+        'Kageroを開いている別のタブで、暗号鍵が作り直されました。書いた内容をほかの場所にコピーしてから、ページを読み込み直してください。'
       )
     )
     this.name = 'OtherVaultError'

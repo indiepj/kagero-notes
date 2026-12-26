@@ -35,12 +35,12 @@ export function DriveSettings({ onClose }: { onClose: () => void }) {
         <SettingsHeading icon={Cloud} title={t('Google Driveとの同期')}>
           <p className="text-sm leading-relaxed text-[var(--kagero-muted)]">
             {t(
-              'メモはまずこの端末に保存します。あなたのGoogle Driveにつなぐと、暗号化したものだけを自動で同期します。保存先はKagero専用の場所で、Driveのファイル一覧には出ません。'
+              'メモはまずこの端末に保存します。あなたのGoogle Driveにつなぐと、メモを暗号化してから自動で同期します。保存先はKagero専用の場所で、Google Driveのファイル一覧には出ません。'
             )}
           </p>
           <p className="text-sm leading-relaxed text-[var(--kagero-text)]">
             {t(
-              '消したり書き直したりした内容も同期されます。控えを残すには、バックアップを保存してください。'
+              '消したり書き直したりした内容も同期されます。今のメモを別に残しておくには、バックアップを保存してください。'
             )}
           </p>
           <PrivacyLink className="kagero-hit" />
@@ -114,10 +114,14 @@ export function DriveSettings({ onClose }: { onClose: () => void }) {
 
       {googleConnected && (
         <section className="kagero-section space-y-3 p-4">
-          <SettingsHeading icon={History} title={t('以前の鍵に戻す')} tone="care">
+          <SettingsHeading
+            icon={History}
+            title={t('以前のマスターパスワードと緊急用リカバリーキーに戻す')}
+            tone="care"
+          >
             <p className="text-sm leading-relaxed text-[var(--kagero-muted)]">
               {t(
-                'マスターパスワードやリカバリーキーの変更がうまくいかなかったときに、Google Driveに残っている以前の鍵に戻せます。ふだんは使いません。'
+                'マスターパスワードや緊急用リカバリーキーの変更がうまくいかなかったときに、Google Driveの履歴を使って、以前のマスターパスワードと緊急用リカバリーキーに戻せます。ふだんは使いません。'
               )}
             </p>
           </SettingsHeading>
@@ -130,11 +134,11 @@ export function DriveSettings({ onClose }: { onClose: () => void }) {
                 const revs = await listDriveVaultRevisions()
                 setDriveRevisions(revs)
                 if (revs.length === 0) {
-                  showSuccess(t('以前の鍵は残っていませんでした'))
+                  showSuccess(t('戻せる日時はありませんでした'))
                 }
               } catch (err) {
                 showError(
-                  t('以前の鍵を調べられませんでした'),
+                  t('戻せる日時を調べられませんでした'),
                   err instanceof Error ? err.message : undefined
                 )
               } finally {
@@ -144,7 +148,7 @@ export function DriveSettings({ onClose }: { onClose: () => void }) {
             className="kagero-btn-ghost kagero-action"
           >
             {loadingDriveRevs && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-            {t('以前の鍵を探す')}
+            {t('戻せる日時を探す')}
           </button>
 
           {driveRevisions.length > 0 && (
@@ -167,25 +171,25 @@ export function DriveSettings({ onClose }: { onClose: () => void }) {
                     disabled={restoringRevId === rev.id}
                     onClick={async () => {
                       const ok = await confirm({
-                        title: t('この鍵に戻しますか'),
+                        title: t('以前のマスターパスワードと緊急用リカバリーキーに戻しますか'),
                         description: t(
-                          '{0} の鍵に戻します。戻すとロックされるので、そのときのマスターパスワードで開いてください。',
+                          '{0} のマスターパスワードと緊急用リカバリーキーに戻します。戻すとロックされるので、そのときのマスターパスワードで開いてください。',
                           formatDateTime(rev.modifiedTime)
                         ),
-                        confirmLabel: t('この鍵に戻す')
+                        confirmLabel: t('この日時に戻す')
                       })
                       if (!ok) return
                       setRestoringRevId(rev.id)
                       try {
                         await restoreDriveVaultRevision(rev.id)
                         showSuccess(
-                          t('以前の鍵に戻しました'),
+                          t('以前のマスターパスワードと緊急用リカバリーキーに戻しました'),
                           t('そのときのマスターパスワードで開いてください。')
                         )
                         onClose()
                       } catch (err) {
                         showError(
-                          t('鍵を戻せませんでした'),
+                          t('以前のマスターパスワードと緊急用リカバリーキーに戻せませんでした'),
                           err instanceof Error ? err.message : undefined
                         )
                       } finally {
@@ -194,7 +198,7 @@ export function DriveSettings({ onClose }: { onClose: () => void }) {
                     }}
                     className="kagero-btn-ghost shrink-0"
                   >
-                    {restoringRevId === rev.id ? t('戻しています…') : t('この鍵に戻す')}
+                    {restoringRevId === rev.id ? t('戻しています…') : t('この日時に戻す')}
                   </button>
                 </div>
               ))}

@@ -236,7 +236,7 @@ describe('UnlockVaultScreen 3-step recovery flow', () => {
     expect(screen.getByRole('heading', { name: '01. 緊急用リカバリーキーを入力' })).toBeTruthy()
     expect((document.getElementById('recover-rk') as HTMLTextAreaElement).value).toBe('')
 
-    fireEvent.click(screen.getByRole('button', { name: 'マスターパスワード入力に戻る' }))
+    fireEvent.click(screen.getByRole('button', { name: 'マスターパスワードの入力に戻る' }))
     expect(screen.getByRole('button', { name: 'マスターパスワードを忘れたとき' })).toBeTruthy()
   })
 
@@ -338,7 +338,9 @@ describe('UnlockVaultScreen 3-step recovery flow', () => {
       })
     )
 
-    expect(await screen.findByRole('heading', { name: '端末のデータをすべて消す' })).toBeTruthy()
+    expect(
+      await screen.findByRole('heading', { name: 'この端末のデータを初期化する' })
+    ).toBeTruthy()
     const submitBtn = screen.getByRole('button', {
       name: 'この端末のデータを初期化する'
     }) as HTMLButtonElement

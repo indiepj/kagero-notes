@@ -68,7 +68,7 @@ export function ResetDevicePanel({ inputId, onReset, compact = false }: ResetDev
       >
         <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--kagero-warn)]" />
         <ul className="space-y-1">
-          <li>{t('この端末のメモ、書き直す前の内容、鍵がすべて消えます。')}</li>
+          <li>{t('この端末のメモ、書き直す前の内容、暗号鍵がすべて消えます。')}</li>
           {counts && counts.unsynced > 0 ? (
             <li className="font-semibold text-[var(--kagero-warn)]">
               {t(

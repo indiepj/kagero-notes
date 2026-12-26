@@ -106,7 +106,9 @@ describe('SettingsDialog', () => {
     )
 
     expect(
-      screen.getByText(/以前のバックアップやGoogle Driveの履歴は古いキーで開けます/)
+      screen.getByText(
+        /以前のバックアップやGoogle Driveの履歴は、前の緊急用リカバリーキーで開けます/
+      )
     ).toBeTruthy()
   })
 
@@ -144,7 +146,7 @@ describe('SettingsDialog', () => {
     fireEvent.change(screen.getByLabelText('今のマスターパスワード'), {
       target: { value: 'current-password' }
     })
-    fireEvent.click(screen.getByRole('button', { name: '新しいキーを作る' }))
+    fireEvent.click(screen.getByRole('button', { name: '新しい緊急用リカバリーキーを作る' }))
 
     const blocks = await screen.findByRole('list', { name: '緊急用リカバリーキー（ブロックごと）' })
     expect(blocks.querySelectorAll('li')).toHaveLength(rk.split('-').length)
@@ -178,7 +180,7 @@ describe('SettingsDialog', () => {
       </ToastProvider>
     )
     fireEvent.change(screen.getByLabelText('今のマスターパスワード'), { target: { value: 'pw' } })
-    fireEvent.click(screen.getByRole('button', { name: '新しいキーを作る' }))
+    fireEvent.click(screen.getByRole('button', { name: '新しい緊急用リカバリーキーを作る' }))
     const name = '緊急用リカバリーキー（ブロックごと）'
     await screen.findByRole('list', { name })
 
@@ -383,13 +385,13 @@ describe('SettingsDialog', () => {
 
     // Exporting and erasing sit apart: neither is on the other's page
     fireEvent.click(screen.getByRole('button', { name: 'エクスポート' }))
-    expect(screen.getByRole('button', { name: 'ZIPをダウンロード' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'ZIPを保存する' })).toBeTruthy()
     expect(screen.queryByRole('button', { name: 'この端末のデータを初期化する' })).toBeNull()
 
     expect(screen.getByText(/Kageroに戻せる形で残すには/)).toBeTruthy()
 
     fireEvent.click(screen.getByRole('button', { name: '初期化' }))
-    expect(screen.queryByRole('button', { name: 'ZIPをダウンロード' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'ZIPを保存する' })).toBeNull()
     const submitBtn = screen.getByRole('button', {
       name: 'この端末のデータを初期化する'
     }) as HTMLButtonElement
