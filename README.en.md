@@ -32,7 +32,7 @@ Each note is encrypted with a key of its own, using AES-256-GCM. Only two things
 
 - Encrypted data leaking from Google Drive or from the storage of your device. The only way to read it is to guess the master password, so choose a strong one.
 - Tampering that swaps one note’s ciphertext for another’s or alters part of it. This is noticed when the note is opened. A forged key file is noticed and put right by a device where Kagero is unlocked.
-- Walking away from the screen. It is covered after 30 seconds without activity and locks after 5 minutes.
+- Walking away from the screen. It is covered after 30 seconds without activity (2 minutes while a recovery key is shown to be written down) and locks after 5 minutes.
 
 **It does not protect against**
 

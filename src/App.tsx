@@ -9,14 +9,17 @@ import { ToastProvider, useToast } from '@/context/ToastContext'
 import { useVault, VaultProvider } from '@/context/VaultContext'
 import { AUTO_LOCK_MS, useInactivityTimer } from '@/hooks/useInactivityTimer'
 import { t, useLanguage } from '@/i18n'
+import { useCoverAfterMs } from '@/lib/screenCovered'
 
 function VaultShell() {
   const { isBooting, hasVault, isUnlocked, lockVault } = useVault()
   const { showInfo } = useToast()
+  const overlayTimeoutMs = useCoverAfterMs()
 
   const { showOverlay, dismissOverlay } = useInactivityTimer({
     // On every screen: a recovery key or a password may be in sight before the notes are open
     enabled: !isBooting,
+    overlayTimeoutMs,
     lockTimeoutMs: isUnlocked ? AUTO_LOCK_MS : Number.POSITIVE_INFINITY,
     onLock: () => {
       lockVault()

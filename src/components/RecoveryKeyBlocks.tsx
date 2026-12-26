@@ -1,4 +1,5 @@
 import { t } from '@/i18n'
+import { useCoverLater } from '@/lib/screenCovered'
 
 /** 「KG1-XXXX-…」をハイフン区切りのブロックに分け、01から連番を振る（01〜15） */
 function splitRecoveryKey(formatted: string): { pos: string; text: string }[] {
@@ -17,6 +18,7 @@ interface RecoveryKeyBlocksProps {
  * クリップボード履歴に残さないため、コピーボタンは置かない。
  */
 export function RecoveryKeyBlocks({ recoveryKey }: RecoveryKeyBlocksProps) {
+  useCoverLater()
   return (
     <div className="rounded-xl border border-[var(--kagero-accent)]/30 bg-[var(--kagero-bg)] p-4">
       <ol

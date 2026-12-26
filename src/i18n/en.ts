@@ -667,8 +667,8 @@ export const en = {
   '開いた回数、使われた端末の数、Google Driveにつないでいる端末の数を集めます。残すのは日ごとの合計だけで、どの端末かは分かりません。メモの中身や件数は送りません。':
     'Counts how often Kagero is opened, how many devices use it, and how many of them are connected to Google Drive. Only daily totals are kept, and nothing tells which device is which. Your notes, and how many there are, are never sent.',
   利用数を送る: 'Send usage counts',
-  '利用数の合計だけを集めています。設定で止められます。':
-    'Only usage totals are collected. You can turn this off in Settings.',
+  '使い始めると、利用数の合計だけを集めます。あとから設定で止められます。':
+    'Once you start using Kagero, only usage totals are collected. You can turn that off later in the settings.',
   'Googleの画面で許可されなかったので、つなげませんでした。':
     'Could not connect, because access was not allowed on the Google screen.',
   'Google Driveから読み込んでいます…': 'Reading from Google Drive…',

@@ -396,8 +396,8 @@ export function SetupVaultFlow() {
             <PrivacyLink className="min-h-12" />
             <LanguageLink className="min-h-12" />
             {isUsageCounted() && (
-              <p className="w-full text-balance text-center text-sm text-[var(--kagero-muted)]">
-                {t('利用数の合計だけを集めています。設定で止められます。')}
+              <p className="w-full text-balance text-center text-sm [word-break:auto-phrase] text-[var(--kagero-muted)]">
+                {t('使い始めると、利用数の合計だけを集めます。あとから設定で止められます。')}
               </p>
             )}
           </div>
