@@ -6,7 +6,7 @@ describe('VersionFooter', () => {
   it('names the day and the commit, and links to that code', () => {
     const commit = 'ea5b9a2'.padEnd(40, '0')
     render(<VersionFooter date="2026.12.26" commit={commit} />)
-    const link = screen.getByRole('link', { name: 'バージョン 2026.12.26（ea5b9a2）' })
+    const link = screen.getByRole('link', { name: 'Version 2026.12.26 (ea5b9a2)' })
     expect(link.getAttribute('href')).toBe(`https://github.com/indiepj/kagero-notes/tree/${commit}`)
   })
 

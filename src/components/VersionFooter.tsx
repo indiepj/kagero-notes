@@ -1,4 +1,3 @@
-import { t } from '@/i18n'
 import { cn } from '@/lib/utils'
 
 /** The last line of every page: which version is running, with a link to exactly that code */
@@ -21,7 +20,7 @@ export function VersionFooter({
           rel="noopener noreferrer"
           className="kagero-link inline-block py-1 tabular-nums text-[var(--kagero-muted)]"
         >
-          {t('バージョン {0}（{1}）', date, commit.slice(0, 7))}
+          {`Version ${date} (${commit.slice(0, 7)})`}
         </a>
       )}
     </footer>

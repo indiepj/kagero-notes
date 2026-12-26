@@ -702,6 +702,5 @@ export const en = {
   '何も変わらず、今のマスターパスワードのままです。新しく紙に書いた控えは捨ててください。':
     'Nothing changes, and your current master password stays. Throw away anything new you wrote down.',
   途中でやめる: 'Stop',
-  続ける: 'Continue',
-  'バージョン {0}（{1}）': 'Version {0} ({1})'
+  続ける: 'Continue'
 } as const
