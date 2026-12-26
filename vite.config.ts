@@ -68,7 +68,7 @@ export default defineConfig(({ command }) => ({
       },
       workbox: {
         importScripts: ['/key-handoff.js'],
-        globIgnores: ['key-handoff.js'],
+        globIgnores: ['key-handoff.js', 'og-image.png'],
         // The first visit too is served by the worker at once, which key-handoff.js needs
         clientsClaim: true,
         cleanupOutdatedCaches: true,
