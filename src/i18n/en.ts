@@ -696,5 +696,10 @@ export const en = {
   つなげませんでした: 'Could not connect',
   'Google Driveがエラーを返しました（{0}）。': 'Google Drive returned an error ({0}).',
   '開けないメモなので、ゴミ箱へは移せません。消すと元に戻せず、Google Driveからも消えます。ほかの端末で開けるかを、先に確かめてください。':
-    'This note cannot be opened, so it cannot go to the trash. Deleting it is final, and removes it from Google Drive too. First check whether another device can open it.'
+    'This note cannot be opened, so it cannot go to the trash. Deleting it is final, and removes it from Google Drive too. First check whether another device can open it.',
+  'インストールすると、アイコンからすぐ開けます。':
+    'Install Kagero to open it straight from its icon.',
+  インストール: 'Install',
+  この案内を今後出さない: 'Do not show this again',
+  Kageroをインストールする: 'Install Kagero'
 } as const

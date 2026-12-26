@@ -20,6 +20,7 @@ import { useWideLayout } from '@/hooks/useWideLayout'
 import { t } from '@/i18n'
 import { triggerFileDownload } from '@/lib/backup'
 import { cn, describeTitle, formatDateTime, formatFileTimestamp } from '@/lib/utils'
+import { InstallSuggestion } from './InstallSuggestion'
 import { NoteList } from './NoteList'
 import { NotePane, type NotePaneHandle } from './NotePane'
 import { OverwriteCloudVaultModal } from './OverwriteCloudVaultModal'
@@ -283,6 +284,7 @@ export function NoteDashboard() {
 
   const empty = notes.length === 0 && !query
   const canSort = notes.length > 1 && !query
+  const firstNoteAt = notes.map((note) => note.created_at).sort()[0]
 
   const newNoteButton = (className: string) => (
     <button
@@ -426,7 +428,7 @@ export function NoteDashboard() {
             <div className="kagero-actions kagero-actions-card">
               <button
                 type="button"
-                onClick={() => setSettings('recovery')}
+                onClick={() => setSettings('backup')}
                 className="kagero-btn-ghost"
               >
                 {t('先にバックアップを保存する')}
@@ -470,6 +472,11 @@ export function NoteDashboard() {
               {googleConnected && !needsReauth ? t('もう一度同期する') : t('Googleにつなぎ直す')}
             </button>
           </div>
+        )}
+
+        {/* Never on top of something that matters more */}
+        {!empty && !query && !sorting && !syncFailed && !vaultMismatch && (
+          <InstallSuggestion firstNoteAt={firstNoteAt} />
         )}
 
         {empty ? (

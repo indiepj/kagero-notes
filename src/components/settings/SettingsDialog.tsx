@@ -5,6 +5,7 @@ import { useFocusTrap } from '@/hooks/useFocusTrap'
 import { useModalBackHandler } from '@/hooks/useModalBackHandler'
 import { useVisualViewportFrame } from '@/hooks/useVisualViewportFrame'
 import { t } from '@/i18n'
+import { install, useCanInstall } from '@/lib/installPrompt'
 import { cn } from '@/lib/utils'
 import { IconButton } from '../IconButton'
 import { LanguagePicker } from '../LanguageSwitch'
@@ -36,6 +37,7 @@ export function SettingsDialog({
   onClose: () => void
 }) {
   const { vaultDoc, storagePersisted } = useVault()
+  const canInstall = useCanInstall()
   const [tab, setTab] = useState<SectionKey>(section)
   const [opened, setOpened] = useState<ReadonlySet<SectionKey>>(() => new Set([tab]))
   const dialogRef = useRef<HTMLDivElement>(null)
@@ -147,6 +149,15 @@ export function SettingsDialog({
                 <span className="mt-1 block">
                   {t('メモがブラウザに消されにくい設定になっています。')}
                 </span>
+              )}
+              {canInstall && (
+                <button
+                  type="button"
+                  onClick={() => void install()}
+                  className="kagero-link mt-1 block min-h-11 text-sm"
+                >
+                  {t('Kageroをインストールする')}
+                </button>
               )}
             </p>
           </header>
