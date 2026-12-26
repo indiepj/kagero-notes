@@ -31,7 +31,7 @@ export function FeatureList() {
         </Feature>
         <Feature icon={iconSync} title={t('スマホでもパソコンでも使える')}>
           {t(
-            'OSは問いません。暗号化したままGoogle Driveと同期でき、機種変更しても続きから使えます。'
+            'OSも端末も問いません。暗号化してGoogle Driveと同期でき、機種変更後も続きから使えます。'
           )}
         </Feature>
         <Feature icon={iconOffline} title={t('オフラインでも使える')}>
