@@ -15,7 +15,7 @@ export function FeatureList() {
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-x-5 sm:gap-y-6">
         <Feature icon={iconEncryptOnDevice} title={t('エンドツーエンド暗号化')}>
           {t(
-            '端末の中で、あなたしか持たない暗号鍵で暗号化します。GoogleにもKageroの開発者にも読めません。'
+            '端末の中で、あなただけの暗号鍵で暗号化します。GoogleにもKageroの開発者にも読めません。'
           )}
         </Feature>
         <Feature icon={iconOpenSource} title={t('仕組みを公開している')}>

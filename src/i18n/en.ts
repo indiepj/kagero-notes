@@ -425,8 +425,8 @@ export const en = {
   秘密を書くためのメモ帳: 'A notebook for your secrets',
   Kageroの特長: 'About Kagero',
   エンドツーエンド暗号化: 'End-to-end encryption',
-  '端末の中で、あなたしか持たない暗号鍵で暗号化します。GoogleにもKageroの開発者にも読めません。':
-    'Notes are encrypted on your device with an encryption key only you hold. Neither Google nor Kagero’s developer can read them.',
+  '端末の中で、あなただけの暗号鍵で暗号化します。GoogleにもKageroの開発者にも読めません。':
+    'Only you hold the encryption key to your notes. Neither Google nor Kagero’s developer can read them.',
   仕組みを公開している: 'Open about how it works',
   ソースコード: 'The source code',
   'を公開しています。説明どおりか、仕組みに穴がないか、誰でも確かめられます。':

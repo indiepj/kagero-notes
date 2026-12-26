@@ -70,7 +70,10 @@ describe('PassphraseGenerator', () => {
     const dialog = await screen.findByRole('dialog', { name: 'マスターパスワードの候補' })
     expect(dialog.parentElement?.className).toContain('z-[60]')
 
-    fireEvent.keyDown(window, { key: 'Escape' })
-    expect(screen.queryByRole('dialog', { name: 'マスターパスワードの候補' })).toBeNull()
+    // It listens for the key a moment after it is drawn
+    await vi.waitFor(() => {
+      fireEvent.keyDown(window, { key: 'Escape' })
+      expect(screen.queryByRole('dialog', { name: 'マスターパスワードの候補' })).toBeNull()
+    })
   })
 })
