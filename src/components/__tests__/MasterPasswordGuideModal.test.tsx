@@ -23,7 +23,7 @@ describe('MasterPasswordGuideModal', () => {
 
     expect(screen.getByText('秘密を書くためのメモ帳')).toBeTruthy()
     expect(screen.getByText('エンドツーエンド暗号化')).toBeTruthy()
-    expect(screen.getByText('機種変更でも引き継げる')).toBeTruthy()
+    expect(screen.getByText('スマホでもパソコンでも使える')).toBeTruthy()
     expect(screen.getByText('オフラインでも使える')).toBeTruthy()
     expect(screen.getByText('仕組みを公開している')).toBeTruthy()
     // 特長アイコンは4点とも同じ大きさの画像（SVG）で、装飾扱い（alt=""）

@@ -17,6 +17,7 @@
 
 - **Hides secrets on the screen.** Text between backticks (`` ` ``) is hatched over. Press it to copy, or press the eye to see it.
 - **Markdown notes.** A title and a text, nothing else. Checklists can be ticked. You decide the order.
+- **On your phone and computer.** It runs in the browser, whatever the OS, and can be installed on the home screen or desktop. What has been tried on real devices is under [Tested on](#tested-on).
 - **Works offline.** Opening, searching and writing all happen on the device. Only sync needs a connection.
 - **Syncs with your own Google Drive.** There is no Kagero server that holds notes. If two devices edit the same note, both versions are kept.
 - **Ways back.** A recovery key, a trash that keeps notes for 30 days, up to 20 earlier versions of each note, encrypted backups, and export as Markdown.

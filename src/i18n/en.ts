@@ -435,9 +435,9 @@ export const en = {
   ソースコード: 'The source code',
   'を公開しています。説明どおりか、仕組みに穴がないか、誰でも確かめられます。':
     ' is public. Anyone can check that Kagero does what it says, and look for holes in how it works.',
-  機種変更でも引き継げる: 'Comes along to a new phone',
-  '暗号化したまま、自分のGoogle Driveと同期できます。新しい端末でも、続きからそのまま使えます。':
-    'You can sync with your own Google Drive, still encrypted. On a new device, you carry on where you left off.',
+  スマホでもパソコンでも使える: 'On your phone and computer',
+  'OSは問いません。暗号化したままGoogle Driveと同期でき、機種変更しても続きから使えます。':
+    'It runs on any OS. Sync with Google Drive, still encrypted, and carry on from there on a new device.',
   オフラインでも使える: 'Works offline',
   '開く、探す、書くは、すべて端末の中で済みます。電波が届かない場所でも、同じように使えます。':
     'Opening, searching and writing all happen on your device. It works the same in places without a signal.',

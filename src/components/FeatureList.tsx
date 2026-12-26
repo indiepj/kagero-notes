@@ -29,9 +29,9 @@ export function FeatureList() {
           </a>
           {t('を公開しています。説明どおりか、仕組みに穴がないか、誰でも確かめられます。')}
         </Feature>
-        <Feature icon={iconSync} title={t('機種変更でも引き継げる')}>
+        <Feature icon={iconSync} title={t('スマホでもパソコンでも使える')}>
           {t(
-            '暗号化したまま、自分のGoogle Driveと同期できます。新しい端末でも、続きからそのまま使えます。'
+            'OSは問いません。暗号化したままGoogle Driveと同期でき、機種変更しても続きから使えます。'
           )}
         </Feature>
         <Feature icon={iconOffline} title={t('オフラインでも使える')}>
