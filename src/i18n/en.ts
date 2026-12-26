@@ -159,15 +159,15 @@ export const en = {
   '合いません。書き間違いか、前の緊急用リカバリーキーです。':
     'Not correct. It was miscopied, or is a previous recovery key.',
   新しい緊急用リカバリーキーに切り替える: 'Switch to a new recovery key',
-  '書き写した紙をなくしたときに使います。「切り替える」を押すまでは、今の緊急用リカバリーキーのままです。切り替えたあとも、以前のバックアップやGoogle Driveの履歴は、前の緊急用リカバリーキーで開けます。紙を人に見られたおそれがあるときは、「マスターパスワード」にある「緊急用リカバリーキーと一緒に作り直す」を使ってください。':
-    'Use this if you lost the paper. Your current recovery key stays in use until you press “Switch”. After that, the previous recovery key still opens earlier backups and the Google Drive history. If someone may have seen the paper, use “Replace the master password and recovery key” under “Master password” instead.',
+  '書き写した紙をなくしたときに使います。「切り替える」を押すまでは、今の緊急用リカバリーキーのままです。切り替えたあとも、以前のバックアップやGoogle Driveの履歴は、前の緊急用リカバリーキーで開けます。紙を人に見られたおそれがあるときは、「マスターパスワード」にある「暗号鍵を作り直す」を使ってください。':
+    'Use this if you lost the paper. Your current recovery key stays in use until you press “Switch”. After that, the previous recovery key still opens earlier backups and the Google Drive history. If someone may have seen the paper, use “Replace the encryption key” under “Master password” instead.',
   今のマスターパスワード: 'Current master password',
   新しい緊急用リカバリーキーを作る: 'Make a new recovery key',
   緊急用リカバリーキーを紙に書き写しました: 'I have written the recovery key on paper',
   切り替える: 'Switch',
   マスターパスワードを変える: 'Change the master password',
-  '変えても、メモはそのまま使えます。以前のバックアップは、保存したときのマスターパスワードで開きます。マスターパスワードを人に知られたおそれがあるときは、下の「緊急用リカバリーキーと一緒に作り直す」を使ってください。':
-    'Your notes work as before. Earlier backups still open with the master password from when they were saved. If someone may know your master password, use “Replace the master password and recovery key” below instead.',
+  '変えても、メモはそのまま使えます。以前のバックアップは、保存したときのマスターパスワードで開きます。マスターパスワードを人に知られたおそれがあるときは、下の「暗号鍵を作り直す」を使ってください。':
+    'Your notes work as before. Earlier backups still open with the master password from when they were saved. If someone may know your master password, use “Replace the encryption key” below instead.',
   新しいマスターパスワード: 'New master password',
   '準備しています…': 'Preparing…',
   次へ: 'Next',
@@ -388,8 +388,8 @@ export const en = {
   'ほかのサービスから漏れると、そのままKageroでも試されます。':
     'If another service leaks it, it will be tried on Kagero too.',
   定期的に変えなくていい: 'No need to change it regularly',
-  '人に知られたおそれがあるときだけで十分です。そのときは、設定の「緊急用リカバリーキーと一緒に作り直す」を使ってください。':
-    'Change it only if someone may know it. In that case, use “Replace the master password and recovery key” in Settings.',
+  '人に知られたおそれがあるときだけで十分です。そのときは、設定の「暗号鍵を作り直す」を使ってください。':
+    'Change it only if someone may know it. In that case, use “Replace the encryption key” in Settings.',
   マスターパスワードの作り方: 'How to choose a master password',
   '（2026年冬）': '(December 2026)',
   ランダムに引いた6語を使う: 'Use 6 randomly drawn words',
@@ -646,14 +646,13 @@ export const en = {
     'Adds 10 notes with made-up contents each time. If Google Drive is connected, they are synced too. This button is only in versions for testing.',
   '10件追加する': 'Add 10 notes',
   '{0}件のメモを追加しました': 'Added {0|note|notes}',
-  マスターパスワードと緊急用リカバリーキーを作り直しました:
-    'The master password and recovery key have been replaced',
+  暗号鍵を作り直しました: 'The encryption key has been replaced',
   '{0}件のメモを、新しい暗号鍵で暗号化し直しました。前のマスターパスワードと前の緊急用リカバリーキーは、以前のバックアップを開くときだけ使います。':
     'Encrypted {0|note|notes} again with a new encryption key. The previous master password and the previous recovery key are now only for opening earlier backups.',
   'Google Driveの入れ替えが終わっていません': 'Google Drive has not been updated yet',
-  緊急用リカバリーキーと一緒に作り直す: 'Replace the master password and recovery key',
-  'マスターパスワードや緊急用リカバリーキーを、人に知られたおそれがあるときに使います。新しい暗号鍵ですべてのメモを暗号化し直すので、これから書く内容は、前のマスターパスワードや前の緊急用リカバリーキーでは読めません。':
-    'Use this if someone may know your master password or recovery key. It encrypts all your notes again with a new encryption key, so what you write from now on cannot be read with the previous master password or the previous recovery key.',
+  暗号鍵を作り直す: 'Replace the encryption key',
+  'マスターパスワードや緊急用リカバリーキーを、人に知られたおそれがあるときに使います。両方を変えるだけでは、メモを暗号化している暗号鍵は変わりません。暗号鍵を作り直すと、すべてのメモを暗号化し直すので、これから書く内容は、前のマスターパスワードや前の緊急用リカバリーキーでは読めなくなります。マスターパスワードと緊急用リカバリーキーも新しくします。':
+    'Use this if someone may know your master password or recovery key. Changing both does not change the encryption key your notes are encrypted with. Replacing it encrypts all your notes again, so what you write from now on cannot be read with the previous master password or the previous recovery key. You also get a new master password and recovery key.',
   'すでに人の手に渡ったデータと、以前のバックアップは、前のマスターパスワードや前の緊急用リカバリーキーで開けるままです。メモに書いてあるパスワードは、それぞれのサービスで変えてください。':
     'Data someone already has, and earlier backups, still open with the previous master password or the previous recovery key. Change the passwords written in your notes at each service.',
   'ほかの端末では、作り直したあとで「Google Driveのデータに切り替える」を選んでください。同期していない内容は消えるので、先に同期しておいてください。':
@@ -685,7 +684,6 @@ export const en = {
   もう一度試す: 'Try again',
   'つながりましたが、データを読み込めませんでした。しばらくしてから、もう一度お試しください。{0}':
     'Connected, but the data could not be read. Please try again in a while.{0}',
-  両方を作り直す: 'Replace both',
   つなげませんでした: 'Could not connect',
   'Google Driveがエラーを返しました（{0}）。': 'Google Drive returned an error ({0}).',
   '開けないメモなので、ゴミ箱へは移せません。消すと元に戻せず、Google Driveからも消えます。ほかの端末で開けるかを、先に確かめてください。':

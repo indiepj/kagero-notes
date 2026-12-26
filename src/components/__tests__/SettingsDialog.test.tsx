@@ -364,7 +364,7 @@ describe('SettingsDialog', () => {
       press('次へ')
       await heading('04. マスターパスワードを思い出す')
       type('rekey-verify-pw', NEW_PW)
-      press('両方を作り直す')
+      press('暗号鍵を作り直す')
       await waitFor(() =>
         expect(mockVaultState.commitRekey).toHaveBeenCalledWith({ ...rewrapped, recoveryKey })
       )

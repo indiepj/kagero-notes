@@ -63,7 +63,7 @@ export function RekeySteps({ onLeave }: { onLeave: () => void }) {
     try {
       const count = await commitRekey(pending)
       showSuccess(
-        t('マスターパスワードと緊急用リカバリーキーを作り直しました'),
+        t('暗号鍵を作り直しました'),
         t(
           '{0}件のメモを、新しい暗号鍵で暗号化し直しました。前のマスターパスワードと前の緊急用リカバリーキーは、以前のバックアップを開くときだけ使います。',
           count
@@ -79,7 +79,7 @@ export function RekeySteps({ onLeave }: { onLeave: () => void }) {
 
   return (
     <SettingsSteps
-      label={t('緊急用リカバリーキーと一緒に作り直す')}
+      label={t('暗号鍵を作り直す')}
       step={step}
       total={4}
       onBack={back}
@@ -139,7 +139,7 @@ export function RekeySteps({ onLeave }: { onLeave: () => void }) {
           description={t(
             'Step 02で決めた新しいマスターパスワードを、画面を見ずに入力してください。思い出せないときは、書き写した紙を見てもかまいません。'
           )}
-          submitLabel={t('両方を作り直す')}
+          submitLabel={t('暗号鍵を作り直す')}
           submittingLabel={t('作り直しています…')}
           restartLabel={t('新しいマスターパスワードを決め直す')}
           restartHint={t(

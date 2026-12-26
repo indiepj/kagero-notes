@@ -12,7 +12,7 @@ export function MasterPasswordSettings({ onStart }: { onStart: (flow: SettingsFl
         <SettingsHeading icon={KeyRound} title={t('マスターパスワードを変える')}>
           <p className="text-sm leading-relaxed text-[var(--kagero-muted)]">
             {t(
-              '変えても、メモはそのまま使えます。以前のバックアップは、保存したときのマスターパスワードで開きます。マスターパスワードを人に知られたおそれがあるときは、下の「緊急用リカバリーキーと一緒に作り直す」を使ってください。'
+              '変えても、メモはそのまま使えます。以前のバックアップは、保存したときのマスターパスワードで開きます。マスターパスワードを人に知られたおそれがあるときは、下の「暗号鍵を作り直す」を使ってください。'
             )}
           </p>
         </SettingsHeading>
@@ -25,14 +25,10 @@ export function MasterPasswordSettings({ onStart }: { onStart: (flow: SettingsFl
         </button>
       </section>
       <section className="kagero-section space-y-4 p-4">
-        <SettingsHeading
-          icon={RotateCcwKey}
-          title={t('緊急用リカバリーキーと一緒に作り直す')}
-          tone="care"
-        >
+        <SettingsHeading icon={RotateCcwKey} title={t('暗号鍵を作り直す')} tone="care">
           <p className="text-sm leading-relaxed text-[var(--kagero-muted)]">
             {t(
-              'マスターパスワードや緊急用リカバリーキーを、人に知られたおそれがあるときに使います。新しい暗号鍵ですべてのメモを暗号化し直すので、これから書く内容は、前のマスターパスワードや前の緊急用リカバリーキーでは読めません。'
+              'マスターパスワードや緊急用リカバリーキーを、人に知られたおそれがあるときに使います。両方を変えるだけでは、メモを暗号化している暗号鍵は変わりません。暗号鍵を作り直すと、すべてのメモを暗号化し直すので、これから書く内容は、前のマスターパスワードや前の緊急用リカバリーキーでは読めなくなります。マスターパスワードと緊急用リカバリーキーも新しくします。'
             )}
           </p>
         </SettingsHeading>
