@@ -151,7 +151,7 @@ export function RecoveryKeySettings() {
         <SettingsHeading icon={RefreshCw} title={t('新しいキーに替える')} tone="care">
           <p className="text-sm leading-relaxed text-[var(--kagero-muted)]">
             {t(
-              '控えをなくしたときに使います。「切り替える」を押すまでは、今のキーのままです。切り替えたあとも、以前のバックアップやGoogle Driveの履歴は古いキーで開けます。控えを人に見られたおそれがあるときは、「マスターパスワード」にある「鍵ごと作り直す」を使ってください。'
+              '控えをなくしたときに使います。「切り替える」を押すまでは、今のキーのままです。切り替えたあとも、以前のバックアップやGoogle Driveの履歴は古いキーで開けます。控えを人に見られたおそれがあるときは、「マスターパスワード」にある「緊急用リカバリーキーと一緒に作り直す」を使ってください。'
             )}
           </p>
         </SettingsHeading>

@@ -158,15 +158,15 @@ export const en = {
   '合っています。いざというときに使えます。': 'Correct. It will work when you need it.',
   '合いません。書き間違いか、古いキーです。': 'Not correct. It was miscopied, or is an old key.',
   新しいキーに替える: 'Switch to a new recovery key',
-  '控えをなくしたときに使います。「切り替える」を押すまでは、今のキーのままです。切り替えたあとも、以前のバックアップやGoogle Driveの履歴は古いキーで開けます。控えを人に見られたおそれがあるときは、「マスターパスワード」にある「鍵ごと作り直す」を使ってください。':
-    'Use this if you lost the paper. Your current key stays in use until you press “Switch”. After that, the old key still opens earlier backups and Google Drive history. If someone may have seen it, use “Replace the encryption key” under “Master password” instead.',
+  '控えをなくしたときに使います。「切り替える」を押すまでは、今のキーのままです。切り替えたあとも、以前のバックアップやGoogle Driveの履歴は古いキーで開けます。控えを人に見られたおそれがあるときは、「マスターパスワード」にある「緊急用リカバリーキーと一緒に作り直す」を使ってください。':
+    'Use this if you lost the paper. Your current key stays in use until you press “Switch”. After that, the old key still opens earlier backups and Google Drive history. If someone may have seen it, use “Replace the password and recovery key” under “Master password” instead.',
   今のマスターパスワード: 'Current master password',
   新しいキーを作る: 'Make a new key',
   緊急用リカバリーキーを紙に書き写しました: 'I have written the recovery key on paper',
   切り替える: 'Switch',
   マスターパスワードを変える: 'Change the master password',
-  '変えても、メモはそのまま使えます。以前に保存したバックアップは、そのときのマスターパスワードで開きます。人に知られたおそれがあるときは、下の「鍵ごと作り直す」を使ってください。':
-    'Your notes work as before. Backups you saved earlier still open with the master password from that time. If someone may know it, use “Replace the encryption key” below instead.',
+  '変えても、メモはそのまま使えます。以前に保存したバックアップは、そのときのマスターパスワードで開きます。人に知られたおそれがあるときは、下の「緊急用リカバリーキーと一緒に作り直す」を使ってください。':
+    'Your notes work as before. Backups you saved earlier still open with the master password from that time. If someone may know it, use “Replace the password and recovery key” below instead.',
   新しいマスターパスワード: 'New master password',
   '準備しています…': 'Preparing…',
   次へ: 'Next',
@@ -384,8 +384,8 @@ export const en = {
   'ほかのサービスから漏れると、そのままKageroでも試されます。':
     'If another service leaks it, it will be tried on Kagero too.',
   定期的に変えなくていい: 'No need to change it regularly',
-  '人に知られたおそれがあるときだけで十分です。そのときは、設定の「鍵ごと作り直す」を使ってください。':
-    'Change it only if someone may know it. In that case, use “Replace the encryption key” in Settings.',
+  '人に知られたおそれがあるときだけで十分です。そのときは、設定の「緊急用リカバリーキーと一緒に作り直す」を使ってください。':
+    'Change it only if someone may know it. In that case, use “Replace the password and recovery key” in Settings.',
   マスターパスワード作成ガイド: 'Master password guide',
   マスターパスワードの作り方: 'How to choose a master password',
   '（2026年冬）': '(December 2026)',
@@ -643,11 +643,12 @@ export const en = {
     'Adds 10 notes with made-up contents each time. If Google Drive is connected, they are synced too. This button is only in versions for testing.',
   '10件追加する': 'Add 10 notes',
   '{0}件のメモを追加しました': 'Added {0|note|notes}',
-  鍵を作り直しました: 'The encryption key has been replaced',
+  マスターパスワードと緊急用リカバリーキーを作り直しました:
+    'The master password and recovery key have been replaced',
   '{0}件のメモを、新しい鍵で暗号化し直しました。前のパスワードとリカバリーキーは、以前のバックアップを開くときだけ使います。':
     'Encrypted {0|note|notes} again with a new key. The old password and recovery key are now only for opening earlier backups.',
   'Google Driveの入れ替えが終わっていません': 'Google Drive has not been updated yet',
-  鍵ごと作り直す: 'Replace the encryption key',
+  緊急用リカバリーキーと一緒に作り直す: 'Replace the password and recovery key',
   'マスターパスワードやリカバリーキーを、人に知られたおそれがあるときに使います。新しい鍵ですべてのメモを暗号化し直すので、これから書く内容は、前のパスワードやキーでは読めません。':
     'Use this if someone may know your master password or recovery key. It encrypts all your notes again with a new key, so what you write from now on cannot be read with the old ones.',
   'すでに人の手に渡ったデータと、以前に保存したバックアップは、前のパスワードで開けるままです。メモに書いてあるパスワードは、それぞれのサービスで変えてください。':
@@ -681,7 +682,7 @@ export const en = {
   もう一度試す: 'Try again',
   'つながりましたが、データを読み込めませんでした。しばらくしてから、もう一度お試しください。{0}':
     'Connected, but the data could not be read. Please try again in a while.{0}',
-  鍵を作り直す: 'Replace the key',
+  両方を作り直す: 'Replace both',
   つなげませんでした: 'Could not connect',
   'Google Driveがエラーを返しました（{0}）。': 'Google Drive returned an error ({0}).',
   '開けないメモなので、ゴミ箱へは移せません。消すと元に戻せず、Google Driveからも消えます。ほかの端末で開けるかを、先に確かめてください。':

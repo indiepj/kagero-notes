@@ -7,7 +7,7 @@ import { t } from '@/i18n'
 import { unlockVaultWithPassword, type VaultDocument } from '@/lib/crypto'
 import { MasterPasswordRecallStep, RecallMismatchError } from '../MasterPasswordRecallStep'
 import { CurrentPasswordStep } from './CurrentPasswordStep'
-import { NewPasswordStep } from './NewPasswordStep'
+import { EMPTY_DRAFT, NewPasswordStep } from './NewPasswordStep'
 import { SettingsSteps } from './SettingsSteps'
 
 /** Changes the master password. The new one must be typed from memory before it takes effect */
@@ -20,6 +20,7 @@ export function PasswordChangeSteps({ onLeave }: { onLeave: () => void }) {
     nextVault: VaultDocument
     sessionKey: CryptoKey
   } | null>(null)
+  const [draft, setDraft] = useState(EMPTY_DRAFT)
   const [notice, setNotice] = useState('')
 
   const step = pending ? 3 : verified ? 2 : 1
@@ -78,6 +79,8 @@ export function PasswordChangeSteps({ onLeave }: { onLeave: () => void }) {
       ) : !pending ? (
         <NewPasswordStep
           inputId="safety-new-pw"
+          draft={draft}
+          onDraftChange={setDraft}
           onChosen={async (password) =>
             setPending(await prepareNewPassword(verified.vault, verified.extractableKey, password))
           }
@@ -94,7 +97,10 @@ export function PasswordChangeSteps({ onLeave }: { onLeave: () => void }) {
           restartLabel={t('新しいマスターパスワードを決め直す')}
           mismatchMessage={t('Step 02で決めた新しいマスターパスワードと一致しません。')}
           onVerifyAndCommit={handleRecalled}
-          onRestart={back}
+          onRestart={() => {
+            setDraft(EMPTY_DRAFT)
+            back()
+          }}
           onBack={back}
         />
       )}

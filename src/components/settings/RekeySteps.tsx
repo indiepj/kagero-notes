@@ -8,7 +8,7 @@ import { MasterPasswordRecallStep, RecallMismatchError } from '../MasterPassword
 import { RecoveryKeyBlocks } from '../RecoveryKeyBlocks'
 import { StepHeading } from '../StepHeading'
 import { CurrentPasswordStep } from './CurrentPasswordStep'
-import { NewPasswordStep } from './NewPasswordStep'
+import { EMPTY_DRAFT, NewPasswordStep } from './NewPasswordStep'
 import { SettingsSteps } from './SettingsSteps'
 
 /** A new key, password and recovery key at once. Nothing changes until the last step */
@@ -18,6 +18,9 @@ export function RekeySteps({ onLeave }: { onLeave: () => void }) {
 
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1)
   const [pending, setPending] = useState<CreatedVault | null>(null)
+  const [draft, setDraft] = useState(EMPTY_DRAFT)
+  /** The password that pending was made with */
+  const [preparedWith, setPreparedWith] = useState('')
   const [keyWrittenDown, setKeyWrittenDown] = useState(false)
 
   const back = () => {
@@ -29,6 +32,10 @@ export function RekeySteps({ onLeave }: { onLeave: () => void }) {
 
   // Once shown, the recovery key stays the same: it may be on paper already
   const handleChosen = async (password: string) => {
+    if (pending && password === preparedWith) {
+      setStep(3)
+      return
+    }
     setPending(
       pending
         ? {
@@ -37,6 +44,7 @@ export function RekeySteps({ onLeave }: { onLeave: () => void }) {
           }
         : await prepareNewVault(password)
     )
+    setPreparedWith(password)
     setStep(3)
   }
 
@@ -55,7 +63,7 @@ export function RekeySteps({ onLeave }: { onLeave: () => void }) {
     try {
       const count = await commitRekey(pending)
       showSuccess(
-        t('鍵を作り直しました'),
+        t('マスターパスワードと緊急用リカバリーキーを作り直しました'),
         t(
           '{0}件のメモを、新しい鍵で暗号化し直しました。前のパスワードとリカバリーキーは、以前のバックアップを開くときだけ使います。',
           count
@@ -71,7 +79,7 @@ export function RekeySteps({ onLeave }: { onLeave: () => void }) {
 
   return (
     <SettingsSteps
-      label={t('鍵ごと作り直す')}
+      label={t('緊急用リカバリーキーと一緒に作り直す')}
       step={step}
       total={4}
       onBack={back}
@@ -93,7 +101,13 @@ export function RekeySteps({ onLeave }: { onLeave: () => void }) {
           </ul>
         </CurrentPasswordStep>
       ) : step === 2 || !pending ? (
-        <NewPasswordStep inputId="rekey-new-pw" onChosen={handleChosen} onBack={back} />
+        <NewPasswordStep
+          inputId="rekey-new-pw"
+          draft={draft}
+          onDraftChange={setDraft}
+          onChosen={handleChosen}
+          onBack={back}
+        />
       ) : step === 3 ? (
         <div className="space-y-6">
           <div className="space-y-2">
@@ -125,7 +139,7 @@ export function RekeySteps({ onLeave }: { onLeave: () => void }) {
           description={t(
             'Step 02で決めた新しいマスターパスワードを、画面を見ずに入力してください。思い出せないときは、控えた紙を見てもかまいません。'
           )}
-          submitLabel={t('鍵を作り直す')}
+          submitLabel={t('両方を作り直す')}
           submittingLabel={t('作り直しています…')}
           restartLabel={t('新しいマスターパスワードを決め直す')}
           restartHint={t(
@@ -133,7 +147,11 @@ export function RekeySteps({ onLeave }: { onLeave: () => void }) {
           )}
           mismatchMessage={t('Step 02で決めた新しいマスターパスワードと一致しません。')}
           onVerifyAndCommit={handleRecalled}
-          onRestart={() => setStep(2)}
+          onRestart={() => {
+            setDraft(EMPTY_DRAFT)
+            setPreparedWith('')
+            setStep(2)
+          }}
           onBack={back}
         />
       )}

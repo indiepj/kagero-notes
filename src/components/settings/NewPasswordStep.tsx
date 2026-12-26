@@ -1,20 +1,35 @@
 import { Loader2 } from 'lucide-react'
-import { type FormEvent, useState } from 'react'
+import { type Dispatch, type FormEvent, type SetStateAction, useState } from 'react'
 import { t } from '@/i18n'
 import { isAcceptedPassword, usePasswordStrength } from '@/lib/passwordStrength'
 import { MasterPasswordCreatorField } from '../MasterPasswordCreatorField'
 import { StepHeading } from '../StepHeading'
 
+export interface NewPasswordDraft {
+  password: string
+  writtenDown: boolean
+}
+
+export const EMPTY_DRAFT: NewPasswordDraft = { password: '', writtenDown: false }
+
 interface NewPasswordStepProps {
   inputId: string
-  /** Makes what the next step needs. The password itself is gone once this step closes */
+  /** Kept by the steps around this one, only so that going back does not lose it */
+  draft: NewPasswordDraft
+  onDraftChange: Dispatch<SetStateAction<NewPasswordDraft>>
+  /** Makes what the next step needs */
   onChosen: (password: string) => Promise<void>
   onBack: () => void
 }
 
-export function NewPasswordStep({ inputId, onChosen, onBack }: NewPasswordStepProps) {
-  const [password, setPassword] = useState('')
-  const [writtenDown, setWrittenDown] = useState(false)
+export function NewPasswordStep({
+  inputId,
+  draft,
+  onDraftChange,
+  onChosen,
+  onBack
+}: NewPasswordStepProps) {
+  const { password, writtenDown } = draft
   const [preparing, setPreparing] = useState(false)
   const [error, setError] = useState('')
 
@@ -53,9 +68,11 @@ export function NewPasswordStep({ inputId, onChosen, onBack }: NewPasswordStepPr
           id={inputId}
           label={t('新しいマスターパスワード')}
           value={password}
-          onChange={setPassword}
+          onChange={(next) => onDraftChange((before) => ({ ...before, password: next }))}
           writtenDown={writtenDown}
-          onWrittenDownChange={setWrittenDown}
+          onWrittenDownChange={(next) =>
+            onDraftChange((before) => ({ ...before, writtenDown: next }))
+          }
           strength={strength}
           isPasswordValid={isValid}
         />

@@ -190,6 +190,7 @@ describe('SettingsDialog', () => {
 
   describe('in steps', () => {
     const NEW_PW = 'kumo-ringo-kagi-semi-tanuki-hasami'
+    const OTHER_PW = 'hashi-tori-yuki-mori-kawa-sora'
     const nextVault = { ...mockVaultState.vaultDoc, version: 2 } as unknown as VaultDocument
     const sessionKey = {} as CryptoKey
     const extractableKey = {} as CryptoKey
@@ -211,8 +212,8 @@ describe('SettingsDialog', () => {
       fireEvent.change(document.getElementById(id) as HTMLInputElement, { target: { value } })
     const press = (name: string) => fireEvent.click(screen.getByRole('button', { name }))
     const heading = (name: string) => screen.findByRole('heading', { name })
-    const choose = async (id: string) => {
-      type(id, NEW_PW)
+    const choose = async (id: string, password = NEW_PW) => {
+      type(id, password)
       fireEvent.click(
         await screen.findByRole('checkbox', { name: 'マスターパスワードを紙に書き写しました' })
       )
@@ -256,6 +257,24 @@ describe('SettingsDialog', () => {
         NEW_PW
       )
       expect(mockVaultState.commitPasswordChange).not.toHaveBeenCalled()
+
+      press('戻る')
+      await heading('02. 新しいマスターパスワードを決める')
+      expect((document.getElementById('safety-new-pw') as HTMLInputElement).value).toBe(NEW_PW)
+      press('次へ')
+      await heading('03. マスターパスワードを思い出す')
+
+      // Only someone who cannot recall it starts with an empty field
+      mockCryptoUnlockWithPassword.mockRejectedValueOnce(new Error('no'))
+      type('safety-verify-pw', 'forgotten')
+      press('変更する')
+      fireEvent.click(
+        await screen.findByRole('button', { name: '新しいマスターパスワードを決め直す' })
+      )
+      await heading('02. 新しいマスターパスワードを決める')
+      expect((document.getElementById('safety-new-pw') as HTMLInputElement).value).toBe('')
+      await choose('safety-new-pw')
+      await heading('03. マスターパスワードを思い出す')
 
       type('safety-verify-pw', NEW_PW)
       press('変更する')
@@ -319,21 +338,31 @@ describe('SettingsDialog', () => {
       fireEvent.click(
         screen.getByRole('checkbox', { name: '緊急用リカバリーキーを紙に書き写しました' })
       )
+      // Going back loses nothing, and going on again without a change makes nothing anew
       press('戻る')
       await heading('02. 新しいマスターパスワードを決める')
-      await choose('rekey-new-pw')
+      const field = () => document.getElementById('rekey-new-pw') as HTMLInputElement
+      expect(field().value).toBe(NEW_PW)
+      press('次へ')
+      await heading('03. 新しい緊急用リカバリーキーを保管')
+      expect(mockVaultState.rewrapPendingVaultPassword).not.toHaveBeenCalled()
+
+      press('戻る')
+      await heading('02. 新しいマスターパスワードを決める')
+      // Another password has to be written down again
+      await choose('rekey-new-pw', OTHER_PW)
       await heading('03. 新しい緊急用リカバリーキーを保管')
       expect(mockVaultState.prepareNewVault).toHaveBeenCalledTimes(1)
       expect(mockVaultState.rewrapPendingVaultPassword).toHaveBeenCalledWith(
         nextVault,
         recoveryKey,
-        NEW_PW
+        OTHER_PW
       )
 
       press('次へ')
       await heading('04. マスターパスワードを思い出す')
       type('rekey-verify-pw', NEW_PW)
-      press('鍵を作り直す')
+      press('両方を作り直す')
       await waitFor(() =>
         expect(mockVaultState.commitRekey).toHaveBeenCalledWith({ ...rewrapped, recoveryKey })
       )
