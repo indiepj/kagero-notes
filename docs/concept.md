@@ -2,7 +2,7 @@
 
 ## 0. ネーミング方針（確定）
 
-- **プロダクト名（ブランド／UI表示名）**: **Kagero**（陽炎）
+- **プロダクト名（ブランド／UI表示名）**: **Kagero**（由来は「陽炎」。表示名には付けない）
 - **プロジェクト名（リポジトリ・package.json・wrangler・Cloudflare Pages）**: **`kagero-notes`**
 - **公開URL**: https://kagero.indiepj.com
 - **暗号の形式ID**: **`kagero-v1`**（製品名やプロジェクト名から独立しており、一度決めたら永久に変更しない）

@@ -4,7 +4,7 @@ AI エージェントは、作業の最初にこのファイルを読む。
 ここには「決まり」だけを書く。理由や経緯はコミットメッセージに書く。返答は日本語で。
 
 ## プロジェクト
-- Kagero（陽炎）：端末内で暗号化する E2E 暗号化メモ帳の PWA。ソース公開（コードは PolyForm Noncommercial 1.0.0。「オープンソース」「OSS」とは書かない）。
+- Kagero：端末内で暗号化する E2E 暗号化メモ帳の PWA。ソース公開（コードは PolyForm Noncommercial 1.0.0。「オープンソース」「OSS」とは書かない）。
 - 構成：Vite / React 19 / TypeScript / Tailwind v4 / Dexie / Web Crypto（AES-256-GCM）/ Argon2id / Google Drive appDataFolder 同期 / Cloudflare Pages Functions。
 - 作業は `main` から切ったブランチで行う。ローカルのフォルダ名は変えない。
 - 人向けの案内は `README.md`、`CONTRIBUTING.md`、`SECURITY.md`。設計書は `docs/INDEX.md`。
@@ -12,6 +12,7 @@ AI エージェントは、作業の最初にこのファイルを読む。
 ## 絶対に守ること
 - `main` への `git push` は、人間がそのつど頼んだときだけ行う。`main` への push は本番に反映される。
 - 確認用のブランチは push してよい（Cloudflare Pages のプレビューになる）。先に `pnpm check:push` と `pnpm check:safety:history` を通す。force push はしない。
+- `main` に入れるのは、変更のまとまりごとに1コミット。確認用のブランチで重ねた細かい修正は、`main` に入れるときに1つにまとめる（`git merge --squash`）。`main` にある履歴は書き換えない。
 - `.dev.vars` と `.env*` を読まない・出力しない。
 - CSP（`public/_headers`）を緩めない。
 - 作業の完了前に `pnpm check:push` をエラー0で通す。

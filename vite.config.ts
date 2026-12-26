@@ -38,7 +38,7 @@ export default defineConfig(({ command }) => ({
         'icons/icon-maskable-512-white.png'
       ],
       manifest: {
-        name: 'Kagero 陽炎',
+        name: 'Kagero',
         short_name: 'Kagero',
         lang: 'ja',
         description: '秘密を書くためのメモ帳',
