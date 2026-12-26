@@ -148,7 +148,6 @@ export const en = {
   'データID ': 'Data ID ',
   'メモがブラウザに消されることがあります。Kageroをインストール（ホーム画面に追加）すると、防ぎやすくなります。':
     'The browser may delete your notes. Installing Kagero (adding it to the Home Screen) makes that less likely.',
-  'メモがブラウザに消されにくい設定になっています。': 'The browser is set to keep your notes.',
   設定の区分: 'Settings sections',
   書き写した緊急用リカバリーキーを確かめる: 'Check the recovery key you wrote down',
   '紙に書き写した緊急用リカバリーキーで、本当に開けるかを試します。データは何も変わりません。':

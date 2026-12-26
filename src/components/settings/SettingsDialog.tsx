@@ -151,11 +151,6 @@ export function SettingsDialog({
                     )}
                   </span>
                 )}
-                {storagePersisted === true && (
-                  <span className="mt-1 block">
-                    {t('メモがブラウザに消されにくい設定になっています。')}
-                  </span>
-                )}
                 {canInstall && (
                   <button
                     type="button"
