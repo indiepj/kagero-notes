@@ -120,11 +120,6 @@ export function MasterPasswordCreatorField({
                 )}
               </p>
             )}
-            {strength.crackTime && (
-              <p className="text-xs text-[var(--kagero-muted)]">
-                {t('推定耐性: {0}', strength.crackTime)}
-              </p>
-            )}
           </div>
         )}
       </div>

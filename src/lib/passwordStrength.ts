@@ -10,7 +10,6 @@ interface PasswordStrengthResult {
   label: TextKey
   /** To be shown through t() */
   warning: TextKey | ''
-  crackTime: string
   ready: boolean
 }
 
@@ -18,7 +17,6 @@ const EMPTY_RESULT: PasswordStrengthResult = {
   score: 0,
   label: '未入力',
   warning: '',
-  crackTime: '',
   ready: true
 }
 
@@ -98,10 +96,6 @@ export async function loadEvaluator(): Promise<ZxcvbnEvaluator> {
           score,
           label: LEVEL_LABELS[score],
           warning: WARNINGS[res.feedback.warning ?? ''] ?? '',
-          crackTime: String(res.crackTimesDisplay.offlineSlowHashing1e4PerSecond).replace(
-            'ltSecond',
-            'less than a second'
-          ),
           ready: true
         }
       }

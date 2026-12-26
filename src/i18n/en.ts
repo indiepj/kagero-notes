@@ -268,7 +268,6 @@ export const en = {
     'Use at least 12 characters, with a strength of “Strong” or better.',
   '自分で考えた文は、この判定より弱いことがあります。確実なのは「ランダムな単語で作る」です。':
     'A phrase you made up can be weaker than this says. “Use random words” is the safe way.',
-  '推定耐性: {0}': 'Estimated time to crack: {0}',
   書き写すマスターパスワード: 'Master password to write down',
   表示して書き写す: 'Show it to write it down',
   マスターパスワードを紙に書き写しました: 'I have written the master password on paper',
