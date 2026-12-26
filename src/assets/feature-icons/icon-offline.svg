@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+<defs>
+<clipPath id="phone"><rect x="36" y="24" width="24" height="48" rx="4"/></clipPath>
+</defs>
+<circle cx="48" cy="48" r="44" fill="#F0F1F1"/>
+<g fill="none" stroke="#111314" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+
+<circle cx="48" cy="38" r="3.2" fill="#111314" stroke="none"/>
+<path d="M27 50 Q37 44 47 50 T67 50"/>
+<line x1="24" y1="58" x2="72" y2="58"/>
+<path d="M28 66 Q38 61 48 66 T68 66"/>
+
+</g>
+</svg>

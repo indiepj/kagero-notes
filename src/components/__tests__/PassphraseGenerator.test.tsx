@@ -1,0 +1,76 @@
+import { fireEvent, render, screen } from '@testing-library/react'
+import { describe, expect, it, vi } from 'vitest'
+import { ToastProvider } from '@/context/ToastContext'
+import { PassphraseGenerator } from '../PassphraseGenerator'
+import { SetupVaultFlow } from '../SetupVaultFlow'
+
+vi.mock('@/context/VaultContext', () => ({
+  useVault: () => ({
+    prepareNewVault: vi.fn(),
+    commitNewVault: vi.fn(),
+    importReplaceBackup: vi.fn(),
+    connectGoogleDrive: vi.fn()
+  })
+}))
+
+const SIX_WORDS = /^[a-z]{3,9}(-[a-z]{3,9}){5}$/
+
+describe('PassphraseGenerator', () => {
+  it('fills the setup password with a 6-word passphrase and tells the user it will be checked from memory', async () => {
+    render(
+      <ToastProvider>
+        <SetupVaultFlow />
+      </ToastProvider>
+    )
+
+    fireEvent.click(screen.getByRole('button', { name: '新しく始める' }))
+    fireEvent.click(screen.getByRole('button', { name: 'ランダムな単語で作る' }))
+    expect(await screen.findByRole('dialog', { name: 'パスフレーズの候補' })).toBeTruthy()
+    const value = (await screen.findByTestId('passphrase-value')).textContent ?? ''
+    expect(value).toMatch(SIX_WORDS)
+
+    fireEvent.click(screen.getByRole('button', { name: 'このパスフレーズを使う' }))
+    expect(screen.queryByRole('dialog', { name: 'パスフレーズの候補' })).toBeNull()
+
+    const pw = document.getElementById('setup-pw') as HTMLInputElement
+    expect(pw.value).toBe(value)
+    expect(pw.type).toBe('text')
+    // 初期設定には確認欄がない（Step 03 で見ずに入力して照合する）
+    expect(document.getElementById('setup-confirm')).toBeNull()
+    expect(screen.queryByText(/最後の確認で/)).toBeNull()
+    expect(screen.queryByText(/確認欄は/)).toBeNull()
+  })
+
+  it('warns after too many redraws and can be closed', async () => {
+    const onUse = vi.fn()
+    render(<PassphraseGenerator onUse={onUse} />)
+
+    fireEvent.click(screen.getByRole('button', { name: 'ランダムな単語で作る' }))
+    await screen.findByTestId('passphrase-value')
+    expect(screen.queryByText(/引き直しは数回まで/)).toBeNull()
+
+    for (let i = 0; i < 5; i++) {
+      const before = screen.getByTestId('passphrase-value').textContent
+      fireEvent.click(screen.getByRole('button', { name: '引き直す' }))
+      await vi.waitFor(() => {
+        expect(screen.getByTestId('passphrase-value').textContent).not.toBe(before)
+      })
+    }
+    expect(screen.getByText(/引き直しは数回まで/)).toBeTruthy()
+
+    fireEvent.click(screen.getByRole('button', { name: 'パスフレーズの候補を閉じる' }))
+    expect(screen.queryByTestId('passphrase-value')).toBeNull()
+    expect(onUse).not.toHaveBeenCalled()
+  })
+
+  it('renders in a z-[60] modal below PrivacyOverlay and closes on Escape', async () => {
+    render(<PassphraseGenerator onUse={vi.fn()} />)
+
+    fireEvent.click(screen.getByRole('button', { name: 'ランダムな単語で作る' }))
+    const dialog = await screen.findByRole('dialog', { name: 'パスフレーズの候補' })
+    expect(dialog.parentElement?.className).toContain('z-[60]')
+
+    fireEvent.keyDown(window, { key: 'Escape' })
+    expect(screen.queryByRole('dialog', { name: 'パスフレーズの候補' })).toBeNull()
+  })
+})

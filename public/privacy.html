@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#F0F1F1" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+    <title>プライバシーポリシー | Kagero</title>
+    <!-- privacy.html and privacy-en.html say the same. Change both together, and the date. -->
+    <style>
+      :root { color-scheme: light; }
+      body { margin: 0; background: #f0f1f1; color: #111314; font: 1.0625rem/1.8 "Hiragino Sans", "BIZ UDPGothic", "Yu Gothic UI", "Noto Sans JP", -apple-system, "Segoe UI", sans-serif; overflow-wrap: anywhere; }
+      main { max-width: 40rem; margin: 0 auto; padding: calc(env(safe-area-inset-top) + 2.5rem) 1.25rem calc(env(safe-area-inset-bottom) + 4rem); }
+      h1 { font: 400 clamp(1.4375rem, 7vw, 2.125rem)/1.3 "Hiragino Mincho ProN", "BIZ UDPMincho", "Yu Mincho", "Noto Serif JP", Georgia, serif; margin: 1.5rem 0 1rem; padding-bottom: 1rem; border-bottom: 1px solid; }
+      h2 { font-size: 1.0625rem; line-height: 1.5; margin: 2.5rem 0 0.5rem; }
+      p, ul { margin: 0 0 0.75rem; }
+      ul { padding-left: 1.25rem; }
+      li { margin-bottom: 0.375rem; }
+      a { color: inherit; text-underline-offset: 0.25em; }
+      nav { display: flex; justify-content: space-between; font-size: 0.9375rem; }
+      nav a { padding: 0.625rem 0; }
+      .aside { color: #5b6062; font-size: 0.9375rem; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><a href="/">Kageroを開く</a><a href="/privacy-en.html" lang="en">English</a></nav>
+      <h1>プライバシーポリシー</h1>
+      <p>Kageroは、あなたのメモを集めません。メモを預かるサーバーはなく、広告も、あなたを追跡する仕組みもありません。運営者が集めるのは、利用数の合計だけです。</p>
+      <p class="aside">運営者：IndiePJ<br />最終更新：2026年12月26日</p>
+
+      <h2>この端末に保存するもの</h2>
+      <p>次のものを、お使いのブラウザの中に保存します。Google Driveにつながないかぎり、これらを端末の外へは送りません。</p>
+      <ul>
+        <li>メモの題名と本文、書き直す前の内容、並び順（暗号化して保存）</li>
+        <li>メモを開くための鍵（マスターパスワードと緊急用リカバリーキーで、それぞれ暗号化して保存）</li>
+        <li>メモの件数、メモを作った日時・変えた日時・ゴミ箱へ移した日時、最後に同期した日時、画面の言語と利用数の設定（暗号化しません）</li>
+      </ul>
+      <p>マスターパスワードと緊急用リカバリーキーそのものは、どこにも保存しません。運営者にも分かりません。</p>
+
+      <h2>利用数の集計</h2>
+      <p>どのくらい使われているかを知り、改良に役立てるために、次の数を数えます。残すのは日ごとの合計だけです。端末を見分ける番号は作らず、IPアドレスも、開いた時刻も記録しません。</p>
+      <ul>
+        <li>Kageroを開いた回数</li>
+        <li>その日と、その月に使われた端末の数</li>
+        <li>新しく使い始めた端末の数</li>
+        <li>Google Driveにつないでいる端末の数</li>
+      </ul>
+      <p>同じ端末を二重に数えないように、最後に数えた日をお使いのブラウザに保存します。開いたときに送るのは、「今日初めて」「今月初めて」「この端末で初めて」にあたるかどうかだけです。Google Driveにつないでいるかどうかは、下に書く接続のCookieで分かります。</p>
+      <p>設定の「利用数」で、いつでも止められます。止めると、保存した日付も消えます。ブラウザで追跡拒否（Global Privacy Control）を設定しているときと、端末の時間帯がヨーロッパ（英国を除く）のときは、ご自分でオンにするまで数えません。</p>
+
+      <h2>Google Driveにつないだとき</h2>
+      <p>同期は、使いたい人だけが使う機能です。つなぐと、Googleから次の情報を受け取ります。</p>
+      <ul>
+        <li><strong>Google Driveの中の、Kagero専用の場所。</strong>上に書いた暗号化したメモと鍵を、ここに読み書きします。メモの日時も一緒に保存します。Driveにあるほかのファイルは見られません。</li>
+        <li><strong>Googleアカウントのメールアドレス。</strong>どのアカウントにつないでいるかを、画面に出すためだけに使います。保存はしません。</li>
+        <li><strong>接続を続けるための許可証（トークン）。</strong>暗号化して、お使いのブラウザのCookieに最長180日間保存します。使うたびに期限は延びます。Kageroのサーバーは、Googleとの間でこれを受け渡すときに一時的に扱いますが、保存しません。</li>
+      </ul>
+      <p>これらは同期のためだけに使います。売ること、広告に使うこと、AIの学習に使うこと、Googleと下に書く配信会社のほかに渡すことはありません。</p>
+      <p>KageroがGoogle APIから受け取った情報の利用と、ほかのアプリへの受け渡しは、「限定的な使用」の要件を含む<a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>に従います。</p>
+
+      <h2>Cookie</h2>
+      <p>Google Driveにつなぐときだけ使います。上の許可証のものと、つなぐ手続きの間だけ使うもの（10分で切れます）の2つです。追跡のためのCookieはありません。</p>
+
+      <h2>アプリを配信している会社</h2>
+      <p>KageroはCloudflareから配信しています。ページを開くと、ほかのサイトと同じように、IPアドレスやブラウザの種類などがCloudflareに伝わります。運営者は、これをあなたの追跡には使いません。</p>
+      <p>それぞれの会社での扱いは、<a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflareのプライバシーポリシー</a>と<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Googleのプライバシーポリシー</a>をご覧ください。</p>
+
+      <h2>消し方</h2>
+      <ul>
+        <li><strong>この端末のデータ：</strong>設定の「初期化」で消せます。画面の言語と、利用数を送るかどうかの設定だけは残ります。</li>
+        <li><strong>Googleとの接続：</strong>設定の「Google Drive」で「接続を切る」を押すと、許可を取り消し、Cookieを消します。Driveに保存したデータは残ります。</li>
+        <li><strong>Google Driveのデータ：</strong>パソコンのブラウザでGoogle Driveを開き、設定の「アプリの管理」でKageroの「非表示のアプリデータ」を削除します。</li>
+        <li><strong>保存したバックアップやZIP：</strong>ご自分で削除してください。</li>
+      </ul>
+
+      <h2>変更とお問い合わせ</h2>
+      <p>扱う情報や使いみちを変えるときは、先にこのページを直します。これまでの変更は<a href="https://github.com/indiepj/kagero-notes" target="_blank" rel="noopener noreferrer">GitHub</a>で見られます。</p>
+      <p>ご質問は<a href="https://github.com/indiepj/kagero-notes/issues" target="_blank" rel="noopener noreferrer">GitHubのIssues</a>か、<a href="mailto:indiepj.com@gmail.com">indiepj.com@gmail.com</a>へお寄せください。Issuesは誰でも読める場所です。どちらにも、メモの内容やパスワードは書かないでください。メールでいただいたアドレスと内容は、お返事のためだけに使います。</p>
+      <p class="aside"><a href="/licenses.txt">Kageroが使っている部品のライセンス</a></p>
+    </main>
+  </body>
+</html>

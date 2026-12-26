@@ -1,0 +1,708 @@
+@import "tailwindcss";
+
+/* One corner radius and slightly larger small text, for every screen */
+@theme {
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 2px;
+  --radius-2xl: 2px;
+  --radius-3xl: 2px;
+  /*
+   * Seven sizes, 13 to 43px, and no others: the rest of Tailwind's scale is removed here, and
+   * typeScale.test.ts refuses sizes written by hand. A change of size must be plain to see.
+   */
+  --text-*: initial;
+  /* 13: asides only: counts, step numbers, readings */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.5;
+  /* 15: what explains: descriptions, labels, errors, links */
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.5;
+  /* 17: what is used: buttons, fields, headings inside a screen, a note on a phone */
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.5;
+  /* 19: a note on a computer, and the one main button of the list and lock screens */
+  --text-lg: 1.1875rem;
+  --text-lg--line-height: 1.5;
+  /* 23: titles of small screens, and of notes in a list */
+  --text-xl: 1.4375rem;
+  --text-xl--line-height: 1.4;
+  /* 34 and 43: titles of notes and large screens, on a phone and on a computer */
+  --text-2xl: 2.125rem;
+  --text-2xl--line-height: 1.3;
+  --text-3xl: 2.6875rem;
+  --text-3xl--line-height: 1.3;
+  --font-mono:
+    "IBM Plex Mono", "Hiragino Sans", "BIZ UDPGothic", "Noto Sans JP", ui-monospace, monospace;
+}
+
+/*
+ * Kagero design tokens, theme "展覧会" (exhibition): black on white, warnings in red.
+ * The hex values below are the ONLY color literals allowed in the UI.
+ * Every other color is one of these, optionally with reduced opacity
+ * (Tailwind `/NN` modifiers or color-mix with `transparent`).
+ */
+:root {
+  color-scheme: light;
+  --kagero-bg: #f0f1f1;
+  --kagero-surface: #ffffff;
+  --kagero-text: #111314;
+  --kagero-muted: #5b6062;
+  /* Filled areas: a little lighter than the ink, which looks heavier the larger it gets */
+  --kagero-fill: #262829;
+  /* Selected, done, link: the ink itself */
+  --kagero-accent: #111314;
+  /* A grey tint for what is held, marked or selected as text */
+  --kagero-key: #dce0e1;
+  --kagero-warn: #a3260f;
+  --kagero-line: #d3d6d7;
+  --kagero-field: #868c8e;
+
+  --kagero-radius: 2px;
+  /*
+   * Notes and the titles of screens are set in the serif; what Kagero says and what is operated,
+   * in the sans; what must be copied without a single mistake (hidden values, passwords, recovery
+   * keys, IDs), in the mono. Set apart on purpose: the text of a note while it is being written is
+   * in the sans, to tell l from 1, and so is emphasis inside a note, as in Japanese newspapers.
+   *
+   * Japanese comes from the device: nothing to download, and no request to our server that would
+   * hint at the characters in a note (a web font is split into files by character). Latin letters
+   * are ours: Plex tells I, l and 1 apart, Newsreader sets titles and text as a newspaper would.
+   */
+  --kagero-font:
+    "IBM Plex Sans", "Hiragino Sans", "BIZ UDPGothic", "Yu Gothic UI", "Noto Sans JP",
+    "Noto Sans CJK JP", -apple-system, sans-serif;
+  --kagero-serif:
+    "Newsreader", "Hiragino Mincho ProN", "BIZ UDPMincho", "Yu Mincho", "Noto Serif JP",
+    "Noto Serif CJK JP", serif;
+
+  --kagero-border: var(--kagero-line);
+  --kagero-border-strong: var(--kagero-field);
+  --kagero-highlight: color-mix(in oklab, var(--kagero-text) 6%, transparent);
+}
+
+html,
+body {
+  background-color: var(--kagero-bg);
+  color: var(--kagero-text);
+  touch-action: manipulation;
+  overscroll-behavior-y: none;
+  /* Controls already show their own :active feedback; drop the grey tap flash */
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: clip;
+  font-family: var(--kagero-font);
+}
+
+body {
+  font-size: var(--text-base);
+}
+
+/* On a narrow screen, no line is left with only the last character or two of a sentence */
+:where(p, li, label) {
+  text-wrap: pretty;
+}
+
+:where(h1, h2, h3, button) {
+  text-wrap: balance;
+  /* Between phrases rather than inside a word, where the browser knows Japanese */
+  word-break: auto-phrase;
+}
+
+::selection {
+  background: var(--kagero-key);
+  color: var(--kagero-text);
+}
+
+:where(button, a, summary, [role="button"], [tabindex]):focus-visible {
+  outline: 2px solid var(--kagero-accent);
+  outline-offset: 2px;
+}
+
+/*
+ * Component classes live in the `components` layer so Tailwind utilities
+ * (e.g. `hidden`, `md:inline-flex`, border overrides) can override them.
+ */
+@layer components {
+  .vault-backdrop {
+    background-color: var(--kagero-bg);
+  }
+
+  /* Set in the serif, at its regular weight: size alone makes a title */
+  .kagero-title,
+  .kagero-title-sm,
+  .kagero-serif {
+    font-family: var(--kagero-serif);
+    font-weight: 400;
+  }
+
+  .kagero-title,
+  .kagero-title-sm {
+    font-feature-settings: "palt";
+  }
+
+  .kagero-logo {
+    display: block;
+    user-select: none;
+  }
+
+  .kagero-logo > img {
+    display: block;
+    height: auto;
+  }
+
+  /* In the bar above the list: stands on the line of the words beside it */
+  .kagero-logo-bar {
+    display: inline-block;
+  }
+
+  .kagero-logo-bar > img {
+    margin-bottom: -10.5%;
+  }
+
+  /* On a screen of its own: centred */
+  .kagero-logo-full > img {
+    margin-inline: auto;
+  }
+  /*
+   * Hidden text: a hatched bar as wide as its frame, so neither the text nor its length shows.
+   */
+  .kagero-hidden {
+    display: block;
+    min-width: 70px;
+    height: 28px;
+    background:
+      repeating-linear-gradient(135deg, currentColor 0 2px, transparent 2px 7px) left center / 100%
+      18px no-repeat;
+  }
+
+  /* Surfaces */
+  .vault-panel,
+  .kagero-section {
+    background: var(--kagero-surface);
+    border: 1px solid var(--kagero-border);
+    border-radius: var(--kagero-radius);
+  }
+
+  /* Round icon well used in setting rows */
+  .kagero-icon-well {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--kagero-radius);
+    background: var(--kagero-bg);
+    color: var(--kagero-accent);
+  }
+
+  /* 初期設定の特長アイコン */
+  .kagero-feature-badge {
+    display: inline-flex;
+    flex-shrink: 0;
+    width: 3.75rem;
+    height: 3.75rem;
+  }
+
+  .kagero-feature-badge > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .kagero-icon-well-warn {
+    color: var(--kagero-warn);
+  }
+
+  .vault-input {
+    background-color: var(--kagero-surface);
+    border: 1px solid var(--kagero-border-strong);
+    border-radius: var(--kagero-radius);
+    color: var(--kagero-text);
+  }
+
+  /* The search field above the list: only its base line */
+  .kagero-search {
+    border-width: 0 0 1px;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .vault-input.kagero-search:focus {
+    outline: 0;
+    box-shadow: 0 1px 0 var(--kagero-text);
+  }
+
+  .vault-input::placeholder {
+    color: var(--kagero-muted);
+  }
+
+  .vault-input:focus {
+    border-color: var(--kagero-text);
+    outline: 1px solid var(--kagero-text);
+  }
+
+  /* The one main action of a view */
+  /*
+   * Buttons. Five kinds: the main one, filled (one in a group); the others, outlined; what cannot
+   * be undone, in red, filled only as the last step; .kagero-link, for going elsewhere; and
+   * IconButton. Three heights: 48px, 56px (.kagero-btn-large, -two-line) and 40px (chips, values).
+   * An arrow, top left, goes back a screen; a cross, top right, closes what lies on top of one.
+   * With words there is no icon, except while something is running. Screens add no size of their own.
+   */
+  .kagero-btn-primary,
+  .kagero-btn-ghost,
+  .kagero-btn-caution,
+  .kagero-btn-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.375rem 1.25rem;
+    border: 1px solid transparent;
+    border-radius: var(--kagero-radius);
+    font-size: var(--text-base);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .kagero-btn-large {
+    min-height: 3.5rem;
+    font-size: var(--text-lg);
+  }
+
+  .kagero-btn-two-line {
+    min-height: 3.5rem;
+    padding-inline: 0;
+    font-size: var(--text-sm);
+  }
+
+  .kagero-btn-primary {
+    background: var(--kagero-fill);
+    color: var(--kagero-surface);
+  }
+
+  .kagero-btn-ghost {
+    border-color: var(--kagero-text);
+    color: var(--kagero-text);
+  }
+
+  .kagero-btn-caution {
+    border-color: var(--kagero-warn);
+    color: var(--kagero-warn);
+  }
+
+  .kagero-btn-danger {
+    background: var(--kagero-warn);
+    color: var(--kagero-surface);
+  }
+
+  /* One look for every button that cannot be pressed yet; the words stay readable */
+  .kagero-btn-primary:disabled,
+  .kagero-btn-ghost:disabled,
+  .kagero-btn-caution:disabled,
+  .kagero-btn-danger:disabled {
+    border-color: transparent;
+    background: color-mix(in oklab, var(--kagero-text) 10%, transparent);
+    color: var(--kagero-muted);
+    cursor: not-allowed;
+  }
+
+  /* On the black bar of a message, black and white change places */
+  .kagero-toast .kagero-btn-primary {
+    background: var(--kagero-surface);
+    color: var(--kagero-text);
+  }
+
+  .kagero-btn-primary:active:not(:disabled) {
+    background: color-mix(in oklab, var(--kagero-fill) 82%, var(--kagero-surface));
+  }
+
+  .kagero-btn-ghost:hover:not(:disabled),
+  .kagero-btn-ghost:active:not(:disabled) {
+    background: var(--kagero-highlight);
+  }
+
+  .kagero-btn-caution:hover:not(:disabled),
+  .kagero-btn-caution:active:not(:disabled) {
+    background: color-mix(in oklab, var(--kagero-warn) 8%, transparent);
+  }
+
+  /*
+   * Two buttons share the width, the main one last and so on the right. When the words do not fit
+   * side by side, they stack with the main one on top.
+   */
+  .kagero-actions {
+    display: flex;
+    flex-wrap: wrap-reverse;
+    gap: 0.5rem;
+  }
+
+  .kagero-actions > * {
+    flex: 1 1 calc(50% - 0.25rem);
+    min-width: fit-content;
+  }
+
+  /* A button by itself: as wide as the screen on a phone, as wide as its words on a computer */
+  .kagero-action {
+    width: 100%;
+  }
+
+  @media (min-width: 640px) {
+    .kagero-action {
+      width: auto;
+    }
+
+    .kagero-actions-card > * {
+      flex: 0 0 auto;
+    }
+  }
+
+  /* Underlined text button */
+  .kagero-link {
+    font-weight: 400;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+
+  .kagero-notice-caution,
+  .kagero-notice-info {
+    border: 1px solid var(--kagero-warn);
+    background: var(--kagero-surface);
+    border-radius: var(--kagero-radius);
+    color: var(--kagero-text);
+  }
+
+  .kagero-notice-info {
+    border-color: var(--kagero-border-strong);
+  }
+
+  /* Segmented tabs in settings */
+  .kagero-chip,
+  .kagero-chip-active {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    white-space: nowrap;
+    border-radius: var(--kagero-radius);
+    border: 1px solid var(--kagero-border-strong);
+    background: transparent;
+    color: var(--kagero-text);
+    min-height: 2.5rem;
+    padding: 0 0.8rem;
+    font-size: var(--text-sm);
+  }
+
+  .kagero-chip-active {
+    border-color: var(--kagero-fill);
+    background: var(--kagero-fill);
+    color: var(--kagero-surface);
+    font-weight: 600;
+  }
+
+  .kagero-toast {
+    background: var(--kagero-fill);
+    border-radius: var(--kagero-radius);
+    color: var(--kagero-surface);
+  }
+
+  /*
+   * Touch screens: grow the tap area of small controls to at least 44×44px
+   * (Apple HIG) with an invisible ::after, so the look stays the same.
+   * Keep enough room around them: a scroll container clips the extra area,
+   * and stacked targets closer than 44px would overlap.
+   */
+  @media (pointer: coarse) {
+    .kagero-hit,
+    .kagero-chip,
+    .kagero-chip-active {
+      position: relative;
+    }
+
+    .kagero-hit::after,
+    .kagero-chip::after,
+    .kagero-chip-active::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: max(100%, 44px);
+      height: max(100%, 44px);
+      transform: translate(-50%, -50%);
+    }
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Prevent iOS Safari auto-zoom on form controls (< 16px triggers zoom) */
+@media (max-width: 639px) {
+  input:not([type="checkbox"], [type="radio"], [type="range"], .kagero-big),
+  textarea:not(.kagero-big),
+  select {
+    /* biome-ignore lint/complexity/noImportantStyles: Overrides Tailwind text-sm/text-xs on mobile to prevent iOS Safari auto-zoom */
+    font-size: var(--text-base) !important;
+  }
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+
+.safe-bottom {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+/*
+ * A note, being read. Its text sits exactly where the editor puts it, at the same size
+ * (see NotePane), so the size and line height come from the parent.
+ */
+.kagero-prose {
+  overflow-wrap: anywhere;
+  font-family: var(--kagero-serif);
+}
+
+/* Emphasis is set in the sans, as in Japanese newspapers; so is all that can be pressed */
+.kagero-prose :is(strong, th, dt, .interactive-counter) {
+  font-family: var(--kagero-font);
+  font-weight: 600;
+}
+
+.kagero-prose > :first-child {
+  margin-top: 0;
+}
+
+.kagero-prose > :last-child {
+  margin-bottom: 0;
+}
+
+.kagero-prose :is(p, ul, ol, dl, table, pre, blockquote) {
+  margin: 0 0 0.75em;
+}
+
+.kagero-prose :is(h1, h2, h3, h4, h5, h6) {
+  margin: 0.9em 0 0.1em;
+  font-feature-settings: "palt";
+  font-size: 1.25em;
+  font-weight: 400;
+}
+
+.kagero-prose h1 {
+  font-size: 1.4em;
+}
+
+.kagero-prose a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.kagero-prose :is(ul, ol) {
+  padding-left: 1.1em;
+}
+
+.kagero-prose ul {
+  padding-left: 0.6em;
+  list-style: "•";
+}
+
+.kagero-prose ul > li {
+  padding-left: 0.4em;
+}
+
+.kagero-prose ol {
+  list-style: decimal;
+  padding-left: 1.6em;
+}
+
+.kagero-prose li > :is(ul, ol),
+.kagero-prose li > p:last-child {
+  margin-bottom: 0;
+}
+
+.kagero-prose blockquote {
+  border-left: 3px solid var(--kagero-line);
+  padding-left: 0.8em;
+}
+
+.kagero-prose hr {
+  margin: 1em 0;
+  border-top: 1px solid var(--kagero-line);
+}
+
+.kagero-prose mark {
+  background: var(--kagero-key);
+  color: inherit;
+}
+
+.kagero-prose table {
+  display: block;
+  overflow-x: auto;
+}
+
+.kagero-prose :is(th, td) {
+  border: 1px solid var(--kagero-line);
+  padding: 0.2em 0.6em;
+  text-align: left;
+}
+
+.kagero-prose pre {
+  overflow-x: auto;
+  border: 1px solid var(--kagero-line);
+  padding: 0.5em 0.8em;
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  line-height: 1.6;
+}
+
+/* A line that ends in its only hidden value: the words as typed, then the frame beside them.
+   The frame drops below only when the words leave it no room */
+.secret-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.5em;
+}
+
+/* One hidden value. Pressing it copies; the button at its right end shows it */
+.secret {
+  display: inline-flex;
+  vertical-align: middle;
+  max-width: 100%;
+  min-height: 46px;
+  margin: 3px 2px;
+  border: 1px solid var(--kagero-field);
+  border-radius: var(--kagero-radius);
+  background: var(--kagero-surface);
+}
+
+.secret-wide {
+  display: flex;
+  margin: 3px 0;
+}
+
+.secret-line > .secret {
+  flex: 1 1 10.5rem;
+  min-width: 0;
+}
+
+/* Within a sentence the frame stays short, so the words around it keep their line */
+.secret:not(.secret-wide) .kagero-hidden {
+  width: 70px;
+}
+
+/* Just copied: the frame turns black for a moment */
+.secret-copied {
+  border-color: var(--kagero-fill);
+  background: var(--kagero-fill);
+  color: var(--kagero-surface);
+}
+
+.secret-copy {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+  padding: 6px 42px 6px 12px;
+  text-align: left;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  line-height: 28px;
+  cursor: pointer;
+}
+
+.secret-value {
+  flex: 1;
+  min-width: 0;
+}
+
+/* The copy mark: two overlapping sheets */
+.secret-copy::before,
+.secret-copy::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  width: 11px;
+  height: 11px;
+  margin-top: -3px;
+  border: 1.8px solid currentColor;
+}
+
+.secret-copy::before {
+  right: 16px;
+  margin-top: -7px;
+  clip-path: polygon(0 0, 100% 0, 100% 36%, 36% 36%, 36% 100%, 0 100%);
+}
+
+.secret-look {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 48px;
+  border-left: 1px solid var(--kagero-line);
+  cursor: pointer;
+}
+
+/* The eye says what a press does: open to show the value, crossed out to hide it again.
+   Lucide's drawings, as in the rest of the app; a mask lets them take the color of the text */
+.secret-look::before {
+  content: "";
+  width: 22px;
+  height: 22px;
+  background: currentColor;
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+.secret-look.secret-shown::before {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49'/%3E%3Cpath d='M14.084 14.158a3 3 0 0 1-4.242-4.242'/%3E%3Cpath d='M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143'/%3E%3Cpath d='m2 2 20 20'/%3E%3C/svg%3E");
+}
+
+.kagero-prose .task-list-item {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  margin-left: -0.6em;
+  padding-left: 0;
+  list-style: none;
+  cursor: pointer;
+}
+
+.kagero-prose .task-list-item-checkbox {
+  width: 24px;
+  height: 24px;
+  margin: 0 12px 0 0;
+  vertical-align: -5px;
+  accent-color: var(--kagero-text);
+  cursor: pointer;
+}
+
+.kagero-prose .task-list-item > label {
+  flex: 1;
+  cursor: pointer;
+}
+
+.kagero-prose .task-list-item:has(:checked) {
+  text-decoration: line-through;
+}
+
+.kagero-prose .interactive-counter {
+  display: inline-block;
+  cursor: pointer;
+  user-select: none;
+  padding: 0 10px;
+  border: 1px solid var(--kagero-text);
+  border-radius: var(--kagero-radius);
+  font-weight: 600;
+}

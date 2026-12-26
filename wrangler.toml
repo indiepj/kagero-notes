@@ -1,0 +1,10 @@
+name = "kagero-notes"
+compatibility_date = "2025-05-01"
+pages_build_output_dir = "dist"
+
+# Usage totals (docs/usage_design.md). Production alone: previews count nothing. The ID is not a
+# secret, but it is the database of kagero.indiepj.com: to host your own, replace or remove this
+[[env.production.d1_databases]]
+binding = "USAGE_DB"
+database_name = "kagero-usage"
+database_id = "ae3d0ec3-2ed7-43cd-8d2e-7199c93d94dc"
