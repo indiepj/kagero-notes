@@ -99,5 +99,6 @@ pnpm tailscale:down
 5. 利用数を数えるなら、D1を用意する（[利用数の数え方](./usage_design.md#本番での用意)）。数えないなら、`wrangler.toml` の `[[env.production.d1_databases]]` を消す。
 6. デプロイ後、以下を確認する：
    - `https://kagero.indiepj.com/api/health` が `{"ok":true}` を返すこと
+   - 設定のいちばん下のバージョンが、アプリを最後に変えたコミットになっていること（`scripts/appVersion.ts`）。文書だけの変更では番号は変わらず、更新の案内も出ない
    - レスポンスヘッダに `Content-Security-Policy`（`unsafe-eval` なし・`'wasm-unsafe-eval'` のみ）と `Strict-Transport-Security` が付いていること
    - iOS Safari / Android Chrome で「ホーム画面に追加」し、オフライン起動＋Google Drive 同期＋緊急用リカバリキー動作確認（ドライラン）ができること
