@@ -146,7 +146,6 @@ export const en = {
   '新しく初期設定を行ってください。': 'Please set up Kagero again.',
   設定: 'Settings',
   'データID ': 'Data ID ',
-  '（v{0}）': ' (v{0})',
   'メモがブラウザに消されることがあります。ホーム画面に追加すると、防ぎやすくなります。':
     'The browser may delete your notes. Adding Kagero to the Home Screen makes that less likely.',
   'メモがブラウザに消されにくい設定になっています。': 'The browser is set to keep your notes.',
@@ -704,5 +703,6 @@ export const en = {
   '何も変わらず、今のマスターパスワードのままです。新しく紙に書いた控えは捨ててください。':
     'Nothing changes, and your current master password stays. Throw away anything new you wrote down.',
   途中でやめる: 'Stop',
-  続ける: 'Continue'
+  続ける: 'Continue',
+  'バージョン {0}（{1}）': 'Version {0} ({1})'
 } as const

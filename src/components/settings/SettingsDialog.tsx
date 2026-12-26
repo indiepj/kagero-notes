@@ -10,6 +10,7 @@ import { cn } from '@/lib/utils'
 import { IconButton } from '../IconButton'
 import { LanguagePicker } from '../LanguageSwitch'
 import { TestDataPanel } from '../TestDataPanel'
+import { AppVersion } from './AppVersion'
 import { BackupSettings } from './BackupSettings'
 import { DriveSettings } from './DriveSettings'
 import { ExportSettings } from './ExportSettings'
@@ -143,7 +144,6 @@ export function SettingsDialog({
               <p className="relative z-10 px-5 pb-3 text-xs text-[var(--kagero-muted)] sm:px-6">
                 {t('データID ')}
                 <span className="font-mono">{vaultDoc.vault_id.slice(0, 8)}</span>
-                {t('（v{0}）', vaultDoc.version)}
                 {storagePersisted === false && (
                   <span className="mt-1 block">
                     {t(
@@ -212,6 +212,9 @@ export function SettingsDialog({
                 <Lock className="h-3 w-3" />
                 {t('すべてのメモはこの端末内で暗号化されます')}
               </p>
+              <div>
+                <AppVersion {...__APP_VERSION__} />
+              </div>
             </footer>
           </Activity>
         </div>

@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
+import { appVersion } from './scripts/appVersion'
 import { licensesPlugin } from './scripts/licensesPlugin'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -17,7 +18,10 @@ const wantsTestTools =
   process.env.KAGERO_TEST_TOOLS === '1' || (branch !== undefined && branch !== 'main')
 
 export default defineConfig(({ command }) => ({
-  define: { __TEST_TOOLS__: JSON.stringify(command === 'serve' || wantsTestTools) },
+  define: {
+    __TEST_TOOLS__: JSON.stringify(command === 'serve' || wantsTestTools),
+    __APP_VERSION__: JSON.stringify(appVersion())
+  },
   plugins: [
     react(),
     tailwindcss(),
