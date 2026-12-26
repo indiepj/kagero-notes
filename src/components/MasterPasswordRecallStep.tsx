@@ -2,6 +2,7 @@ import { Loader2 } from 'lucide-react'
 import { type FormEvent, useState } from 'react'
 import { t } from '@/i18n'
 import { PasswordInput } from './PasswordInput'
+import { StepHeading } from './StepHeading'
 
 /** 照合失敗時に MasterPasswordRecallStep が失敗回数を加算するための専用エラー */
 export class RecallMismatchError extends Error {
@@ -23,6 +24,7 @@ interface MasterPasswordRecallStepProps {
   onVerifyAndCommit: (input: string) => Promise<void>
   onRestart: () => void
   onBack?: () => void
+  step?: 3
   compact?: boolean
 }
 
@@ -42,6 +44,7 @@ export function MasterPasswordRecallStep({
   onVerifyAndCommit,
   onRestart,
   onBack,
+  step,
   compact = false
 }: MasterPasswordRecallStepProps) {
   const [verifyInput, setVerifyInput] = useState('')
@@ -72,20 +75,13 @@ export function MasterPasswordRecallStep({
   return (
     <div className={compact ? 'space-y-4' : 'space-y-6'}>
       <div className="space-y-2">
-        {onBack && (
-          <button type="button" onClick={onBack} className="kagero-hit kagero-link text-sm">
-            {t('戻る')}
-          </button>
+        {compact ? (
+          <h2 className="text-base font-semibold tracking-tight text-[var(--kagero-text)]">
+            {heading}
+          </h2>
+        ) : (
+          <StepHeading step={step} title={heading} onBack={onBack} />
         )}
-        <h2
-          className={
-            compact
-              ? 'text-base font-semibold tracking-tight text-[var(--kagero-text)]'
-              : 'kagero-title-sm text-xl leading-snug text-[var(--kagero-text)]'
-          }
-        >
-          {heading}
-        </h2>
         <p
           className={
             compact

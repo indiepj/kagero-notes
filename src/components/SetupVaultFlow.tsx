@@ -17,6 +17,7 @@ import { LanguageLink } from './LanguageSwitch'
 import { MasterPasswordCreatorField } from './MasterPasswordCreatorField'
 import { MasterPasswordRecallStep, RecallMismatchError } from './MasterPasswordRecallStep'
 import { RecoveryKeyBlocks } from './RecoveryKeyBlocks'
+import { StepHeading } from './StepHeading'
 
 export function SetupVaultFlow() {
   const {
@@ -278,16 +279,11 @@ export function SetupVaultFlow() {
           ) : step === 'password' ? (
             <div className="space-y-6">
               <div className="space-y-2">
-                <button
-                  type="button"
-                  onClick={handleBackToWelcome}
-                  className="kagero-hit kagero-link text-sm"
-                >
-                  {t('戻る')}
-                </button>
-                <h2 className="kagero-title-sm text-xl leading-snug text-[var(--kagero-text)]">
-                  {t('マスターパスワードを決める')}
-                </h2>
+                <StepHeading
+                  step={1}
+                  title={t('マスターパスワードを決める')}
+                  onBack={handleBackToWelcome}
+                />
                 <p className="text-sm leading-relaxed text-[var(--kagero-muted)]">
                   {t('Kageroを開くたびに入力する、ただひとつのパスワードです。')}
                 </p>
@@ -350,16 +346,11 @@ export function SetupVaultFlow() {
           ) : step === 'recovery' ? (
             <div className="space-y-6">
               <div className="space-y-2">
-                <button
-                  type="button"
-                  onClick={handleBackToPassword}
-                  className="kagero-hit kagero-link text-sm"
-                >
-                  {t('戻る')}
-                </button>
-                <h2 className="kagero-title-sm text-xl leading-snug text-[var(--kagero-text)]">
-                  {t('緊急用リカバリーキーを保管')}
-                </h2>
+                <StepHeading
+                  step={2}
+                  title={t('緊急用リカバリーキーを保管')}
+                  onBack={handleBackToPassword}
+                />
                 <p className="text-sm leading-relaxed text-[var(--kagero-muted)]">
                   {t('マスターパスワードを忘れたときに、メモを取り戻すための鍵です。')}
                 </p>
@@ -405,6 +396,7 @@ export function SetupVaultFlow() {
             </div>
           ) : (
             <MasterPasswordRecallStep
+              step={3}
               inputId="setup-verify"
               description={t(
                 'Step 01で決めたマスターパスワードを、画面を見ずに入力してください。思い出せないときは、控えた紙を見てもかまいません。'

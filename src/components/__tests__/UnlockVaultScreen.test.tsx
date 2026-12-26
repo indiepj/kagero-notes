@@ -164,7 +164,7 @@ describe('UnlockVaultScreen 3-step recovery flow', () => {
     fireEvent.click(screen.getByRole('button', { name: 'マスターパスワードを忘れたとき' }))
 
     // Step 01: recovery key verification
-    expect(screen.getByRole('heading', { name: '緊急用リカバリーキーを入力' })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: '01. 緊急用リカバリーキーを入力' })).toBeTruthy()
     fireEvent.change(document.getElementById('recover-rk') as HTMLTextAreaElement, {
       target: { value: 'KG1-TEST-KEY' }
     })
@@ -173,7 +173,7 @@ describe('UnlockVaultScreen 3-step recovery flow', () => {
 
     // Step 02: unified password creator (no confirm field, guide has generator button)
     expect(
-      await screen.findByRole('heading', { name: '新しいマスターパスワードを決める' })
+      await screen.findByRole('heading', { name: '02. 新しいマスターパスワードを決める' })
     ).toBeTruthy()
     expect(document.getElementById('recover-confirm')).toBeNull()
 
@@ -200,7 +200,7 @@ describe('UnlockVaultScreen 3-step recovery flow', () => {
 
     // Step 03: recall check
     expect(
-      await screen.findByRole('heading', { name: 'マスターパスワードを思い出す' })
+      await screen.findByRole('heading', { name: '03. マスターパスワードを思い出す' })
     ).toBeTruthy()
     expect(mockCommitRecoveryReset).not.toHaveBeenCalled()
 
@@ -217,6 +217,27 @@ describe('UnlockVaultScreen 3-step recovery flow', () => {
       expect(mockCommitRecoveryReset).toHaveBeenCalledWith(fakeNextVault, fakeSessionKey)
     )
     expect(mockCryptoUnlockWithPassword).toHaveBeenLastCalledWith(fakeNextVault, NEW_PW)
+  })
+
+  it('goes back from Step 02 to Step 01, where the recovery key has to be typed again', async () => {
+    render(
+      <ToastProvider>
+        <UnlockVaultScreen />
+      </ToastProvider>
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'マスターパスワードを忘れたとき' }))
+    fireEvent.change(document.getElementById('recover-rk') as HTMLTextAreaElement, {
+      target: { value: 'KG1-TEST-KEY' }
+    })
+    fireEvent.click(screen.getByRole('button', { name: '次へ：新しいマスターパスワードを決める' }))
+    await screen.findByRole('heading', { name: '02. 新しいマスターパスワードを決める' })
+
+    fireEvent.click(screen.getByRole('button', { name: '戻る' }))
+    expect(screen.getByRole('heading', { name: '01. 緊急用リカバリーキーを入力' })).toBeTruthy()
+    expect((document.getElementById('recover-rk') as HTMLTextAreaElement).value).toBe('')
+
+    fireEvent.click(screen.getByRole('button', { name: 'マスターパスワード入力に戻る' }))
+    expect(screen.getByRole('button', { name: 'マスターパスワードを忘れたとき' })).toBeTruthy()
   })
 
   it('expires recovery session after 5 minutes of inactivity and returns to lock screen', async () => {
@@ -238,7 +259,7 @@ describe('UnlockVaultScreen 3-step recovery flow', () => {
         screen.getByRole('button', { name: '次へ：新しいマスターパスワードを決める' })
       )
       expect(
-        await screen.findByRole('heading', { name: '新しいマスターパスワードを決める' })
+        await screen.findByRole('heading', { name: '02. 新しいマスターパスワードを決める' })
       ).toBeTruthy()
 
       // The heading can show before the timer has started: let it start from the old time
@@ -254,7 +275,9 @@ describe('UnlockVaultScreen 3-step recovery flow', () => {
       })
 
       expect(await screen.findByRole('button', { name: '開く' })).toBeTruthy()
-      expect(screen.queryByRole('heading', { name: '新しいマスターパスワードを決める' })).toBeNull()
+      expect(
+        screen.queryByRole('heading', { name: '02. 新しいマスターパスワードを決める' })
+      ).toBeNull()
       expect(screen.getByText(/時間がたったので、最初に戻りました/)).toBeTruthy()
     } finally {
       nowSpy.mockRestore()
@@ -275,7 +298,7 @@ describe('UnlockVaultScreen 3-step recovery flow', () => {
       target: { value: 'KG1-TEST-KEY' }
     })
     fireEvent.click(screen.getByRole('button', { name: '次へ：新しいマスターパスワードを決める' }))
-    await screen.findByRole('heading', { name: '新しいマスターパスワードを決める' })
+    await screen.findByRole('heading', { name: '02. 新しいマスターパスワードを決める' })
 
     fireEvent.change(document.getElementById('recover-pw') as HTMLInputElement, {
       target: { value: NEW_PW }

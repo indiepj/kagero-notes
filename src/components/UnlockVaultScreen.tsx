@@ -15,6 +15,7 @@ import { MasterPasswordRecallStep, RecallMismatchError } from './MasterPasswordR
 import { PasswordInput } from './PasswordInput'
 import { ResetDevicePanel } from './ResetDevicePanel'
 import { recoveryKeyInputHint } from './recoveryKit'
+import { StepHeading } from './StepHeading'
 
 const RECOVERY_SESSION_TIMEOUT_MS = 5 * 60 * 1000 // 5 minutes
 
@@ -61,6 +62,12 @@ export function UnlockVaultScreen() {
     setPendingRecovery(null)
     setRecoveryStep('key')
     setMode('password')
+  }
+
+  // The recovery key is typed again: it is not kept once it has opened the notes
+  const backToRecoveryKey = () => {
+    exitRecoveryMode()
+    setMode('recovery')
   }
 
   // UnlockVaultScreen does not render PrivacyOverlay, so keep overlayTimeoutMs equal to lockTimeoutMs
@@ -230,20 +237,15 @@ export function UnlockVaultScreen() {
 
           <div className="kagero-section space-y-6 p-6 sm:p-8">
             <div className="space-y-2">
-              <button
-                type="button"
-                onClick={() => {
+              <StepHeading
+                title={t('端末のデータをすべて消す')}
+                backLabel={t('前の画面に戻る')}
+                onBack={() => {
                   setError('')
                   setRecoveryStep('key')
                   setMode('recovery')
                 }}
-                className="kagero-hit kagero-link text-sm"
-              >
-                {t('前の画面に戻る')}
-              </button>
-              <h2 className="kagero-title-sm text-xl leading-snug text-[var(--kagero-text)]">
-                {t('端末のデータをすべて消す')}
-              </h2>
+              />
               <p className="text-sm leading-relaxed text-[var(--kagero-muted)]">
                 {t(
                   'マスターパスワードも緊急用リカバリーキーもないときは、この端末のデータをすべて消して、最初からやり直せます。'
@@ -306,16 +308,12 @@ export function UnlockVaultScreen() {
             {recoveryStep === 'key' ? (
               <div className="space-y-6">
                 <div className="space-y-2">
-                  <button
-                    type="button"
-                    onClick={exitRecoveryMode}
-                    className="kagero-hit kagero-link text-sm"
-                  >
-                    {t('マスターパスワード入力に戻る')}
-                  </button>
-                  <h2 className="kagero-title-sm text-xl leading-snug text-[var(--kagero-text)]">
-                    {t('緊急用リカバリーキーを入力')}
-                  </h2>
+                  <StepHeading
+                    step={1}
+                    title={t('緊急用リカバリーキーを入力')}
+                    backLabel={t('マスターパスワード入力に戻る')}
+                    onBack={exitRecoveryMode}
+                  />
                   <p className="text-sm leading-relaxed text-[var(--kagero-muted)]">
                     {t(
                       '紙に控えた緊急用リカバリーキーを入力してください。合っていれば、新しいマスターパスワードを決められます。'
@@ -394,9 +392,11 @@ export function UnlockVaultScreen() {
             ) : recoveryStep === 'new-password' ? (
               <div className="space-y-6">
                 <div className="space-y-2">
-                  <h2 className="kagero-title-sm text-xl leading-snug text-[var(--kagero-text)]">
-                    {t('新しいマスターパスワードを決める')}
-                  </h2>
+                  <StepHeading
+                    step={2}
+                    title={t('新しいマスターパスワードを決める')}
+                    onBack={backToRecoveryKey}
+                  />
                   <p className="text-sm leading-relaxed text-[var(--kagero-muted)]">
                     {t(
                       'これからKageroを開くたびに入力する新しいパスワードです。これまでのメモはそのまま開けます。'
@@ -437,19 +437,10 @@ export function UnlockVaultScreen() {
                     )}
                   </button>
                 </form>
-
-                <div className="border-t border-[var(--kagero-border)] pt-4 text-center">
-                  <button
-                    type="button"
-                    onClick={exitRecoveryMode}
-                    className="kagero-hit kagero-link text-sm"
-                  >
-                    {t('マスターパスワード入力に戻る')}
-                  </button>
-                </div>
               </div>
             ) : (
               <MasterPasswordRecallStep
+                step={3}
                 inputId="recover-verify"
                 description={t(
                   'Step 02で決めた新しいマスターパスワードを、画面を見ずに入力してください。思い出せないときは、控えた紙を見てもかまいません。'

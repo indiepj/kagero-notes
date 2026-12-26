@@ -95,7 +95,9 @@ async function goToVerifyStep() {
   fireEvent.click(next2)
 
   // Step 03
-  expect(await screen.findByRole('heading', { name: 'マスターパスワードを思い出す' })).toBeTruthy()
+  expect(
+    await screen.findByRole('heading', { name: '03. マスターパスワードを思い出す' })
+  ).toBeTruthy()
   // Step 01 の入力値は画面に残っていない
   expect(screen.queryByDisplayValue(PASSWORD)).toBeNull()
   // リカバリーキーも画面から消えている
@@ -145,7 +147,9 @@ describe('Setup Step 03: master password recall', () => {
     fireEvent.click(screen.getByRole('button', { name: /初期設定を終えて、Kageroを開く/ }))
     fireEvent.click(await screen.findByRole('button', { name: 'マスターパスワードを決め直す' }))
 
-    expect(await screen.findByRole('heading', { name: 'マスターパスワードを決める' })).toBeTruthy()
+    expect(
+      await screen.findByRole('heading', { name: '01. マスターパスワードを決める' })
+    ).toBeTruthy()
     const pwInput = document.getElementById('setup-pw') as HTMLInputElement
     expect(pwInput.value).toBe('')
     expect(mocks.commitNewVault).not.toHaveBeenCalled()
@@ -173,7 +177,9 @@ describe('Setup Step 03: master password recall', () => {
     const { blockTexts } = await goToRecoveryStep()
 
     fireEvent.click(screen.getByRole('button', { name: '戻る' }))
-    expect(await screen.findByRole('heading', { name: 'マスターパスワードを決める' })).toBeTruthy()
+    expect(
+      await screen.findByRole('heading', { name: '01. マスターパスワードを決める' })
+    ).toBeTruthy()
     expect((document.getElementById('setup-pw') as HTMLInputElement).value).toBe(PASSWORD)
     const pwCheckbox = screen.getByRole('checkbox', {
       name: 'マスターパスワードを紙に書き写しました'
@@ -193,7 +199,7 @@ describe('Setup Step 03: master password recall', () => {
     )
     fireEvent.click(screen.getByRole('button', { name: '次へ：マスターパスワードを思い出す' }))
     expect(
-      await screen.findByRole('heading', { name: 'マスターパスワードを思い出す' })
+      await screen.findByRole('heading', { name: '03. マスターパスワードを思い出す' })
     ).toBeTruthy()
     expect(screen.queryByDisplayValue(PASSWORD)).toBeNull()
     expect(screen.queryByRole('list', { name: '緊急用リカバリーキー（ブロックごと）' })).toBeNull()
@@ -213,7 +219,9 @@ describe('Setup Step 03: master password recall', () => {
     })
 
     fireEvent.click(screen.getByRole('button', { name: '戻る' }))
-    expect(await screen.findByRole('heading', { name: 'マスターパスワードを決める' })).toBeTruthy()
+    expect(
+      await screen.findByRole('heading', { name: '01. マスターパスワードを決める' })
+    ).toBeTruthy()
 
     fireEvent.change(document.getElementById('setup-pw') as HTMLInputElement, {
       target: { value: NEW_PASSWORD }
@@ -243,7 +251,7 @@ describe('Setup Step 03: master password recall', () => {
     )
     fireEvent.click(screen.getByRole('button', { name: '次へ：マスターパスワードを思い出す' }))
     expect(
-      await screen.findByRole('heading', { name: 'マスターパスワードを思い出す' })
+      await screen.findByRole('heading', { name: '03. マスターパスワードを思い出す' })
     ).toBeTruthy()
 
     fireEvent.change(document.getElementById('setup-verify') as HTMLInputElement, {
@@ -281,7 +289,7 @@ describe('Setup Step 03: master password recall', () => {
     )
     fireEvent.click(screen.getByRole('button', { name: '次へ：マスターパスワードを思い出す' }))
     expect(
-      await screen.findByRole('heading', { name: 'マスターパスワードを思い出す' })
+      await screen.findByRole('heading', { name: '03. マスターパスワードを思い出す' })
     ).toBeTruthy()
 
     // Step 03 -> Step 02
@@ -297,7 +305,9 @@ describe('Setup Step 03: master password recall', () => {
 
     // Step 02 -> Step 01
     fireEvent.click(screen.getByRole('button', { name: '戻る' }))
-    expect(await screen.findByRole('heading', { name: 'マスターパスワードを決める' })).toBeTruthy()
+    expect(
+      await screen.findByRole('heading', { name: '01. マスターパスワードを決める' })
+    ).toBeTruthy()
     expect((document.getElementById('setup-pw') as HTMLInputElement).value).toBe(PASSWORD)
     const pwCheckbox = screen.getByRole('checkbox', {
       name: 'マスターパスワードを紙に書き写しました'
@@ -315,7 +325,7 @@ describe('Setup Step 03: master password recall', () => {
     )
     fireEvent.click(screen.getByRole('button', { name: '次へ：マスターパスワードを思い出す' }))
     expect(
-      await screen.findByRole('heading', { name: 'マスターパスワードを思い出す' })
+      await screen.findByRole('heading', { name: '03. マスターパスワードを思い出す' })
     ).toBeTruthy()
 
     fireEvent.change(document.getElementById('setup-verify') as HTMLInputElement, {
@@ -340,7 +350,9 @@ describe('Setup Step 03: master password recall', () => {
     expect(document.getElementById('setup-pw')).toBeNull()
 
     fireEvent.click(screen.getByRole('button', { name: '新しく始める' }))
-    expect(await screen.findByRole('heading', { name: 'マスターパスワードを決める' })).toBeTruthy()
+    expect(
+      await screen.findByRole('heading', { name: '01. マスターパスワードを決める' })
+    ).toBeTruthy()
     expect(screen.queryByRole('region', { name: 'Kageroの特長' })).toBeNull()
     expect(screen.getByText('Step')).toBeTruthy()
 
