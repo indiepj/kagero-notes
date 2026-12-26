@@ -13,9 +13,10 @@ import { TestDataPanel } from '../TestDataPanel'
 import { BackupSettings } from './BackupSettings'
 import { DriveSettings } from './DriveSettings'
 import { ExportSettings } from './ExportSettings'
-import { MasterPasswordSettings } from './MasterPasswordSettings'
+import { MasterPasswordSettings, type SettingsFlow } from './MasterPasswordSettings'
+import { PasswordChangeSteps } from './PasswordChangeSteps'
 import { RecoveryKeySettings } from './RecoveryKeySettings'
-import { RekeySettings } from './RekeySettings'
+import { RekeySteps } from './RekeySteps'
 import { ResetSettings } from './ResetSettings'
 import { UsageSettings } from './UsageSettings'
 
@@ -40,6 +41,7 @@ export function SettingsDialog({
   const canInstall = useCanInstall()
   const [tab, setTab] = useState<SectionKey>(section)
   const [opened, setOpened] = useState<ReadonlySet<SectionKey>>(() => new Set([tab]))
+  const [flow, setFlow] = useState<SettingsFlow | null>(null)
   const dialogRef = useRef<HTMLDivElement>(null)
   const bodyRef = useRef<HTMLDivElement>(null)
 
@@ -49,6 +51,7 @@ export function SettingsDialog({
 
   // Nested sheets (password guide, passphrase) handle Escape in the capture phase first
   useEffect(() => {
+    if (flow) return
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.preventDefault()
@@ -57,7 +60,7 @@ export function SettingsDialog({
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [onClose])
+  }, [flow, onClose])
 
   if (!vaultDoc) return null
 
@@ -72,12 +75,7 @@ export function SettingsDialog({
     {
       key: 'password',
       label: t('マスターパスワード'),
-      content: (
-        <>
-          <MasterPasswordSettings />
-          <RekeySettings />
-        </>
-      )
+      content: <MasterPasswordSettings onStart={setFlow} />
     },
     { key: 'backup', label: t('バックアップ'), content: <BackupSettings /> },
     { key: 'drive', label: 'Google Drive', content: <DriveSettings onClose={onClose} /> },
@@ -99,8 +97,13 @@ export function SettingsDialog({
       {/* biome-ignore lint/a11y/noStaticElementInteractions: Backdrop dismiss; Escape key is handled on window */}
       {/* biome-ignore lint/a11y/useKeyWithClickEvents: Backdrop dismiss; Escape key is handled on window */}
       <div
-        className="fixed inset-0 z-40 flex items-start justify-center bg-[var(--kagero-text)]/60 sm:items-center sm:p-4"
-        onClick={onClose}
+        className={cn(
+          'fixed inset-0 z-40 flex items-start justify-center bg-[var(--kagero-text)]/60 sm:p-4',
+          // The steps differ in height: hung from the top, their buttons do not jump about
+          flow ? 'sm:pt-[5dvh]' : 'sm:items-center'
+        )}
+        // What was typed in the steps would be lost to a click that missed
+        onClick={flow ? undefined : onClose}
       >
         {/* biome-ignore lint/a11y/useKeyWithClickEvents: Stops click propagation to backdrop */}
         <div
@@ -120,93 +123,97 @@ export function SettingsDialog({
           }
           className="vault-backdrop relative flex h-dvh w-full flex-col overflow-hidden safe-top sm:h-auto sm:max-h-[90dvh] sm:max-w-2xl sm:rounded-3xl sm:border sm:border-[var(--kagero-border)]"
         >
-          <header className="relative shrink-0 overflow-hidden">
-            <div className="relative z-10 flex items-start justify-between gap-3 px-5 pt-5 pb-3 sm:px-6">
-              <div>
-                <h2 className="kagero-title text-2xl leading-tight text-[var(--kagero-text)]">
-                  {t('設定')}
-                </h2>
+          {flow === 'password' && <PasswordChangeSteps onLeave={() => setFlow(null)} />}
+          {flow === 'rekey' && <RekeySteps onLeave={() => setFlow(null)} />}
+          <Activity mode={flow ? 'hidden' : 'visible'}>
+            <header className="relative shrink-0 overflow-hidden">
+              <div className="relative z-10 flex items-start justify-between gap-3 px-5 pt-5 pb-3 sm:px-6">
+                <div>
+                  <h2 className="kagero-title text-2xl leading-tight text-[var(--kagero-text)]">
+                    {t('設定')}
+                  </h2>
+                </div>
+                <IconButton
+                  icon={X}
+                  label={t('閉じる')}
+                  onClick={onClose}
+                  className="-mr-3 shrink-0"
+                />
               </div>
-              <IconButton
-                icon={X}
-                label={t('閉じる')}
-                onClick={onClose}
-                className="-mr-3 shrink-0"
-              />
-            </div>
-            <p className="relative z-10 px-5 pb-3 text-xs text-[var(--kagero-muted)] sm:px-6">
-              {t('データID ')}
-              <span className="font-mono">{vaultDoc.vault_id.slice(0, 8)}</span>
-              {t('（v{0}）', vaultDoc.version)}
-              {storagePersisted === false && (
-                <span className="mt-1 block">
-                  {t(
-                    'メモがブラウザに消されることがあります。ホーム画面に追加すると、防ぎやすくなります。'
-                  )}
-                </span>
-              )}
-              {storagePersisted === true && (
-                <span className="mt-1 block">
-                  {t('メモがブラウザに消されにくい設定になっています。')}
-                </span>
-              )}
-              {canInstall && (
-                <button
-                  type="button"
-                  onClick={() => void install()}
-                  className="kagero-link mt-1 block min-h-11 text-sm"
-                >
-                  {t('Kageroをインストールする')}
-                </button>
-              )}
-            </p>
-          </header>
-
-          {/* Section switcher. Wraps instead of scrolling sideways: the last
-              section was off-screen at every width, with nothing hinting that it existed */}
-          <nav
-            aria-label={t('設定の区分')}
-            className="flex shrink-0 flex-wrap gap-2 px-5 pb-3 pointer-coarse:gap-y-2.5 sm:px-6"
-          >
-            {sections.map(({ key, label }) => (
-              <button
-                key={key}
-                type="button"
-                onClick={() => openSection(key)}
-                aria-current={tab === key ? 'page' : undefined}
-                className={cn(
-                  tab === key ? 'kagero-chip-active' : 'kagero-chip',
-                  key === 'reset' &&
-                    tab !== key &&
-                    'border-[var(--kagero-warn)]/35 text-[var(--kagero-warn)]'
+              <p className="relative z-10 px-5 pb-3 text-xs text-[var(--kagero-muted)] sm:px-6">
+                {t('データID ')}
+                <span className="font-mono">{vaultDoc.vault_id.slice(0, 8)}</span>
+                {t('（v{0}）', vaultDoc.version)}
+                {storagePersisted === false && (
+                  <span className="mt-1 block">
+                    {t(
+                      'メモがブラウザに消されることがあります。ホーム画面に追加すると、防ぎやすくなります。'
+                    )}
+                  </span>
                 )}
-              >
-                {label}
-              </button>
-            ))}
-          </nav>
+                {storagePersisted === true && (
+                  <span className="mt-1 block">
+                    {t('メモがブラウザに消されにくい設定になっています。')}
+                  </span>
+                )}
+                {canInstall && (
+                  <button
+                    type="button"
+                    onClick={() => void install()}
+                    className="kagero-link mt-1 block min-h-11 text-sm"
+                  >
+                    {t('Kageroをインストールする')}
+                  </button>
+                )}
+              </p>
+            </header>
 
-          {/* Body */}
-          <div
-            ref={bodyRef}
-            className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-1 pb-4 sm:px-6"
-          >
-            {/* A section keeps what was begun in it, such as a new recovery key, while another is open */}
-            {sections
-              .filter(({ key }) => opened.has(key))
-              .map(({ key, content }) => (
-                <Activity key={key} mode={key === tab ? 'visible' : 'hidden'}>
-                  <div className="space-y-4">{content}</div>
-                </Activity>
+            {/* Section switcher. Wraps instead of scrolling sideways: the last
+              section was off-screen at every width, with nothing hinting that it existed */}
+            <nav
+              aria-label={t('設定の区分')}
+              className="flex shrink-0 flex-wrap gap-2 px-5 pb-3 pointer-coarse:gap-y-2.5 sm:px-6"
+            >
+              {sections.map(({ key, label }) => (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => openSection(key)}
+                  aria-current={tab === key ? 'page' : undefined}
+                  className={cn(
+                    tab === key ? 'kagero-chip-active' : 'kagero-chip',
+                    key === 'reset' &&
+                      tab !== key &&
+                      'border-[var(--kagero-warn)]/35 text-[var(--kagero-warn)]'
+                  )}
+                >
+                  {label}
+                </button>
               ))}
-          </div>
+            </nav>
 
-          <footer className="shrink-0 border-t border-[var(--kagero-border)]/60 px-5 pt-3 text-center safe-bottom">
-            <p className="inline-flex items-center gap-1.5 text-xs text-[var(--kagero-muted)]">
-              <Lock className="h-3 w-3" />
-              {t('すべてのメモはこの端末内で暗号化されます')}
-            </p>
-          </footer>
+            {/* Body */}
+            <div
+              ref={bodyRef}
+              className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-1 pb-4 sm:px-6"
+            >
+              {/* A section keeps what was begun in it, such as a new recovery key, while another is open */}
+              {sections
+                .filter(({ key }) => opened.has(key))
+                .map(({ key, content }) => (
+                  <Activity key={key} mode={key === tab ? 'visible' : 'hidden'}>
+                    <div className="space-y-4">{content}</div>
+                  </Activity>
+                ))}
+            </div>
+
+            <footer className="shrink-0 border-t border-[var(--kagero-border)]/60 px-5 pt-3 text-center safe-bottom">
+              <p className="inline-flex items-center gap-1.5 text-xs text-[var(--kagero-muted)]">
+                <Lock className="h-3 w-3" />
+                {t('すべてのメモはこの端末内で暗号化されます')}
+              </p>
+            </footer>
+          </Activity>
         </div>
       </div>
     </>

@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { ConfirmProvider } from '@/context/ConfirmContext'
 import { ToastProvider } from '@/context/ToastContext'
 import { VaultStaleError } from '@/context/vaultErrors'
-import type { VaultDocument } from '@/lib/crypto'
+import { CryptoError, type VaultDocument } from '@/lib/crypto'
 import { SettingsDialog } from '../settings/SettingsDialog'
 
 const { mockCryptoUnlockWithPassword } = vi.hoisted(() => ({
@@ -46,7 +46,11 @@ const mockVaultState = {
   googleConnected: false,
   googleAccountEmail: null as string | null,
   verifyHandHeldRecoveryKey: vi.fn(),
-  preparePasswordChange: vi.fn(),
+  verifyCurrentPassword: vi.fn(),
+  prepareNewPassword: vi.fn(),
+  prepareNewVault: vi.fn(),
+  rewrapPendingVaultPassword: vi.fn(),
+  commitRekey: vi.fn(),
   commitPasswordChange: vi.fn(),
   prepareRecoveryRotation: vi.fn(),
   commitRecoveryRotation: vi.fn(),
@@ -68,7 +72,11 @@ describe('SettingsDialog', () => {
     mockVaultState.googleAccountEmail = null
     mockVaultState.prepareRecoveryRotation.mockReset()
     mockVaultState.commitRecoveryRotation.mockReset()
-    mockVaultState.preparePasswordChange.mockReset()
+    mockVaultState.verifyCurrentPassword.mockReset()
+    mockVaultState.prepareNewPassword.mockReset()
+    mockVaultState.prepareNewVault.mockReset()
+    mockVaultState.rewrapPendingVaultPassword.mockReset()
+    mockVaultState.commitRekey.mockReset()
     mockVaultState.commitPasswordChange.mockReset()
     mockVaultState.resetLocalDeviceData.mockReset()
     mockCryptoUnlockWithPassword.mockReset()
@@ -180,123 +188,155 @@ describe('SettingsDialog', () => {
     expect(screen.getByRole('list', { name }).textContent).toContain('BBBB')
   })
 
-  it('uses unified password creator (no confirm field) and recall check for password change tab', async () => {
+  describe('in steps', () => {
     const NEW_PW = 'kumo-ringo-kagi-semi-tanuki-hasami'
     const nextVault = { ...mockVaultState.vaultDoc, version: 2 } as unknown as VaultDocument
     const sessionKey = {} as CryptoKey
-    mockVaultState.preparePasswordChange.mockResolvedValue({ nextVault, sessionKey })
-    mockCryptoUnlockWithPassword.mockResolvedValue(sessionKey)
+    const extractableKey = {} as CryptoKey
+    const onClose = vi.fn()
 
-    render(
-      <ToastProvider>
-        <ConfirmProvider>
-          <SettingsDialog onClose={vi.fn()} />
-        </ConfirmProvider>
-      </ToastProvider>
-    )
+    const open = (start: string) => {
+      onClose.mockReset()
+      render(
+        <ToastProvider>
+          <ConfirmProvider>
+            <SettingsDialog onClose={onClose} />
+          </ConfirmProvider>
+        </ToastProvider>
+      )
+      fireEvent.click(screen.getByRole('button', { name: 'マスターパスワード' }))
+      fireEvent.click(screen.getByRole('button', { name: start }))
+    }
+    const type = (id: string, value: string) =>
+      fireEvent.change(document.getElementById(id) as HTMLInputElement, { target: { value } })
+    const press = (name: string) => fireEvent.click(screen.getByRole('button', { name }))
+    const heading = (name: string) => screen.findByRole('heading', { name })
+    const choose = async (id: string) => {
+      type(id, NEW_PW)
+      fireEvent.click(
+        await screen.findByRole('checkbox', { name: 'マスターパスワードを紙に書き写しました' })
+      )
+      const next = screen.getByRole('button', { name: '次へ' }) as HTMLButtonElement
+      await waitFor(() => expect(next.disabled).toBe(false))
+      fireEvent.click(next)
+    }
 
-    fireEvent.click(screen.getByRole('button', { name: 'マスターパスワード' }))
-    expect(document.getElementById('safety-confirm-pw')).toBeNull()
-
-    fireEvent.change(document.getElementById('safety-cur-pw') as HTMLInputElement, {
-      target: { value: 'current-password' }
+    beforeEach(() => {
+      mockVaultState.verifyCurrentPassword.mockResolvedValue({
+        vault: mockVaultState.vaultDoc,
+        extractableKey
+      })
+      mockVaultState.prepareNewPassword.mockResolvedValue({ nextVault, sessionKey })
+      mockCryptoUnlockWithPassword.mockResolvedValue(sessionKey)
     })
-    fireEvent.change(document.getElementById('safety-new-pw') as HTMLInputElement, {
-      target: { value: NEW_PW }
+
+    it('finds a wrong current password at once, then changes it only after the recall', async () => {
+      open('変更を始める')
+      await heading('01. 今のマスターパスワードを入力')
+      expect(screen.queryByRole('button', { name: 'バックアップ' })).toBeNull()
+      expect(document.getElementById('safety-new-pw')).toBeNull()
+
+      mockVaultState.verifyCurrentPassword.mockRejectedValueOnce(
+        new CryptoError('DECRYPTION_FAILED', 'no')
+      )
+      type('safety-cur-pw', 'wrong')
+      press('次へ')
+      expect((await screen.findByRole('alert')).textContent).toBe(
+        '今のマスターパスワードが違います。'
+      )
+
+      type('safety-cur-pw', 'current-password')
+      press('次へ')
+      await heading('02. 新しいマスターパスワードを決める')
+      await choose('safety-new-pw')
+      await heading('03. マスターパスワードを思い出す')
+      expect(mockVaultState.prepareNewPassword).toHaveBeenCalledWith(
+        mockVaultState.vaultDoc,
+        extractableKey,
+        NEW_PW
+      )
+      expect(mockVaultState.commitPasswordChange).not.toHaveBeenCalled()
+
+      type('safety-verify-pw', NEW_PW)
+      press('変更する')
+      await waitFor(() =>
+        expect(mockVaultState.commitPasswordChange).toHaveBeenCalledWith(nextVault, sessionKey)
+      )
+      expect(mockCryptoUnlockWithPassword).toHaveBeenCalledWith(nextVault, NEW_PW)
+      expect(await screen.findByRole('button', { name: '変更を始める' })).toBeTruthy()
     })
-    const nextBtn = screen.getByRole('button', { name: '次へ' }) as HTMLButtonElement
-    const writtenCheckbox = await screen.findByRole('checkbox', {
-      name: 'マスターパスワードを紙に書き写しました'
+
+    it('goes back one step at a time, and asks before leaving halfway', async () => {
+      open('変更を始める')
+      type('safety-cur-pw', 'current-password')
+      press('次へ')
+      await heading('02. 新しいマスターパスワードを決める')
+
+      // A click beside the window does not throw away what was typed
+      fireEvent.click(screen.getByRole('dialog', { name: '設定' }).parentElement as HTMLElement)
+      expect(onClose).not.toHaveBeenCalled()
+
+      fireEvent.keyDown(window, { key: 'Escape' })
+      press('続ける')
+      await heading('02. 新しいマスターパスワードを決める')
+
+      press('戻る')
+      await heading('01. 今のマスターパスワードを入力')
+      expect((document.getElementById('safety-cur-pw') as HTMLInputElement).value).toBe('')
+      press('設定に戻る')
+      expect(screen.getByRole('button', { name: 'バックアップ' })).toBeTruthy()
+      expect(onClose).not.toHaveBeenCalled()
     })
-    expect(nextBtn.disabled).toBe(true)
-    fireEvent.click(writtenCheckbox)
-    await waitFor(() => expect(nextBtn.disabled).toBe(false))
-    fireEvent.click(nextBtn)
 
-    await waitFor(() =>
-      expect(mockVaultState.preparePasswordChange).toHaveBeenCalledWith('current-password', NEW_PW)
-    )
-
-    const verifyInput = (await screen.findByLabelText('マスターパスワード')) as HTMLInputElement
-    fireEvent.change(verifyInput, { target: { value: NEW_PW } })
-    fireEvent.click(screen.getByRole('button', { name: '変更する' }))
-
-    await waitFor(() =>
-      expect(mockVaultState.commitPasswordChange).toHaveBeenCalledWith(nextVault, sessionKey)
-    )
-    expect(mockCryptoUnlockWithPassword).toHaveBeenCalledWith(nextVault, NEW_PW)
-  })
-
-  it('clears pending password change when modal closes and resets pending on VaultStaleError', async () => {
-    const NEW_PW = 'kumo-ringo-kagi-semi-tanuki-hasami'
-    const nextVault = { ...mockVaultState.vaultDoc, version: 2 } as unknown as VaultDocument
-    const sessionKey = {} as CryptoKey
-    mockVaultState.preparePasswordChange.mockResolvedValue({ nextVault, sessionKey })
-    mockCryptoUnlockWithPassword.mockResolvedValue(sessionKey)
-    mockVaultState.commitPasswordChange.mockRejectedValueOnce(new VaultStaleError())
-
-    const { rerender } = render(
-      <ToastProvider>
-        <ConfirmProvider>
-          <SettingsDialog onClose={vi.fn()} />
-        </ConfirmProvider>
-      </ToastProvider>
-    )
-
-    fireEvent.click(screen.getByRole('button', { name: 'マスターパスワード' }))
-    fireEvent.change(document.getElementById('safety-cur-pw') as HTMLInputElement, {
-      target: { value: 'current-password' }
+    it('starts over, saying why, if the data changed meanwhile', async () => {
+      mockVaultState.commitPasswordChange.mockRejectedValueOnce(new VaultStaleError())
+      open('変更を始める')
+      type('safety-cur-pw', 'current-password')
+      press('次へ')
+      await heading('02. 新しいマスターパスワードを決める')
+      await choose('safety-new-pw')
+      await heading('03. マスターパスワードを思い出す')
+      type('safety-verify-pw', NEW_PW)
+      press('変更する')
+      await heading('01. 今のマスターパスワードを入力')
+      expect(screen.getByRole('alert').textContent).toMatch(/途中でデータが変わったため/)
     })
-    fireEvent.change(document.getElementById('safety-new-pw') as HTMLInputElement, {
-      target: { value: NEW_PW }
-    })
-    const writtenCheckbox = await screen.findByRole('checkbox', {
-      name: 'マスターパスワードを紙に書き写しました'
-    })
-    fireEvent.click(writtenCheckbox)
-    const nextBtn = screen.getByRole('button', { name: '次へ' }) as HTMLButtonElement
-    await waitFor(() => expect(nextBtn.disabled).toBe(false))
-    fireEvent.click(nextBtn)
-    await screen.findByRole('button', { name: '変更する' })
 
-    // Closing and reopening clears pending state
-    rerender(
-      <ToastProvider>
-        <ConfirmProvider>{null}</ConfirmProvider>
-      </ToastProvider>
-    )
-    rerender(
-      <ToastProvider>
-        <ConfirmProvider>
-          <SettingsDialog onClose={vi.fn()} />
-        </ConfirmProvider>
-      </ToastProvider>
-    )
-    fireEvent.click(screen.getByRole('button', { name: 'マスターパスワード' }))
-    expect(screen.queryByRole('button', { name: '変更する' })).toBeNull()
+    it('keeps the new recovery key when the new password is chosen again', async () => {
+      const recoveryKey = 'KG1-AAAA-BBBB'
+      const vaultKey = {} as CryptoKey
+      const rewrapped = { vault: { ...nextVault, version: 3 }, vaultKey }
+      mockVaultState.prepareNewVault.mockResolvedValue({ vault: nextVault, vaultKey, recoveryKey })
+      mockVaultState.rewrapPendingVaultPassword.mockResolvedValue(rewrapped)
+      mockVaultState.commitRekey.mockResolvedValue(3)
 
-    // Re-enter and trigger VaultStaleError on commit
-    fireEvent.change(document.getElementById('safety-cur-pw') as HTMLInputElement, {
-      target: { value: 'current-password' }
-    })
-    fireEvent.change(document.getElementById('safety-new-pw') as HTMLInputElement, {
-      target: { value: NEW_PW }
-    })
-    const writtenCheckbox2 = await screen.findByRole('checkbox', {
-      name: 'マスターパスワードを紙に書き写しました'
-    })
-    fireEvent.click(writtenCheckbox2)
-    const nextBtn2 = screen.getByRole('button', { name: '次へ' }) as HTMLButtonElement
-    await waitFor(() => expect(nextBtn2.disabled).toBe(false))
-    fireEvent.click(nextBtn2)
+      open('作り直しを始める')
+      type('rekey-cur-pw', 'current-password')
+      press('次へ')
+      await heading('02. 新しいマスターパスワードを決める')
+      await choose('rekey-new-pw')
+      await heading('03. 新しい緊急用リカバリーキーを保管')
+      fireEvent.click(
+        screen.getByRole('checkbox', { name: '緊急用リカバリーキーを紙に書き写しました' })
+      )
+      press('戻る')
+      await heading('02. 新しいマスターパスワードを決める')
+      await choose('rekey-new-pw')
+      await heading('03. 新しい緊急用リカバリーキーを保管')
+      expect(mockVaultState.prepareNewVault).toHaveBeenCalledTimes(1)
+      expect(mockVaultState.rewrapPendingVaultPassword).toHaveBeenCalledWith(
+        nextVault,
+        recoveryKey,
+        NEW_PW
+      )
 
-    const verifyInput = (await screen.findByLabelText('マスターパスワード')) as HTMLInputElement
-    fireEvent.change(verifyInput, { target: { value: NEW_PW } })
-    fireEvent.click(screen.getByRole('button', { name: '変更する' }))
-
-    await waitFor(() => {
-      expect(screen.queryByRole('button', { name: '変更する' })).toBeNull()
-      expect(screen.getAllByText(/途中でデータが変わったため/).length).toBeGreaterThan(0)
+      press('次へ')
+      await heading('04. マスターパスワードを思い出す')
+      type('rekey-verify-pw', NEW_PW)
+      press('鍵を作り直す')
+      await waitFor(() =>
+        expect(mockVaultState.commitRekey).toHaveBeenCalledWith({ ...rewrapped, recoveryKey })
+      )
     })
   })
 

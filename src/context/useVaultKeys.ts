@@ -15,6 +15,7 @@ import { useToast } from './ToastContext'
 import type { DriveSync } from './useDriveSync'
 import type { VaultCore } from './useVaultCore'
 import { VaultStaleError } from './vaultErrors'
+import type { VerifiedVault } from './vaultTypes'
 
 /** Refuses a prepared change if the vault was changed meanwhile, in another tab or by sync */
 async function assertVaultVersionUnchanged(nextVault: VaultDocument): Promise<void> {
@@ -121,7 +122,7 @@ export function useVaultKeys(
     return { vault: meta.vault, extractableKey }
   }, [])
 
-  const prepareRecoveryReset = useCallback(
+  const prepareNewPassword = useCallback(
     async (vault: VaultDocument, extractableKey: CryptoKey, newPassword: string) => {
       const nextVault = await changeMasterPassword(vault, extractableKey, newPassword)
       const sessionKey = await importNonExtractableVaultKey(extractableKey)
@@ -159,18 +160,14 @@ export function useVaultKeys(
     [vaultDoc]
   )
 
-  const preparePasswordChange = useCallback(
-    async (
-      currentPassword: string,
-      newPassword: string
-    ): Promise<{ nextVault: VaultDocument; sessionKey: CryptoKey }> => {
+  /** The key lets a new password be set, so it must not outlive the steps that ask for one */
+  const verifyCurrentPassword = useCallback(
+    async (currentPassword: string): Promise<VerifiedVault> => {
       if (!vaultDoc) throw new Error(t('この端末にデータがありません。'))
-      const verifiedKey = await unlockVaultWithPassword(vaultDoc, currentPassword, {
+      const extractableKey = await unlockVaultWithPassword(vaultDoc, currentPassword, {
         extractable: true
       })
-      const nextVault = await changeMasterPassword(vaultDoc, verifiedKey, newPassword)
-      const sessionKey = await importNonExtractableVaultKey(verifiedKey)
-      return { nextVault, sessionKey }
+      return { vault: vaultDoc, extractableKey }
     },
     [vaultDoc]
   )
@@ -217,10 +214,10 @@ export function useVaultKeys(
     commitNewVault,
     unlockWithPassword,
     verifyRecoveryKeyForReset,
-    prepareRecoveryReset,
+    prepareNewPassword,
     commitRecoveryReset,
     verifyHandHeldRecoveryKey,
-    preparePasswordChange,
+    verifyCurrentPassword,
     commitPasswordChange,
     prepareRecoveryRotation,
     commitRecoveryRotation

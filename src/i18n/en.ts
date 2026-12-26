@@ -171,12 +171,8 @@ export const en = {
   新しいマスターパスワード: 'New master password',
   '準備しています…': 'Preparing…',
   次へ: 'Next',
-  '先ほど決めた新しいマスターパスワードを、画面を見ずに入力してください。思い出せないときは、控えた紙を見てもかまいません。':
-    'Type the new master password you just chose without looking at the screen. If you cannot remember it, you may look at your paper copy.',
   変更する: 'Change',
   新しいマスターパスワードを決め直す: 'Choose a different password',
-  '先ほど決めた新しいマスターパスワードと一致しません。':
-    'This does not match the new master password you just chose.',
   'すべてのメモを、暗号化したまま1つのファイルにします。中身はマスターパスワードか緊急用リカバリーキーがないと読めないので、外付けドライブやほかのクラウドにも置けます。':
     'Puts all your notes in one file, still encrypted. Without the master password or recovery key it cannot be read, so you can keep it on an external drive or another cloud service.',
   ゴミ箱のメモも含める: 'Include notes in the trash',
@@ -663,16 +659,12 @@ export const en = {
   '緊急用リカバリーキーも新しくなります。紙に書き写してください。':
     'You also get a new recovery key. Write it down on paper.',
   '作り直しています…': 'Replacing…',
-  最初からやり直す: 'Start over',
-  '思い出せない場合は、最初からやり直せます。今回書き写したリカバリーキーは捨ててください。':
-    'If you cannot remember it, you can start over. Throw away the recovery key you just wrote down.',
   'この端末は新しい鍵に切り替わりましたが、Google Driveの入れ替えが終わっていません。設定を閉じて、一覧の上の案内を見てください。{0}':
     'This device now uses the new key, but the data on Google Drive has not been replaced yet. Close Settings and follow the message above the list.{0}',
   '別の画面で、鍵が作り直されました。書いた内容をほかの場所に控えてから、ページを読み込み直してください。':
     'The key was replaced in another window. Copy what you wrote somewhere else, then reload the page.',
   '開けないメモが{0}件あるので、作り直せませんでした。そのメモを完全に消してから、やり直してください。':
     'The key was not replaced, because {0|note|notes} could not be opened. Delete what cannot be opened, then try again.',
-  準備を始める: 'Get started',
   利用数: 'Usage count',
   '開いた回数、使われた端末の数、Google Driveにつないでいる端末の数を集めます。残すのは日ごとの合計だけで、どの端末かは分かりません。メモの中身や件数は送りません。':
     'Counts how often Kagero is opened, how many devices use it, and how many of them are connected to Google Drive. Only daily totals are kept, and nothing tells which device is which. Your notes, and how many there are, are never sent.',
@@ -700,5 +692,17 @@ export const en = {
     'Install Kagero to open it straight from its icon.',
   インストール: 'Install',
   この案内を今後出さない: 'Do not show this again',
-  Kageroをインストールする: 'Install Kagero'
+  Kageroをインストールする: 'Install Kagero',
+  変更を始める: 'Start changing it',
+  作り直しを始める: 'Start replacing it',
+  今のマスターパスワードを入力: 'Enter the current master password',
+  '最後のステップを終えるまで、何も変わりません。':
+    'Nothing changes until you finish the last step.',
+  新しい緊急用リカバリーキーを保管: 'Save the new recovery key',
+  設定に戻る: 'Back to the settings',
+  途中でやめますか: 'Stop here?',
+  '何も変わらず、今のマスターパスワードのままです。新しく紙に書いた控えは捨ててください。':
+    'Nothing changes, and your current master password stays. Throw away anything new you wrote down.',
+  途中でやめる: 'Stop',
+  続ける: 'Continue'
 } as const

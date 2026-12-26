@@ -409,7 +409,12 @@ describe('VaultContext R-1: post-unlock error isolation', () => {
 
     let prepared!: { nextVault: VaultDocument; sessionKey: CryptoKey }
     await act(async () => {
-      prepared = await latest!.preparePasswordChange(password, 'NewStalePass!234')
+      const verified = await latest!.verifyCurrentPassword(password)
+      prepared = await latest!.prepareNewPassword(
+        verified.vault,
+        verified.extractableKey,
+        'NewStalePass!234'
+      )
     })
 
     // Simulate a background sync advancing vault version to 2

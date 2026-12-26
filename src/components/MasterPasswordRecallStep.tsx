@@ -24,8 +24,7 @@ interface MasterPasswordRecallStepProps {
   onVerifyAndCommit: (input: string) => Promise<void>
   onRestart: () => void
   onBack?: () => void
-  step?: 3
-  compact?: boolean
+  step?: number
 }
 
 /**
@@ -44,8 +43,7 @@ export function MasterPasswordRecallStep({
   onVerifyAndCommit,
   onRestart,
   onBack,
-  step,
-  compact = false
+  step
 }: MasterPasswordRecallStepProps) {
   const [verifyInput, setVerifyInput] = useState('')
   const [verifying, setVerifying] = useState(false)
@@ -73,24 +71,10 @@ export function MasterPasswordRecallStep({
   }
 
   return (
-    <div className={compact ? 'space-y-4' : 'space-y-6'}>
+    <div className="space-y-6">
       <div className="space-y-2">
-        {compact ? (
-          <h2 className="text-base font-semibold tracking-tight text-[var(--kagero-text)]">
-            {heading}
-          </h2>
-        ) : (
-          <StepHeading step={step} title={heading} onBack={onBack} />
-        )}
-        <p
-          className={
-            compact
-              ? 'text-sm leading-relaxed text-[var(--kagero-muted)]'
-              : 'text-sm leading-relaxed text-[var(--kagero-muted)]'
-          }
-        >
-          {description}
-        </p>
+        <StepHeading step={step} title={heading} onBack={onBack} />
+        <p className="text-sm leading-relaxed text-[var(--kagero-muted)]">{description}</p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4">

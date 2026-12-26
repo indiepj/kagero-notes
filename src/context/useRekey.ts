@@ -1,7 +1,7 @@
 import { useCallback } from 'react'
 import { t } from '@/i18n'
 import { saveBeforeUpdate } from '@/lib/beforeUpdate'
-import { createVault, unlockVaultWithPassword, type VaultDocument } from '@/lib/crypto'
+import type { VaultDocument } from '@/lib/crypto'
 import { rekeyVault } from '@/lib/rekey'
 import { withSyncLock } from '@/lib/syncLock'
 import type { DriveSync } from './useDriveSync'
@@ -15,16 +15,6 @@ export function useRekey(
   { vaultDoc, vaultDocRef, setVaultDoc, setVaultKey, vaultKeyRef, loadDecryptedNotes }: VaultCore,
   { api: { googleConnected, syncNow, overwriteCloudVaultWithLocal }, clearAutoSyncTimer }: DriveSync
 ) {
-  /** In memory only: nothing changes until commitRekey */
-  const prepareRekey = useCallback(
-    async (currentPassword: string, newPassword: string) => {
-      if (!vaultDoc) throw new Error(t('この端末にデータがありません。'))
-      await unlockVaultWithPassword(vaultDoc, currentPassword)
-      return await createVault(newPassword)
-    },
-    [vaultDoc]
-  )
-
   const commitRekey = useCallback(
     async (next: { vault: VaultDocument; vaultKey: CryptoKey }): Promise<number> => {
       const oldKey = vaultKeyRef.current
@@ -85,5 +75,5 @@ export function useRekey(
     ]
   )
 
-  return { prepareRekey, commitRekey }
+  return { commitRekey }
 }

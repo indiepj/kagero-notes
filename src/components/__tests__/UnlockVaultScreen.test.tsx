@@ -10,14 +10,14 @@ import { UnlockVaultScreen } from '../UnlockVaultScreen'
 const {
   mockUnlockWithPassword,
   mockVerifyRecoveryKeyForReset,
-  mockPrepareRecoveryReset,
+  mockPrepareNewPassword,
   mockCommitRecoveryReset,
   mockResetLocalDeviceData,
   mockCryptoUnlockWithPassword
 } = vi.hoisted(() => ({
   mockUnlockWithPassword: vi.fn(),
   mockVerifyRecoveryKeyForReset: vi.fn(),
-  mockPrepareRecoveryReset: vi.fn(),
+  mockPrepareNewPassword: vi.fn(),
   mockCommitRecoveryReset: vi.fn(),
   mockResetLocalDeviceData: vi.fn(),
   mockCryptoUnlockWithPassword: vi.fn()
@@ -27,7 +27,7 @@ vi.mock('@/context/VaultContext', () => ({
   useVault: () => ({
     unlockWithPassword: mockUnlockWithPassword,
     verifyRecoveryKeyForReset: mockVerifyRecoveryKeyForReset,
-    prepareRecoveryReset: mockPrepareRecoveryReset,
+    prepareNewPassword: mockPrepareNewPassword,
     commitRecoveryReset: mockCommitRecoveryReset,
     resetLocalDeviceData: mockResetLocalDeviceData
   })
@@ -42,7 +42,7 @@ describe('UnlockVaultScreen P2-4 & R-13', () => {
   beforeEach(async () => {
     mockUnlockWithPassword.mockReset()
     mockVerifyRecoveryKeyForReset.mockReset()
-    mockPrepareRecoveryReset.mockReset()
+    mockPrepareNewPassword.mockReset()
     mockCommitRecoveryReset.mockReset()
     mockResetLocalDeviceData.mockReset()
     mockCryptoUnlockWithPassword.mockReset()
@@ -130,7 +130,7 @@ describe('UnlockVaultScreen 3-step recovery flow', () => {
   beforeEach(async () => {
     mockUnlockWithPassword.mockReset()
     mockVerifyRecoveryKeyForReset.mockReset()
-    mockPrepareRecoveryReset.mockReset()
+    mockPrepareNewPassword.mockReset()
     mockCommitRecoveryReset.mockReset()
     mockResetLocalDeviceData.mockReset()
     mockCryptoUnlockWithPassword.mockReset()
@@ -138,7 +138,7 @@ describe('UnlockVaultScreen 3-step recovery flow', () => {
       vault: fakeVault,
       extractableKey: fakeExtractableKey
     })
-    mockPrepareRecoveryReset.mockResolvedValue({
+    mockPrepareNewPassword.mockResolvedValue({
       nextVault: fakeNextVault,
       sessionKey: fakeSessionKey
     })
@@ -195,7 +195,7 @@ describe('UnlockVaultScreen 3-step recovery flow', () => {
     fireEvent.click(nextBtn)
 
     await waitFor(() =>
-      expect(mockPrepareRecoveryReset).toHaveBeenCalledWith(fakeVault, fakeExtractableKey, NEW_PW)
+      expect(mockPrepareNewPassword).toHaveBeenCalledWith(fakeVault, fakeExtractableKey, NEW_PW)
     )
 
     // Step 03: recall check

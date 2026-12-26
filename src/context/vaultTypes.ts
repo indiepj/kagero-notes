@@ -1,9 +1,14 @@
 import type { BackupCredential, BackupImportSummary, EncryptedBackupArchive } from '@/lib/backup'
 import type { CloudVaultBackup, CloudVaultSummary } from '@/lib/cloudVault'
-import type { CreatedVault, NotePayload, VaultDocument } from '@/lib/crypto'
+import type { NotePayload, VaultDocument } from '@/lib/crypto'
 import type { NoteRevisionRecord } from '@/lib/db'
 import type { DecryptedNote } from '@/lib/decryptedNote'
 import type { DriveRevisionMeta, SyncSuccessResult, VaultMismatchResult } from '@/lib/sync'
+
+export interface VerifiedVault {
+  vault: VaultDocument
+  extractableKey: CryptoKey
+}
 
 export interface DecryptedRevision {
   rev_id: number
@@ -66,7 +71,7 @@ export interface VaultContextValue {
     vault: VaultDocument
     extractableKey: CryptoKey
   }>
-  prepareRecoveryReset: (
+  prepareNewPassword: (
     vault: VaultDocument,
     extractableKey: CryptoKey,
     newPassword: string
@@ -89,17 +94,13 @@ export interface VaultContextValue {
   loadNoteRevisions: (noteId: string) => Promise<DecryptedRevision[]>
   restoreFromRevision: (noteId: string, revisionPayload: NotePayload) => Promise<DecryptedNote>
   verifyHandHeldRecoveryKey: (recoveryKeyInput: string) => Promise<boolean>
-  preparePasswordChange: (
-    currentPassword: string,
-    newPassword: string
-  ) => Promise<{ nextVault: VaultDocument; sessionKey: CryptoKey }>
+  verifyCurrentPassword: (currentPassword: string) => Promise<VerifiedVault>
   commitPasswordChange: (nextVault: VaultDocument, sessionKey: CryptoKey) => Promise<void>
   prepareRecoveryRotation: (
     currentPassword: string
   ) => Promise<{ nextVault: VaultDocument; recoveryKey: string }>
   commitRecoveryRotation: (nextVault: VaultDocument) => Promise<void>
   /** A new key, not only a new password: see lib/rekey.ts */
-  prepareRekey: (currentPassword: string, newPassword: string) => Promise<CreatedVault>
   commitRekey: (next: { vault: VaultDocument; vaultKey: CryptoKey }) => Promise<number>
   exportEncryptedBackupArchive: (includeTrash: boolean) => Promise<EncryptedBackupArchive>
   mergeBackupArchive: (

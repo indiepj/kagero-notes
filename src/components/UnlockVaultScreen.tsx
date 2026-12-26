@@ -16,6 +16,7 @@ import { PasswordInput } from './PasswordInput'
 import { ResetDevicePanel } from './ResetDevicePanel'
 import { recoveryKeyInputHint } from './recoveryKit'
 import { StepHeading } from './StepHeading'
+import { StepIndicator } from './StepIndicator'
 
 const RECOVERY_SESSION_TIMEOUT_MS = 5 * 60 * 1000 // 5 minutes
 
@@ -23,7 +24,7 @@ export function UnlockVaultScreen() {
   const {
     unlockWithPassword,
     verifyRecoveryKeyForReset,
-    prepareRecoveryReset,
+    prepareNewPassword,
     commitRecoveryReset,
     resetLocalDeviceData
   } = useVault()
@@ -159,7 +160,7 @@ export function UnlockVaultScreen() {
     const npw = newPassword
 
     try {
-      const prepared = await prepareRecoveryReset(
+      const prepared = await prepareNewPassword(
         recoverySession.vault,
         recoverySession.extractableKey,
         npw
@@ -272,36 +273,10 @@ export function UnlockVaultScreen() {
         <div className="relative z-10 w-full max-w-lg space-y-4 pb-8">
           <div className="flex items-center justify-between px-1">
             <p className="text-sm font-semibold">{t('忘れたとき')}</p>
-            <div className="flex items-center gap-1.5 rounded-lg border border-[var(--kagero-border)] bg-[var(--kagero-surface)]/60 px-3 py-1 text-xs tabular-nums text-[var(--kagero-muted)]">
-              <span>Step</span>
-              <span
-                className={
-                  recoveryStep === 'key' ? 'font-semibold text-[var(--kagero-accent)]' : undefined
-                }
-              >
-                01
-              </span>
-              <span className="opacity-60">/</span>
-              <span
-                className={
-                  recoveryStep === 'new-password'
-                    ? 'font-semibold text-[var(--kagero-accent)]'
-                    : undefined
-                }
-              >
-                02
-              </span>
-              <span className="opacity-60">/</span>
-              <span
-                className={
-                  recoveryStep === 'verify'
-                    ? 'font-semibold text-[var(--kagero-accent)]'
-                    : undefined
-                }
-              >
-                03
-              </span>
-            </div>
+            <StepIndicator
+              step={recoveryStep === 'key' ? 1 : recoveryStep === 'new-password' ? 2 : 3}
+              total={3}
+            />
           </div>
 
           <div className="kagero-section p-6 sm:p-8">
