@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
+import { ConfirmProvider } from '@/context/ConfirmContext'
 import { ToastProvider } from '@/context/ToastContext'
 import { SCENES } from '@/lib/passphrase/scene'
 import { PassphraseGenerator } from '../PassphraseGenerator'
@@ -20,7 +21,10 @@ describe('PassphraseGenerator', () => {
   it('fills the setup password with a 6-word passphrase and tells the user it will be checked from memory', async () => {
     render(
       <ToastProvider>
-        <SetupVaultFlow />
+        <ConfirmProvider>
+          {' '}
+          <SetupVaultFlow />
+        </ConfirmProvider>
       </ToastProvider>
     )
 

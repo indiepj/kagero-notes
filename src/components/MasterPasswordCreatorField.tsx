@@ -7,6 +7,7 @@ import { MasterPasswordGuideModal } from './MasterPasswordGuideModal'
 import { PassphraseGenerator } from './PassphraseGenerator'
 import { PasswordInput } from './PasswordInput'
 import { Scene } from './Scene'
+import { ScenePicture } from './ScenePicture'
 import { strengthBarClass, strengthTextClass } from './strengthStyle'
 
 interface MasterPasswordCreatorFieldProps {
@@ -146,6 +147,7 @@ export function MasterPasswordCreatorField({
                     <p data-testid="written-scene" className="text-[var(--kagero-text)]">
                       <Scene scene={drawn.scene} words={drawn.phrase.words} />
                     </p>
+                    <ScenePicture scene={drawn.scene} words={drawn.phrase.words} />
                   </div>
                 )}
               </>

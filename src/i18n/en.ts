@@ -384,6 +384,13 @@ export const en = {
   '{0}が{1}に手紙を書くと、{2}と{3}が{4}を連れて、{5}に引っ越してきた。':
     'The {0} wrote to the {1}, and the {2} and the {3} took the {4} along and moved into the {5}.',
   別の文にする: 'Another sentence',
+  ChatGPTで絵にする: 'Draw it with ChatGPT',
+  マスターパスワードがKageroの外に出ます: 'Your master password will leave Kagero',
+  'この文には、マスターパスワードの6語が全部入っています。送り先はOpenAIで、ChatGPTやブラウザの履歴にも残ります。それと、暗号化されたメモの両方を手に入れた人は、メモを読めます。不安なら、使わないでください。':
+    'This sentence holds all 6 words of your master password. It goes to OpenAI and stays in the history of ChatGPT and of your browser. Anyone who gets hold of that and of your encrypted notes can read them. If in doubt, do not use this.',
+  ChatGPTに送る: 'Send to ChatGPT',
+  '以下の文をイメージ化して。それぞれの登場人物には名前をキャプションして。':
+    'Turn the sentence below into a picture. Caption each character with its name.',
   '覚えるための文（マスターパスワードには入りません）':
     'A sentence to remember it by (not part of the master password)',
   マスターパスワードの入力に戻る: 'Back to the master password',

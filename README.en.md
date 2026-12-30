@@ -38,6 +38,7 @@ Each note is encrypted with a “note key” of its own, using AES-256-GCM. The 
 
 - **Malicious code from whoever serves the app.** Each time you open a web app, you trust whoever serves it: here, Cloudflare and the developer of Kagero. If either is taken over, the master password you type could be stolen.
 - **Someone learning your master password or recovery key.** Changing the master password is not enough. “Replace the encryption key” in Settings protects what you write after that. Data already taken cannot be brought back.
+- **Drawing the sentence with ChatGPT.** The sentence that helps you remember holds all 6 words of the master password, and it goes to OpenAI. It is sent only after a warning, and only if you choose to.
 - **Malware on your device.** This includes malicious browser extensions.
 - **Someone who can write to your Google Drive putting back old data.** It cannot be told apart from a genuine earlier version. They could also delete notes (your device moves those to the trash).
 - **Secrets after you copy them.** They stay on your device’s clipboard and in its history.
