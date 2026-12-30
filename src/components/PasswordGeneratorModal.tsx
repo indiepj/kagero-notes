@@ -4,6 +4,7 @@ import { useToast } from '@/context/ToastContext'
 import { useFocusTrap } from '@/hooks/useFocusTrap'
 import { useModalBackHandler } from '@/hooks/useModalBackHandler'
 import { t } from '@/i18n'
+import { copyText } from '@/lib/copyText'
 import { generateSecurePassword, type PasswordGeneratorOptions } from '@/lib/utils'
 import { IconButton } from './IconButton'
 
@@ -63,7 +64,7 @@ export function PasswordGeneratorModal({ open, onClose, onInsert }: PasswordGene
   const handleCopy = async () => {
     if (!generated) return
     try {
-      await navigator.clipboard.writeText(generated)
+      await copyText(generated)
       setCopied(true)
       showSuccess(t('パスワードをコピーしました'))
     } catch {

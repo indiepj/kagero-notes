@@ -1,5 +1,6 @@
 import { useToast } from '@/context/ToastContext'
 import { type TextKey, t } from '@/i18n'
+import { copyText } from '@/lib/copyText'
 import type { PassphraseWord } from '@/lib/passphrase/generate'
 
 /**
@@ -12,7 +13,7 @@ export function PictureHint({ scene, words }: { scene: TextKey; words: Passphras
 
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(prompt)
+      await copyText(prompt)
       showSuccess(t('コピーしました'))
     } catch {
       showError(t('コピーできませんでした'))

@@ -1,6 +1,7 @@
 import { type MouseEvent, useEffect, useMemo, useRef } from 'react'
 import { useToast } from '@/context/ToastContext'
 import { t, useLanguage } from '@/i18n'
+import { copyText } from '@/lib/copyText'
 import { incrementMarkdownCounter, renderReadView, toggleMarkdownCheckbox } from '@/lib/markdown'
 import { cn } from '@/lib/utils'
 
@@ -27,7 +28,7 @@ export function ReadView({ content, onChange, className }: ReadViewProps) {
     const secret = secrets[index]
     if (!secret) return
     try {
-      await navigator.clipboard.writeText(secret.value)
+      await copyText(secret.value)
     } catch {
       showError(t('コピーできませんでした'))
       return
