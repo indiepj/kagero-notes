@@ -1,6 +1,7 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import { useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
+import { ToastProvider } from '@/context/ToastContext'
 import { MasterPasswordCreatorField } from '../MasterPasswordCreatorField'
 
 const PASSWORD = 'kumo-ringo-kagi-semi-tanuki-hasami'
@@ -55,7 +56,11 @@ describe('MasterPasswordCreatorField', () => {
   })
 
   it('keeps the chosen sentence beside the words it was made of, and hides it with them', async () => {
-    render(<Host />)
+    render(
+      <ToastProvider>
+        <Host />
+      </ToastProvider>
+    )
     fireEvent.click(screen.getByRole('button', { name: 'ランダムな単語で作る' }))
     fireEvent.click(await screen.findByRole('button', { name: '別の文にする' }))
     const chosen = screen.getByTestId('passphrase-scene').textContent
@@ -67,6 +72,12 @@ describe('MasterPasswordCreatorField', () => {
     const hint = prompt.closest('details') as HTMLDetailsElement
     expect(hint.open).toBe(false)
     expect(hint.querySelector('p')?.textContent).toContain('おすすめはしません')
+    const writeText = vi.fn().mockResolvedValue(undefined)
+    vi.stubGlobal('navigator', { ...navigator, clipboard: { writeText } })
+    fireEvent.click(within(hint).getByText('コピー'))
+    expect(await screen.findByText('コピーしました')).toBeTruthy()
+    expect(writeText).toHaveBeenCalledExactlyOnceWith(prompt.textContent)
+    vi.unstubAllGlobals()
 
     fireEvent.click(screen.getByRole('button', { name: 'マスターパスワードを隠す' }))
     expect(screen.queryByTestId('written-scene')).toBeNull()

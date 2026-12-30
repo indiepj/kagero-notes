@@ -389,8 +389,8 @@ export const en = {
     'We do not recommend this, because it could leak. The sentence holds all 6 words of your master password. It goes to the company that runs the AI and may stay in your history there.',
   'ただ、絵にすると覚えやすくなることがあります。分かったうえで試すなら、次の文をコピーして、絵を作れる生成AIに貼り付けてください。':
     'Still, a picture can make it easier to remember. If you accept the risk, copy the text below and paste it into an AI that makes pictures.',
-  '以下の文をイメージ化して。それぞれの登場人物には名前をキャプションして。':
-    'Turn the sentence below into a picture. Caption each character with its name.',
+  '以下の文をイメージ化して。それぞれの登場人物には名前をキャプションして。キャプションには、名前の前に登場順の番号を入れて。':
+    'Turn the sentence below into a picture. Caption each character with its name, and put its number in order of appearance before the name.',
   '覚えるための文（マスターパスワードには入りません）':
     'A sentence to remember it by (not part of the master password)',
   マスターパスワードの入力に戻る: 'Back to the master password',

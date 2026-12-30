@@ -1,11 +1,24 @@
+import { useToast } from '@/context/ToastContext'
 import { type TextKey, t } from '@/i18n'
 import type { PassphraseWord } from '@/lib/passphrase/generate'
 
 /**
  * How to have generative AI draw the sentence. It holds all 6 words of the master password, so Kagero
- * advises against it first, and neither sends it nor offers a button to copy it.
+ * advises against it first and does not send it. Copying is left to the reader.
  */
 export function PictureHint({ scene, words }: { scene: TextKey; words: PassphraseWord[] }) {
+  const { showSuccess, showError } = useToast()
+  const prompt = `${t('以下の文をイメージ化して。それぞれの登場人物には名前をキャプションして。キャプションには、名前の前に登場順の番号を入れて。')}\n${t(scene, ...words.map((w) => w.kana || w.romaji))}`
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(prompt)
+      showSuccess(t('コピーしました'))
+    } catch {
+      showError(t('コピーできませんでした'))
+    }
+  }
+
   return (
     <details className="mt-2 text-sm leading-relaxed">
       <summary className="cursor-pointer py-1 text-[var(--kagero-text)]">
@@ -26,8 +39,15 @@ export function PictureHint({ scene, words }: { scene: TextKey; words: Passphras
           data-testid="picture-prompt"
           className="select-all whitespace-pre-line rounded-xl border border-[var(--kagero-border)] p-3 text-[var(--kagero-text)]"
         >
-          {`${t('以下の文をイメージ化して。それぞれの登場人物には名前をキャプションして。')}\n${t(scene, ...words.map((w) => w.kana || w.romaji))}`}
+          {prompt}
         </p>
+        <button
+          type="button"
+          onClick={() => void copy()}
+          className="kagero-btn-ghost kagero-action w-full"
+        >
+          {t('コピー')}
+        </button>
       </div>
     </details>
   )
