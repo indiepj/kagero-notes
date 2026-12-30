@@ -1,0 +1,60 @@
+{
+  "about": "Made on 2026-12-31 by the app itself. NEVER make this file again to get a test to pass: whatever cannot open it cannot open what people have saved either. Everything in it is made up.",
+  "password": "mihon-tanuki-kagi-ringo-kumo-hasami",
+  "recoveryKey": "KG1-QXZJ-104R-XM1N-462H-SWB8-2CCT-XXZE-V98N-5ASK-BAH0-H1Y2-QNWR-DT7W-A8G",
+  "newPassword": "mihon-pengin-taiyaki-kasa-robo-sakura",
+  "texts": [
+    {
+      "id": "11111111-1111-4111-8111-111111111111",
+      "title": "サーバーの復旧手順",
+      "content": "# 見本\n\n- 接続先：`example.invalid`\n- 暗証番号：`0000`\n\n絵文字 🔐 と、改行。\n",
+      "order": 2,
+      "deleted_at": null
+    },
+    {
+      "id": "22222222-2222-4222-8222-222222222222",
+      "title": "Sample",
+      "content": "Plain ASCII, \"quotes\" and \\ too.",
+      "order": 1,
+      "deleted_at": null
+    },
+    {
+      "id": "33333333-3333-4333-8333-333333333333",
+      "title": "",
+      "content": "ゴミ箱に入れたメモ",
+      "deleted_at": "2026-12-30T03:04:05.678Z"
+    }
+  ],
+  "backup": "{\"format_version\":1,\"exported_at\":\"2026-12-31T03:04:05.678Z\",\"vault\":{\"schema_version\":1,\"vault_id\":\"caec75ea-73e1-4572-805d-78adb0bdf661\",\"version\":1,\"created_at\":\"2026-12-30T17:56:37.599Z\",\"updated_at\":\"2026-12-30T17:56:37.599Z\",\"slots\":{\"password\":{\"kdf\":\"argon2id\",\"memory_kib\":65536,\"iterations\":3,\"parallelism\":1,\"salt\":\"jN2L3WcKjYfaDSYnMFSDWA==\",\"iv\":\"rA55zonNvbXa9oTb\",\"wrapped_key\":\"RyjdTLH3OtM3kDD6gbAKg8WPz12WwEUfEts1lmQbek5jvGRLdh1zD9+DIuWzKhPY\",\"updated_at\":\"2026-12-30T17:56:37.599Z\"},\"recovery\":{\"kdf\":\"hkdf-sha256\",\"salt\":\"OJbm++Ifb/9lmPOXCuzlFw==\",\"iv\":\"9raeY4HM4x+WDeIy\",\"wrapped_key\":\"0AA5dBbyxvDowwbQ8O5CJ+dGSOipor3+mRT2DFNuj48WmU5V+cHXtmH7GE0RzcSu\",\"created_at\":\"2026-12-30T17:56:37.599Z\",\"updated_at\":\"2026-12-30T17:56:37.599Z\"}},\"seal\":{\"iv\":\"FqyrSZjKMLvxM7tu\",\"tag\":\"sJqwDFnref5oZSsNeGgG9w==\"}},\"notes\":[{\"schema_version\":1,\"vault_id\":\"caec75ea-73e1-4572-805d-78adb0bdf661\",\"id\":\"11111111-1111-4111-8111-111111111111\",\"created_at\":\"2026-12-28T03:04:05.678Z\",\"updated_at\":\"2026-12-29T03:04:05.678Z\",\"deleted_at\":null,\"wrapped_note_key\":{\"iv\":\"yyCczYIiMmOWu/is\",\"ciphertext\":\"t201WE6+g2q2AFNswLE7aP4NuUNmL0ex+8vgbfnGJgzkZcMG4X2gsPCu+nPXdRX9\"},\"payload\":{\"iv\":\"MXuVmFYkCqSInIJg\",\"ciphertext\":\"yR/EdbsOq0FYSRv/gCGwlrAnrwPyAziTS1+mY/nGGm+xRy87zBhWadHcf/2gfgJ4NvzKOhQ36WuZRTVkzA1lIRbkXAKJ4kbmf4i6lRsdnY+Sgqi5mHzYF0fF44JJAwxgVuKjX79M0QV+VaAmRqThFHTSalGiJ8zBvxdfXT51iOwQfWasUPA3tUo4kAOadCu6Ja2RYoHaVB1hVaI5WDm5rRgy5RsWsbQwk1CCtHxtTHlVRB1M46M=\"}},{\"schema_version\":1,\"vault_id\":\"caec75ea-73e1-4572-805d-78adb0bdf661\",\"id\":\"22222222-2222-4222-8222-222222222222\",\"created_at\":\"2026-12-28T03:04:05.678Z\",\"updated_at\":\"2026-12-29T03:04:05.678Z\",\"deleted_at\":null,\"wrapped_note_key\":{\"iv\":\"xWf1QLOHS8FWr0OP\",\"ciphertext\":\"rp2g5WC/OZGrrxoeqZSkMJifT8PSOmVfuEEeC4rSSqsxwjZUIe3PomQM3S+uA1sF\"},\"payload\":{\"iv\":\"VetC+6fE0QFzcpK8\",\"ciphertext\":\"By4riolWIwQUCeqyJIneFSw28HJhVHcY8ztYjg0ALFTwYA0Rz8kaSIRyGNWr3g5s6RkrvAvDBW14/uA/HqIROr4Sfz77e2oU4IWWV/hNYvJ3vVwQHz/PMaIUE3Y=\"}},{\"schema_version\":1,\"vault_id\":\"caec75ea-73e1-4572-805d-78adb0bdf661\",\"id\":\"33333333-3333-4333-8333-333333333333\",\"created_at\":\"2026-12-28T03:04:05.678Z\",\"updated_at\":\"2026-12-29T03:04:05.678Z\",\"deleted_at\":\"2026-12-30T03:04:05.678Z\",\"wrapped_note_key\":{\"iv\":\"QhIeHAFN1klliSUm\",\"ciphertext\":\"cUnVJ1UANanrvPjLIh+IOMcm7eeqvSDgq4O71rd+Rbbk8e7LPDAsUuBccxa1u3Ex\"},\"payload\":{\"iv\":\"sA4PN4wSYwQppP44\",\"ciphertext\":\"UGvkGoSe14BdrhoZrOOzqLgIokgItCtpF9VBFKH51jmDgRnyYzC0yVoc06/WtHhbFz2h7j7KMBXStqmhsFFnWs0OBaY=\"}}],\"integrity_sha256\":\"aec46a500e45b7f157403127628dff50dec2ed635943fcd0a5700c22cd13b585\"}",
+  "vaultAfterPasswordChange": {
+    "schema_version": 1,
+    "vault_id": "caec75ea-73e1-4572-805d-78adb0bdf661",
+    "version": 2,
+    "created_at": "2026-12-30T17:56:37.599Z",
+    "updated_at": "2026-12-30T17:56:37.897Z",
+    "slots": {
+      "password": {
+        "kdf": "argon2id",
+        "memory_kib": 65536,
+        "iterations": 3,
+        "parallelism": 1,
+        "salt": "mlvUp7+YMfXKizaH9OxJyw==",
+        "iv": "a+bxXMG9Z0fCKKHE",
+        "wrapped_key": "kF8H86WPMekt8JrSnk1xXQ2J6fp4bVudksUXcjFuHpfsb70bfzYmElrHMqEPYppU",
+        "updated_at": "2026-12-30T17:56:37.897Z"
+      },
+      "recovery": {
+        "kdf": "hkdf-sha256",
+        "salt": "OJbm++Ifb/9lmPOXCuzlFw==",
+        "iv": "9raeY4HM4x+WDeIy",
+        "wrapped_key": "0AA5dBbyxvDowwbQ8O5CJ+dGSOipor3+mRT2DFNuj48WmU5V+cHXtmH7GE0RzcSu",
+        "created_at": "2026-12-30T17:56:37.599Z",
+        "updated_at": "2026-12-30T17:56:37.599Z"
+      }
+    },
+    "seal": {
+      "iv": "lf55jdwrLrmILluV",
+      "tag": "WYajPpNhSdm+DYcnbi2yIQ=="
+    }
+  }
+}
