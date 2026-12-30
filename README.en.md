@@ -80,4 +80,4 @@ The code is under the [PolyForm Noncommercial License 1.0.0](./LICENSE). Anyone 
 
 A build writes the licenses of the software and fonts it uses to `dist/licenses.txt`.
 
-The word lists for making a master password ([Japanese](./src/lib/passphrase/wordlist-ja.ts) and [English](./src/lib/passphrase/wordlist-en.ts), 2,048 words each) are under [CC0 1.0](./src/lib/passphrase/LICENSE-CC0-1.0.txt). Use them in other apps, printed tables or anything else, with no conditions.
+The word lists for making a master password ([Japanese](./src/lib/passphrase/wordlist-ja.ts) and [English](./src/lib/passphrase/wordlist-en.ts), 1,024 words each) are under [CC0 1.0](./src/lib/passphrase/LICENSE-CC0-1.0.txt). Use them in other apps, printed tables or anything else, with no conditions.

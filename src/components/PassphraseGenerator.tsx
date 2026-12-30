@@ -2,8 +2,9 @@ import { AlertTriangle, X } from 'lucide-react'
 import { useCallback, useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useModalBackHandler } from '@/hooks/useModalBackHandler'
-import { getLanguage, t } from '@/i18n'
-import { generatePassphrase, type Passphrase } from '@/lib/passphrase/generate'
+import { getLanguage, type TextKey, t } from '@/i18n'
+import { generatePassphrase, type Passphrase, type PassphraseWord } from '@/lib/passphrase/generate'
+import { SCENES } from '@/lib/passphrase/scene'
 import { IconButton } from './IconButton'
 
 interface PassphraseGeneratorProps {
@@ -20,7 +21,15 @@ interface PassphraseGeneratorProps {
 /** 引き直しがこの回数を超えたら、選り好みしすぎない旨を出す */
 const REDRAW_WARNING_THRESHOLD = 5
 
-type ShownPassphrase = Passphrase & { keys: string[] }
+/** The words in a sentence, in bold. The rest of the sentence is not part of the master password */
+function Scene({ scene, words }: { scene: TextKey; words: PassphraseWord[] }) {
+  return t(scene, ...words.map((_, i) => `{${i}}`))
+    .split(/(\{\d\})/)
+    .map((part) => {
+      const word = /^\{\d\}$/.test(part) ? words[Number(part[1])] : null
+      return word ? <strong key={part}>{word.kana || word.romaji}</strong> : part
+    })
+}
 
 export function PassphraseGenerator({
   onUse,
@@ -28,7 +37,8 @@ export function PassphraseGenerator({
   usedHint = t('このあとの確かめる画面では、覚える練習を兼ねて、自分で入力してください。'),
   prominent = false
 }: PassphraseGeneratorProps) {
-  const [phrase, setPhrase] = useState<ShownPassphrase | null>(null)
+  const [phrase, setPhrase] = useState<Passphrase | null>(null)
+  const [scene, setScene] = useState(0)
   const [draws, setDraws] = useState(0)
   const [used, setUsed] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -38,9 +48,7 @@ export function PassphraseGenerator({
     setBusy(true)
     setError('')
     try {
-      const next = await generatePassphrase(getLanguage())
-      // 同じ語が2回出ることもあるので、表示用のキーは別に振る
-      setPhrase({ ...next, keys: next.words.map(() => crypto.randomUUID()) })
+      setPhrase(await generatePassphrase(getLanguage()))
       setDraws((n) => n + 1)
       setUsed(false)
     } catch {
@@ -127,7 +135,7 @@ export function PassphraseGenerator({
                       {t('ランダムに引いた{0}語', phrase.words.length)}
                     </p>
                     <p className="text-sm text-[var(--kagero-muted)]">
-                      {t('2,048語の単語表から引いています（約{0}ビット）', phrase.bits)}
+                      {t('1,024語の単語表から（約{0}ビット）', phrase.bits)}
                     </p>
                   </div>
                   <IconButton
@@ -138,32 +146,32 @@ export function PassphraseGenerator({
                   />
                 </div>
 
-                <ol className="grid grid-cols-3 gap-2">
-                  {phrase.words.map((w, i) => (
-                    <li
-                      key={phrase.keys[i]}
-                      className="rounded-xl border border-[var(--kagero-border)] bg-[var(--kagero-bg)]/70 px-1 py-2 text-center"
-                    >
-                      <span className="block font-mono text-sm font-semibold text-[var(--kagero-accent)]">
-                        {w.romaji}
-                      </span>
-                      {w.kana && (
-                        <span className="block text-xs text-[var(--kagero-muted)]">{w.kana}</span>
-                      )}
-                    </li>
-                  ))}
-                </ol>
-
                 <code
                   data-testid="passphrase-value"
-                  className="block break-all rounded-xl border border-[var(--kagero-border)] bg-[var(--kagero-bg)]/80 px-3.5 py-2.5 font-mono text-sm text-[var(--kagero-text)]"
+                  className="block [overflow-wrap:anywhere] rounded-xl border border-[var(--kagero-border)] bg-[var(--kagero-bg)]/80 px-3.5 py-2.5 font-mono text-sm text-[var(--kagero-text)]"
                 >
                   {phrase.value}
                 </code>
 
+                <div className="space-y-1">
+                  <p
+                    data-testid="passphrase-scene"
+                    className="text-base leading-relaxed text-[var(--kagero-text)]"
+                  >
+                    <Scene scene={SCENES[scene]} words={phrase.words} />
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setScene((n) => (n + 1) % SCENES.length)}
+                    className="kagero-hit kagero-link text-sm"
+                  >
+                    {t('別の文にする')}
+                  </button>
+                </div>
+
                 <p className="text-sm leading-relaxed text-[var(--kagero-muted)]">
                   {t(
-                    'ハイフンも含めて、このとおりに使います。単語を差し替えないでください。6語で場面を作って覚え、紙にも書き写しておいてください。'
+                    'ハイフンも含めて、このとおりに紙に書き写してください。単語は差し替えないでください。文は覚えるための手がかりで、マスターパスワードには入りません。'
                   )}
                 </p>
 

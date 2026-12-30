@@ -8,7 +8,7 @@ const sources = import.meta.glob(
     '/src/**/*.{ts,tsx}',
     '!/src/**/*.test.*',
     '!/src/i18n/**',
-    '!/src/lib/passphrase/**',
+    '!/src/lib/passphrase/wordlist-*',
     '!/src/lib/sampleNotes.ts'
   ],
   { query: '?raw', import: 'default', eager: true }
@@ -65,6 +65,8 @@ describe('language', () => {
         .filter((line) => JAPANESE.test(line) && !data.test(line))
         .map((line) => `${file}: ${line.trim()}`)
     })
-    expect(strays.filter((line) => !line.startsWith('/src/lib/passwordStrength.ts'))).toEqual([])
+    // Their texts are typed as keys, and go through t() where they are shown
+    const keys = /^\/src\/lib\/(passwordStrength|passphrase\/scene)\.ts/
+    expect(strays.filter((line) => !keys.test(line))).toEqual([])
   })
 })

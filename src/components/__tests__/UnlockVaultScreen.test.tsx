@@ -1,5 +1,5 @@
 import 'fake-indexeddb/auto'
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ToastProvider } from '@/context/ToastContext'
 import { VaultStaleError } from '@/context/vaultErrors'
@@ -178,9 +178,9 @@ describe('UnlockVaultScreen 3-step recovery flow', () => {
     expect(document.getElementById('recover-confirm')).toBeNull()
 
     fireEvent.click(screen.getByRole('button', { name: 'おすすめの作り方' }))
-    const guideGenerateBtn = screen.getByRole('button', { name: '今すぐランダムな単語で作る' })
-    expect(guideGenerateBtn).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: 'ガイドを閉じる' }))
+    const guide = within(screen.getByRole('dialog', { name: 'マスターパスワードの作り方' }))
+    expect(guide.getByRole('button', { name: 'ランダムな単語で作る' })).toBeTruthy()
+    fireEvent.click(guide.getByRole('button', { name: '閉じる' }))
 
     fireEvent.change(document.getElementById('recover-pw') as HTMLInputElement, {
       target: { value: NEW_PW }

@@ -131,7 +131,7 @@ export function MasterPasswordCreatorField({
               {t('書き写すマスターパスワード')}
             </p>
             {showPassword ? (
-              <code className="block break-all font-mono text-sm font-semibold tracking-wide text-[var(--kagero-accent)]">
+              <code className="block [overflow-wrap:anywhere] font-mono text-sm font-semibold tracking-wide text-[var(--kagero-accent)]">
                 {value}
               </code>
             ) : (
@@ -143,6 +143,11 @@ export function MasterPasswordCreatorField({
                 {t('表示して書き写す')}
               </button>
             )}
+            <p className="mt-2 text-sm leading-relaxed text-[var(--kagero-muted)]">
+              {t(
+                'ブラウザから「パスワードを保存しますか？」と聞かれても、保存しないでください。Googleアカウントに保存されると、同期したメモと同じ場所にマスターパスワードが並びます。'
+              )}
+            </p>
           </div>
           <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-[var(--kagero-border)] bg-[var(--kagero-bg)]/50 p-3.5 text-sm text-[var(--kagero-text)]">
             <input
