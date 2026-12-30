@@ -8,7 +8,7 @@ GitHubのこのリポジトリの **Security** タブから **Report a vulnerabi
 
 - 何ができてしまうか
 - 再現する手順
-- 使った端末、ブラウザ、Kageroの版（コミット）
+- 使った端末、ブラウザ、Kageroのバージョン（画面のいちばん下に出ます）
 
 個人で開発しているため、返事の期限は約束できません。直したら、希望に応じて報告者のお名前を載せます。報奨金はありません。
 
@@ -24,7 +24,7 @@ Open the **Security** tab of this repository on GitHub and choose **Report a vul
 
 - what an attacker could do
 - the steps to reproduce it
-- the device, the browser, and the version of Kagero (commit)
+- the device, the browser, and the version of Kagero (at the foot of the screen)
 
 Kagero is developed by one person, so no time limit for an answer can be promised. Once it is fixed, you will be credited if you wish. There is no bounty.
 

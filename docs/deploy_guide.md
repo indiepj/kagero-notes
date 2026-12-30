@@ -19,7 +19,7 @@ Kagero（プロジェクト名：`kagero-notes`）は **Cloudflare Pages + Pages
    - 承認済みのリダイレクト URI:
      - ローカル開発: `http://localhost:8788/api/auth/callback`
      - 本番: `https://kagero.indiepj.com/api/auth/callback`
-   - 発行された `Client ID` と `Client Secret` を控える。
+   - 発行された `Client ID` と `Client Secret` を記録しておく。
 
 ---
 
@@ -69,7 +69,7 @@ pnpm tailscale:status  # 公開 URL の確認
    pnpm tailscale:up:drive  # 最初の 1 回だけ
    ```
 
-- `pnpm dev:relay` を挟まないと、wrangler が Origin を書き換えるため `/api/auth/refresh` が 403 になり、「Google 再接続」のまま接続できない。
+- `pnpm dev:relay` を挟まないと、wrangler が Origin を書き換えるため `/api/auth/refresh` が 403 になり、「Google Driveにつなぎ直す」が出たまま接続できない。
 - 本番と同じ OAuth クライアントを使うと、保存先（appDataFolder）も本番と共通になる。上書きや初期化を試すときは、必ずテスト用の Google アカウントを使う。
 - 公開ステータスが「テスト」の間は、テストユーザーに追加したアカウントでしかログインできない。
 
@@ -86,10 +86,10 @@ pnpm tailscale:down
 2. ビルド設定：
    - **Build command**: `pnpm build`
    - **Build output directory**: `dist`
-   - **Node version**: `20` 以上（環境変数 `NODE_VERSION=22` 推奨）
+   - **Node version**: `22` 以上（環境変数 `NODE_VERSION=22`）
 3. カスタムドメインとリダイレクト設定：
    - Cloudflare Pagesのカスタムドメインに `kagero.indiepj.com` を設定する。
-   - **`kagero-notes.pages.dev` へのアクセスは、必ず `https://kagero.indiepj.com` へ301/308リダイレクトする**（`functions/_middleware.ts` により、`*.pages.dev` へのアクセスは環境変数 `APP_ORIGIN` へ自動で308リダイレクトされるため、外部DNS／ムームードメイン運用時でもCloudflare Redirect Rulesなしに単一オリジンを強制できる）。
+   - **`kagero-notes.pages.dev` へのアクセスは、必ず `https://kagero.indiepj.com` へ301/308リダイレクトする**（`functions/_middleware.ts` により、`*.pages.dev` へのアクセスは環境変数 `APP_ORIGIN` へ自動で308リダイレクトされるため、外部DNS／ムームードメイン運用時でもCloudflare Redirect Rulesなしに単一オリジンを強制できる）。`main` 以外のブランチの確認用の版（`https://<ブランチ>.kagero-notes.pages.dev`）は、`APP_ORIGIN` を本番だけに登録しておけば、転送されずにそのまま開ける。確認用の版では Google Drive 同期は使えない。
      - **理由**: 2つのオリジン（`kagero-notes.pages.dev` と `kagero.indiepj.com`）から同時にアクセスできる状態だと、ブラウザのIndexedDB（端末内のローカルデータ）がオリジンごとに分断されてしまい、さらに`APP_ORIGIN`不一致によりGoogle OAuthログインおよびトークン更新も失敗するため。
 4. Cloudflare Pages の **Settings → Environment variables (Production)** に以下を Secret として登録する：
    - `GOOGLE_CLIENT_ID`
