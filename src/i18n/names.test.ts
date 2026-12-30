@@ -29,7 +29,22 @@ const found = (texts: string[], shortened: RegExp) =>
     [...text.matchAll(shortened)].map((m) => text.slice(Math.max(0, m.index - 20), m.index + 20))
   )
 
+// Without code: names of files, fields and commands are what they are
+const designDocuments = Object.values(
+  import.meta.glob(['/docs/*.md', '/SECURITY.md', '/CONTRIBUTING.md'], {
+    query: '?raw',
+    import: 'default',
+    eager: true
+  }) as Record<string, string>
+).map((text) => text.replace(/```[\s\S]*?```|`[^`]*`|\]\([^)]*\)/g, ''))
+
 describe('names', () => {
+  it('uses the same names in the design documents', () => {
+    expect(found(designDocuments, /(?<!緊急用)リカバリ/g)).toEqual([])
+    expect(found(designDocuments, /(?<!Google )\bDrive\b/g)).toEqual([])
+    expect(found(designDocuments, /控え|運営者|パスフレーズ/g)).toEqual([])
+  })
+
   it('never shortens the recovery key', () => {
     expect(found(japanese, /(?<!緊急用)リカバリ/g)).toEqual([])
     // The keys of a keyboard are another matter

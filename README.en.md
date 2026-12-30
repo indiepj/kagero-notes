@@ -16,6 +16,7 @@
 ## What it does
 
 - **Hides secrets on the screen.** Text between backticks (`` ` ``) is hatched over. Press it to copy, or press the eye to see it.
+- **Help with the master password.** Kagero draws 6 words at random and puts them into one sentence, such as “When the cockatoo tickled the riddle, …”, to help you remember them.
 - **Markdown notes.** A title and a text, nothing else. Checklists can be ticked. You decide the order.
 - **On your phone and computer.** It runs in the browser, whatever the OS, and can be installed on the home screen or desktop. What has been tried on real devices is under [Tested on](#tested-on).
 - **Works offline.** Opening, searching and writing all happen on the device. Only sync needs a connection.
@@ -40,6 +41,7 @@ Each note is encrypted with a “note key” of its own, using AES-256-GCM. The 
 
 - **Malicious code from whoever serves the app.** Each time you open a web app, you trust whoever serves it: here, Cloudflare and the developer of Kagero. If either is taken over, the master password you type could be stolen.
 - **Someone learning your master password or recovery key.** Changing the master password is not enough. “Replace the encryption key” in Settings protects what you write after that. Data already taken cannot be brought back.
+- **Giving the sentence that helps you remember to an AI, or anyone else.** It holds all 6 words of your master password. Kagero itself never sends it.
 - **Malware on your device.** This includes malicious browser extensions.
 - **Someone who can write to your Google Drive putting back old data.** It cannot be told apart from a genuine earlier version. They could also delete notes (your device moves those to the trash).
 - **Secrets after you copy them.** They stay on your device’s clipboard and in its history.

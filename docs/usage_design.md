@@ -56,7 +56,7 @@ D1 のコンソールで実行する。
 SELECT day,
   SUM(CASE name WHEN 'devices' THEN count ELSE 0 END) AS 端末,
   SUM(CASE name WHEN 'devices_new' THEN count ELSE 0 END) AS 新しい端末,
-  SUM(CASE name WHEN 'devices_drive' THEN count ELSE 0 END) AS Drive接続,
+  SUM(CASE name WHEN 'devices_drive' THEN count ELSE 0 END) AS GoogleDrive接続,
   SUM(CASE name WHEN 'launches' THEN count ELSE 0 END) AS 開いた回数
 FROM usage GROUP BY day ORDER BY day DESC LIMIT 31;
 
