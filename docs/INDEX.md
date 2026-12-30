@@ -11,6 +11,7 @@
 
 | ドキュメント | 内容 |
 | :--- | :--- |
+| 論理構成図（[日本語](./images/architecture-ja.svg)、[英語](./images/architecture-en.svg)） | 何がどこにあり、誰に何が見えるか。README に載せている利用者向けの図。データの流れや保存先を変えたら、一緒に直す |
 | [concept.md](./concept.md) | コアコンセプト、非目標（割り切り）、機能要件 |
 | [crypto_design.md](./crypto_design.md) | 暗号化仕様、2スロット鍵階層（Password / Recovery）、AAD、脅威モデル |
 | [sync_design.md](./sync_design.md) | ローカルファースト DB 設計（IndexedDB）、Google Drive 差分同期、競合コピー、論理削除 |

@@ -26,6 +26,8 @@ Sync is not a backup: deletions and edits are synced too. To keep your notes as 
 
 ## What it protects, and what it does not
 
+![How Kagero is built. Notes are encrypted on the device, and only the encrypted form is kept in its storage and on your Google Drive. The server of Kagero delivers the app, sets up access to Google Drive and counts usage, and never receives notes or the encryption key](./docs/images/architecture-en.svg)
+
 Each note is encrypted with a “note key” of its own, using AES-256-GCM. The note keys are encrypted with one “encryption key”. Only two things can take out the encryption key: your master password (Argon2id, 64 MiB) or your recovery key (256 bits).
 
 **It protects against**
