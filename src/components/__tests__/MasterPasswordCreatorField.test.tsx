@@ -61,6 +61,12 @@ describe('MasterPasswordCreatorField', () => {
     const chosen = screen.getByTestId('passphrase-scene').textContent
     fireEvent.click(screen.getByRole('button', { name: 'マスターパスワードにする' }))
     expect(screen.getByTestId('written-scene').textContent).toBe(chosen)
+    // The way to have it drawn starts closed, and advises against it first
+    const prompt = screen.getByTestId('picture-prompt')
+    expect(prompt.textContent).toContain(chosen)
+    const hint = prompt.closest('details') as HTMLDetailsElement
+    expect(hint.open).toBe(false)
+    expect(hint.querySelector('p')?.textContent).toContain('おすすめはしません')
 
     fireEvent.click(screen.getByRole('button', { name: 'マスターパスワードを隠す' }))
     expect(screen.queryByTestId('written-scene')).toBeNull()
