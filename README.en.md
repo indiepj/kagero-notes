@@ -6,7 +6,7 @@
 
 **A notebook for your secrets.** Passwords, PINs, anything you would rather not show. Kagero is an end-to-end encrypted web app. What you write is encrypted on your device, with an encryption key only you hold, before it is saved. If you want, it is synced to your own Google Drive, still encrypted.
 
-**Try it: https://kagero.indiepj.com** (no sign-up; in English and Japanese)
+**Try it:** <https://kagero.indiepj.com> (no sign-up; in English and Japanese)
 
 ![The list of notes, a note with hidden text, and a note being written](./docs/images/kagero-en.png)
 
