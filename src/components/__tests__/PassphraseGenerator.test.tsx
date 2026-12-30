@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import { ToastProvider } from '@/context/ToastContext'
+import { SCENES } from '@/lib/passphrase/scene'
 import { PassphraseGenerator } from '../PassphraseGenerator'
 import { SetupVaultFlow } from '../SetupVaultFlow'
 
@@ -13,7 +14,7 @@ vi.mock('@/context/VaultContext', () => ({
   })
 }))
 
-const SIX_WORDS = /^[a-z]{3,9}(-[a-z]{3,9}){5}$/
+const SIX_WORDS = /^[a-z]{3,10}(-[a-z]{3,10}){5}$/
 
 describe('PassphraseGenerator', () => {
   it('fills the setup password with a 6-word passphrase and tells the user it will be checked from memory', async () => {
@@ -29,7 +30,7 @@ describe('PassphraseGenerator', () => {
     const value = (await screen.findByTestId('passphrase-value')).textContent ?? ''
     expect(value).toMatch(SIX_WORDS)
 
-    fireEvent.click(screen.getByRole('button', { name: 'このマスターパスワードを使う' }))
+    fireEvent.click(screen.getByRole('button', { name: 'マスターパスワードにする' }))
     expect(screen.queryByRole('dialog', { name: 'マスターパスワードの候補' })).toBeNull()
 
     const pw = document.getElementById('setup-pw') as HTMLInputElement
@@ -39,6 +40,24 @@ describe('PassphraseGenerator', () => {
     expect(document.getElementById('setup-confirm')).toBeNull()
     expect(screen.queryByText(/最後の確認で/)).toBeNull()
     expect(screen.queryByText(/確認欄は/)).toBeNull()
+  })
+
+  it('puts the words in a sentence, and changes only the sentence when asked', async () => {
+    render(<PassphraseGenerator onUse={vi.fn()} />)
+    fireEvent.click(screen.getByRole('button', { name: 'ランダムな単語で作る' }))
+    const value = (await screen.findByTestId('passphrase-value')).textContent
+    const scene = screen.getByTestId('passphrase-scene')
+    const words = () => [...scene.querySelectorAll('strong')].map((w) => w.textContent)
+    const [first, before] = [scene.textContent, words()]
+    expect(before).toHaveLength(6)
+
+    for (let i = 0; i < SCENES.length; i++) {
+      fireEvent.click(screen.getByRole('button', { name: '別の文にする' }))
+      if (i < SCENES.length - 1) expect(scene.textContent).not.toBe(first)
+      expect(words()).toEqual(before)
+      expect(screen.getByTestId('passphrase-value').textContent).toBe(value)
+    }
+    expect(scene.textContent).toBe(first)
   })
 
   it('warns after too many redraws and can be closed', async () => {

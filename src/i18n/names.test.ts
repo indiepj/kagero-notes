@@ -38,8 +38,7 @@ describe('names', () => {
   })
 
   it('never shortens the encryption key', () => {
-    // A door is unlocked in the example of a made-up scene
-    expect(found(japanese, /(?<!暗号|メモの)鍵(?!を開けると)/g)).toEqual([])
+    expect(found(japanese, /(?<!暗号|メモの)鍵/g)).toEqual([])
   })
 
   it('never shortens Google Drive', () => {

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import { ToastProvider } from '@/context/ToastContext'
 import { MasterPasswordGuideModal } from '../MasterPasswordGuideModal'
@@ -13,8 +13,10 @@ vi.mock('@/context/VaultContext', () => ({
   })
 }))
 
+const guide = () => screen.getByRole('dialog', { name: 'マスターパスワードの作り方' })
+
 describe('MasterPasswordGuideModal', () => {
-  it('opens from SetupVaultFlow, renders infographic sections, and closes via Escape and close button', () => {
+  it('opens from SetupVaultFlow, and closes via Escape and close button', () => {
     render(
       <ToastProvider>
         <SetupVaultFlow />
@@ -41,20 +43,13 @@ describe('MasterPasswordGuideModal', () => {
 
     const dialog = screen.getByRole('dialog', { name: 'マスターパスワードの作り方' })
     expect(dialog).toBeTruthy()
-    expect(screen.getByText('3ステップで作るマスターパスワード')).toBeTruthy()
-    expect(screen.getByText('避けたい作り方')).toBeTruthy()
-    expect(screen.getByText(/この例は使わないでください/)).toBeTruthy()
-    expect(screen.queryByText(/Penguin_Sorawotonde/)).toBeNull()
-    expect(screen.getByText('覚え方と扱い方のコツ')).toBeTruthy()
-    expect(screen.getByText('ブラウザには保存しない')).toBeTruthy()
-    expect(screen.queryByText('方式比較チャート')).toBeNull()
-    expect(screen.queryByText('NG')).toBeNull()
+    expect(screen.getByText('避けたいもの')).toBeTruthy()
 
     fireEvent.keyDown(window, { key: 'Escape' })
     expect(screen.queryByRole('dialog', { name: 'マスターパスワードの作り方' })).toBeNull()
 
     fireEvent.click(screen.getByRole('button', { name: 'おすすめの作り方' }))
-    fireEvent.click(screen.getByRole('button', { name: 'ガイドを閉じる' }))
+    fireEvent.click(within(guide()).getByRole('button', { name: '閉じる' }))
     expect(screen.queryByRole('dialog', { name: 'マスターパスワードの作り方' })).toBeNull()
   })
 
@@ -64,7 +59,7 @@ describe('MasterPasswordGuideModal', () => {
     expect(dialog.parentElement?.className).toContain('z-[60]')
   })
 
-  it('launches PassphraseGenerator directly from Step 1 of the guide', async () => {
+  it('launches PassphraseGenerator directly from the guide', async () => {
     render(
       <ToastProvider>
         <SetupVaultFlow />
@@ -73,7 +68,7 @@ describe('MasterPasswordGuideModal', () => {
 
     fireEvent.click(screen.getByRole('button', { name: '新しく始める' }))
     fireEvent.click(screen.getByRole('button', { name: 'おすすめの作り方' }))
-    fireEvent.click(screen.getByRole('button', { name: '今すぐランダムな単語で作る' }))
+    fireEvent.click(within(guide()).getByRole('button', { name: 'ランダムな単語で作る' }))
 
     expect(screen.queryByRole('dialog', { name: 'マスターパスワードの作り方' })).toBeNull()
     expect(await screen.findByTestId('passphrase-value')).toBeTruthy()

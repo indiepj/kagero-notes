@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { EXAMPLE_PASSPHRASES } from '@/components/MasterPasswordGuideModal'
+import { en } from '@/i18n/en'
 import {
   buildPassphrase,
   DEFAULT_PASSPHRASE_WORD_COUNT,
   generatePassphrase,
   uniformRandomIndex
 } from '../generate'
+import { SCENES } from '../scene'
 import { PASSPHRASE_WORDS_EN } from '../wordlist-en'
 import { PASSPHRASE_WORDS_JA } from '../wordlist-ja'
 
@@ -70,8 +71,8 @@ function sequenceFill(values: number[]) {
 }
 
 describe('PASSPHRASE_WORDS_JA', () => {
-  it('has exactly 2048 words (11 bits per word)', () => {
-    expect(PASSPHRASE_WORDS_JA.length).toBe(2048)
+  it('has exactly 1024 words (10 bits per word)', () => {
+    expect(PASSPHRASE_WORDS_JA.length).toBe(1024)
   })
 
   it('has no duplicate romaji', () => {
@@ -79,9 +80,9 @@ describe('PASSPHRASE_WORDS_JA', () => {
     expect(set.size).toBe(PASSPHRASE_WORDS_JA.length)
   })
 
-  it('uses only lowercase a-z, 3 to 9 letters', () => {
+  it('uses only lowercase a-z, 3 to 10 letters', () => {
     for (const [romaji] of PASSPHRASE_WORDS_JA) {
-      expect(romaji, romaji).toMatch(/^[a-z]{3,9}$/)
+      expect(romaji, romaji).toMatch(/^[a-z]{3,10}$/)
     }
   })
 
@@ -102,9 +103,9 @@ describe('PASSPHRASE_WORDS_JA', () => {
 describe('PASSPHRASE_WORDS_EN', () => {
   const words = new Set(PASSPHRASE_WORDS_EN)
 
-  it('has exactly 2048 different words (11 bits per word), 3 to 9 lowercase letters each', () => {
-    expect(PASSPHRASE_WORDS_EN.length).toBe(2048)
-    expect(words.size).toBe(2048)
+  it('has exactly 1024 different words (10 bits per word), 3 to 9 lowercase letters each', () => {
+    expect(PASSPHRASE_WORDS_EN.length).toBe(1024)
+    expect(words.size).toBe(1024)
     for (const word of words) expect(word, word).toMatch(/^[a-z]{3,9}$/)
   })
 
@@ -127,12 +128,13 @@ describe('PASSPHRASE_WORDS_EN', () => {
   })
 })
 
-describe('the example in the guide', () => {
-  it('uses only words that are on the lists', () => {
-    const ja = new Set(PASSPHRASE_WORDS_JA.map(([romaji]) => romaji))
-    const en = new Set(PASSPHRASE_WORDS_EN)
-    for (const word of EXAMPLE_PASSPHRASES.ja.split('-')) expect(ja.has(word), word).toBe(true)
-    for (const word of EXAMPLE_PASSPHRASES.en.split('-')) expect(en.has(word), word).toBe(true)
+describe('SCENES', () => {
+  it('has a place for each of the 6 words, once and in order, in both languages', () => {
+    const places = (text: string) => [...text.matchAll(/\{(\d)\}/g)].map((m) => m[1]).join('')
+    for (const scene of SCENES) {
+      expect(places(scene), scene).toBe('012345')
+      expect(places(en[scene]), en[scene]).toBe('012345')
+    }
   })
 })
 
@@ -169,11 +171,17 @@ describe('buildPassphrase', () => {
     const p = buildPassphrase(list, 3, sequenceFill([0, 1, 2]))
     expect(p.value).toBe('kumo-ringo-kagi')
     expect(p.words.map((w) => w.kana)).toEqual(['くも', 'りんご', 'かぎ'])
-    expect(p.bits).toBe(6)
+    expect(p.bits).toBe(5)
+  })
+
+  it('never repeats a word', () => {
+    const p = buildPassphrase(list, 3, sequenceFill([1, 1, 2, 1, 3]))
+    expect(p.value).toBe('ringo-kagi-semi')
   })
 
   it('rejects a non-positive count', () => {
     expect(() => buildPassphrase(list, 0)).toThrow(RangeError)
+    expect(() => buildPassphrase(list, 5)).toThrow(RangeError)
   })
 })
 
@@ -182,7 +190,7 @@ describe('generatePassphrase', () => {
     const p = await generatePassphrase()
     expect(p.words).toHaveLength(DEFAULT_PASSPHRASE_WORD_COUNT)
     expect(p.value.split('-')).toHaveLength(DEFAULT_PASSPHRASE_WORD_COUNT)
-    expect(p.bits).toBe(66)
+    expect(p.bits).toBe(60)
     const known = new Set(PASSPHRASE_WORDS_JA.map(([r]) => r))
     for (const w of p.words) expect(known.has(w.romaji)).toBe(true)
   })
@@ -190,7 +198,7 @@ describe('generatePassphrase', () => {
   it('draws from the English list with the same strength', async () => {
     const p = await generatePassphrase('en')
     expect(p.words).toHaveLength(DEFAULT_PASSPHRASE_WORD_COUNT)
-    expect(p.bits).toBe(66)
+    expect(p.bits).toBe(60)
     const known = new Set(PASSPHRASE_WORDS_EN)
     for (const w of p.words) expect(known.has(w.romaji)).toBe(true)
   })

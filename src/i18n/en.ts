@@ -351,60 +351,48 @@ export const en = {
   途中で止まりました: 'Stopped partway',
   'Google Driveのデータを上書きしました': 'Overwrote the data on Google Drive',
   'この端末のデータを保存しました。': 'The data from this device has been saved.',
-  '蝉とたぬきが鍵を開けると、りんごの雲からはさみが降ってきた':
-    'An otter rides a bicycle across a giant pancake in the moonlight, while a teapot conducts an orchestra',
-  '単語は自分で選ばず、Kageroに引かせる': 'Let Kagero pick the words',
-  'マスターパスワードを決める画面で「ランダムな単語で作る」を押すと、Kageroが2,048語の日本語の単語表から6語を引きます。人が「適当に」選んだ単語には偏りが出るので、自分では選ばないでください。':
-    'When choosing your master password, press “Use random words”. Kagero draws 6 words from a list of 2,048 English words. Words people pick “at random” follow patterns, so do not pick your own.',
-  '出てきた6語を、そのまま使う': 'Use the 6 words exactly as drawn',
-  'ハイフンも含めて、出てきたとおりに使います。単語を差し替えると、その部分は自分で考えた文と同じ弱さになります。引き直しは数回までにしてください。大文字や記号を足しても、強度はほとんど変わりません。':
-    'Keep the hyphens and use it just as it appears. A word you swap in is as weak as a sentence you made up. Draw again only a few times. Capitals and symbols add almost no strength.',
-  単語で場面を作って覚える: 'Turn the words into a scene',
-  'ありえない場面ほど記憶に残ります。文字列ではなく、場面を思い出してください。':
-    'The more absurd the scene, the easier it is to remember. Recall the scene, not the letters.',
-  '自分で考えた文、歌詞、口癖': 'Your own sentences, lyrics, sayings',
-  '人が考える文は予測しやすく、有名なフレーズは、パスワードを破るための候補リストに入っています。':
-    'Sentences people make up are easy to predict, and well-known phrases are on the lists used to crack passwords.',
-  語呂合わせの数字: 'Number patterns',
-  '「39（サンキュー）」のような定番は、最初に試されます。':
-    'Favorites such as “123456” or a birth year are tried first.',
-  '文字の置き換えや末尾の「1!」': 'Swapped letters, or “1!” at the end',
-  'a→@、i→1のような置き換えは、パスワードを破るツールが最初から全部試します。強く見えるだけです。':
-    'Cracking tools try swaps such as a→@ and i→1 from the start. They only look strong.',
-  '名前、誕生日、ペットの名前': 'Names, birthdays, pets',
-  'SNSなどから割り出されます。': 'These can be found on social media.',
-  最初の2週間は毎日打つ: 'Type it every day for the first 2 weeks',
-  '1日に数回、場面を思い浮かべながら入力します。覚えるのに一番効くのは繰り返しです。':
-    'Type it a few times a day while picturing the scene. Repetition is what makes it stick.',
-  '紙に書き写して、緊急用リカバリーキーと一緒に保管する':
-    'Write it on paper and keep it with the recovery key',
-  'Kageroはマスターパスワードをどこにも保存しません。紙に書き写して、緊急用リカバリーキーと一緒に金庫などに保管してください。緊急用リカバリーキーはそれだけでメモを開けるので、一緒に置いても危険は増えません。財布には入れないでください。':
-    'Kagero never stores your master password. Write it on paper and lock it away with your recovery key. The recovery key can open your notes by itself, so keeping them together adds no risk. Do not keep them in your wallet.',
-  ブラウザには保存しない: 'Do not save it in the browser',
-  'ブラウザから「パスワードを保存しますか？」と聞かれたら、「保存しない」を選んでください。保存先がGoogleアカウントだと、同期したメモと同じアカウントにマスターパスワードが並んでしまいます。':
-    'If the browser offers to save the master password, decline. If it saves to your Google account, the master password sits in the same account as your synced notes.',
-  ほかのサービスで使い回さない: 'Do not reuse it elsewhere',
-  'ほかのサービスから漏れると、そのままKageroでも試されます。':
-    'If another service leaks it, it will be tried on Kagero too.',
-  定期的に変えなくていい: 'No need to change it regularly',
-  '人に知られたおそれがあるときだけで十分です。そのときは、設定の「暗号鍵を作り直す」を使ってください。':
-    'Change it only if someone may know it. In that case, use “Replace the encryption key” in Settings.',
   マスターパスワードの作り方: 'How to choose a master password',
-  '（2026年冬）': '(December 2026)',
-  ランダムに引いた6語を使う: 'Use 6 randomly drawn words',
-  ガイドを閉じる: 'Close the guide',
-  '保存したメモやバックアップを手に入れた人は、手元のパソコンでマスターパスワードを何度でも試せます。それを防ぐ守りは、マスターパスワードの強度だけです。':
-    'Anyone who gets hold of your saved notes or a backup can try master passwords on their own computer as often as they like. The strength of your master password is the only thing that stops them.',
-  '3ステップで作るマスターパスワード': 'A master password in 3 steps',
-  今すぐランダムな単語で作る: 'Draw random words now',
-  例: 'Example',
-  '場面：{0}': 'Scene: {0}',
-  'この例は使わないでください。ここに載った時点で、誰でも知っている文字列です。':
-    'Do not use this example. It is printed here, so everyone knows it.',
-  避けたい作り方: 'What to avoid',
-  '強度メーターは、自分で考えた文の予測しやすさまでは見抜けません。「非常に強い」と出ても、上のような作り方なら安全とは言えません。':
-    'The strength meter cannot tell how predictable your own sentence is. Even if it says “Very strong”, a master password made in the ways above is not safe.',
-  覚え方と扱い方のコツ: 'Tips for remembering and using it',
+  '自分で考えたマスターパスワードは、予測されやすくなります。Kageroがランダムに引く6語を使ってください。':
+    'A master password you make up is easier to guess. Use 6 words that Kagero draws at random.',
+  '「ランダムな単語で作る」を押す': 'Press “Use random words”',
+  '出てきた6語を、変えずに紙に書き写す': 'Write the 6 words on paper, unchanged',
+  '最初は紙を見て入力する（使ううちに覚えます）':
+    'Type it from the paper at first (you will learn it by using it)',
+  避けたいもの: 'What to avoid',
+  '自分で考えた文、歌詞、名前、誕生日、語呂合わせ。「a」を「@」に変えても、強度はほとんど上がりません。':
+    'Your own sentences, lyrics, names, birthdays, number patterns. Changing “a” to “@” adds almost no strength.',
+  'ブラウザから「パスワードを保存しますか？」と聞かれても、保存しないでください。Googleアカウントに保存されると、同期したメモと同じ場所にマスターパスワードが並びます。':
+    'If the browser offers to save the master password, decline. Saved to your Google account, it would sit in the same place as your synced notes.',
+  '{0}が{1}をくすぐると、{2}と{3}が飛び出し、{4}が{5}に化けた。':
+    'When the {0} tickled the {1}, out jumped the {2} and the {3}, and the {4} turned into the {5}.',
+  '{0}と{1}が、{2}の上に{3}を並べると、{4}から{5}が出てきた。':
+    'The {0} and the {1} covered the {2} with the {3}, and out of the {4} came the {5}.',
+  '{0}をかぶった{1}が、{2}と{3}をかついで、{4}に乗って{5}に会いに行った。':
+    'Wearing the {0}, the {1} picked up the {2} and the {3} and rode the {4} to visit the {5}.',
+  '{0}の中から{1}が出てきて、{2}を{3}に投げると、{4}が{5}を抱えて逃げた。':
+    'Out of the {0} came the {1}. It threw the {2} at the {3}, and the {4} ran off with the {5}.',
+  '{0}が{1}のふりをして、{2}と{3}をだますと、{4}が{5}を差し出した。':
+    'The {0} dressed up as the {1} and fooled the {2} and the {3}, so the {4} handed over the {5}.',
+  '{0}と{1}が踊ると、{2}が空から降ってきて、{3}と{4}が{5}に隠れた。':
+    'While the {0} and the {1} danced, the {2} fell from the sky, and the {3} and the {4} hid in the {5}.',
+  '{0}を{1}で磨くと、{2}が光り、{3}と{4}が{5}に吸い込まれた。':
+    'Someone polished the {0} with the {1}. The {2} lit up, and the {3} and the {4} were sucked into the {5}.',
+  '{0}に{1}が生えて、{2}が{3}を植えると、{4}の木に{5}が実った。':
+    'The {0} sprouted the {1}, the {2} planted the {3}, and on the {4} tree grew the {5}.',
+  '{0}が{1}を追いかけて、{2}と{3}を飛び越え、{4}に落ちて{5}を見つけた。':
+    'The {0} chased the {1}, jumped over the {2} and the {3}, fell into the {4} and found the {5}.',
+  '{0}が{1}に手紙を書くと、{2}と{3}が{4}を連れて、{5}に引っ越してきた。':
+    'The {0} wrote to the {1}, and the {2} and the {3} took the {4} along and moved into the {5}.',
+  別の文にする: 'Another sentence',
+  '生成AIで絵にして覚える（おすすめしません）': 'Picture it with generative AI (not recommended)',
+  '漏れるおそれがあるので、おすすめはしません。この文にはマスターパスワードの6語が全部入っていて、生成AIを提供する会社に渡り、履歴にも残ることがあります。':
+    'We do not recommend this, because it could leak. The sentence holds all 6 words of your master password. It goes to the company that runs the AI and may stay in your history there.',
+  'ただ、絵にすると覚えやすくなることがあります。分かったうえで試すなら、次の文をコピーして、絵を作れる生成AIに貼り付けてください。':
+    'Still, a picture can make it easier to remember. If you accept the risk, copy the text below and paste it into an AI that makes pictures.',
+  '以下の文をイメージ化して。それぞれの登場人物には名前をキャプションして。':
+    'Turn the sentence below into a picture. Caption each character with its name.',
+  '覚えるための文（マスターパスワードには入りません）':
+    'A sentence to remember it by (not part of the master password)',
   マスターパスワードの入力に戻る: 'Back to the master password',
   '別の端末で書いた内容です。見比べて、要らないほうをゴミ箱へ移してください。':
     'Written on another device. Compare the two and move the one you don’t need to the trash.',
@@ -472,14 +460,13 @@ export const en = {
   ランダムな単語で作る: 'Use random words',
   マスターパスワードの候補: 'Suggested master password',
   'ランダムに引いた{0}語': '{0} words drawn at random',
-  '2,048語の単語表から引いています（約{0}ビット）':
-    'Drawn from a list of 2,048 words (about {0} bits)',
+  '1,024語の単語表から（約{0}ビット）': 'Drawn from a list of 1,024 words (about {0} bits)',
   マスターパスワードの候補を閉じる: 'Close the suggested master password',
-  'ハイフンも含めて、このとおりに使います。単語を差し替えないでください。6語で場面を作って覚え、紙にも書き写しておいてください。':
-    'Use it exactly as shown, hyphens included. Do not swap any words. Turn the 6 words into a scene to remember them, and write them on paper.',
+  'ハイフンも含めて、このとおりに紙に書き写してください。単語は差し替えないでください。文は覚えるための手がかりで、マスターパスワードには入りません。':
+    'Write it on paper exactly as shown, hyphens included. Do not swap any words. The sentence only helps you remember; it is not part of the master password.',
   '引き直しは数回までにしてください。選り好みするほど、予測しやすくなります。':
     'Draw again only a few times. The pickier you are, the easier it is to predict.',
-  このマスターパスワードを使う: 'Use this master password',
+  マスターパスワードにする: 'Use as master password',
   引き直す: 'Draw again',
   '時間がたったので、最初に戻りました': 'Too much time passed, so this started over',
   'もう一度、緊急用リカバリーキーを入力してください。': 'Please enter the recovery key again.',

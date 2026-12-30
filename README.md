@@ -80,4 +80,4 @@ pnpm check:push     # 秘密情報の検査、lint、型、テスト、ビルド
 
 使っている部品とフォントのライセンスは、ビルドすると `dist/licenses.txt` に書き出されます。
 
-マスターパスワードを作るための単語表（[日本語](./src/lib/passphrase/wordlist-ja.ts)、[英語](./src/lib/passphrase/wordlist-en.ts)、各2,048語）は[CC0 1.0](./src/lib/passphrase/LICENSE-CC0-1.0.txt)です。ほかのアプリや印刷用の表などに、条件なしで使えます。
+マスターパスワードを作るための単語表（[日本語](./src/lib/passphrase/wordlist-ja.ts)、[英語](./src/lib/passphrase/wordlist-en.ts)、各1,024語）は[CC0 1.0](./src/lib/passphrase/LICENSE-CC0-1.0.txt)です。ほかのアプリや印刷用の表などに、条件なしで使えます。

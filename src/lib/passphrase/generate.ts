@@ -52,22 +52,23 @@ export function buildPassphrase(
   if (!Number.isInteger(count) || count < 1) {
     throw new RangeError('count must be a positive integer')
   }
-  if (list.length < 2) {
+  if (list.length < 2 || list.length < count) {
     throw new RangeError('word list is too small')
   }
-  const words: PassphraseWord[] = []
-  for (let i = 0; i < count; i++) {
-    const [romaji, kana] = list[uniformRandomIndex(list.length, fill)]
-    words.push({ romaji, kana })
-  }
+  // 同じ語が2回出ると覚えにくいので、出た語は引き直す。減る強さは6語で約0.02ビット
+  const drawn = new Set<number>()
+  while (drawn.size < count) drawn.add(uniformRandomIndex(list.length, fill))
+  const words = [...drawn].map((i) => ({ romaji: list[i][0], kana: list[i][1] }))
+  let bits = 0
+  for (let i = 0; i < count; i++) bits += Math.log2(list.length - i)
   return {
     value: words.map((w) => w.romaji).join(PASSPHRASE_SEPARATOR),
     words,
-    bits: Math.floor(count * Math.log2(list.length))
+    bits: Math.round(bits)
   }
 }
 
-/** 単語リストは大きいので、使う時に、使う言語の分だけ読み込む。どちらも2,048語で、強さは同じ */
+/** 単語リストは大きいので、使う時に、使う言語の分だけ読み込む。どちらも1,024語で、強さは同じ */
 export async function generatePassphrase(
   language: 'ja' | 'en' = 'ja',
   count: number = DEFAULT_PASSPHRASE_WORD_COUNT
