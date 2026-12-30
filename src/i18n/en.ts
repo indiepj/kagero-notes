@@ -384,6 +384,10 @@ export const en = {
   '{0}が{1}に手紙を書くと、{2}と{3}が{4}を連れて、{5}に引っ越してきた。':
     'The {0} wrote to the {1}, and the {2} and the {3} took the {4} along and moved into the {5}.',
   別の文にする: 'Another sentence',
+  '生成AIで作った絵の例。よろいにやまどりが生え、ベルがおやこどんを植え、おりがみの木にいわが実っている。それぞれに、1から6までの番号と名前が付いている':
+    'An example picture made with generative AI. Six things from one sentence, each with a number from 1 to 6 and a name in Japanese',
+  '例：「よろいにやまどりが生えて、ベルがおやこどんを植えると、おりがみの木にいわが実った。」を絵にしたもの。この6語は誰でも見られるので、使わないでください。':
+    'An example, in Japanese. Everyone can see these 6 words, so do not use them.',
   '生成AIで絵にして覚える（おすすめしません）': 'Picture it with generative AI (not recommended)',
   '漏れるおそれがあるので、おすすめはしません。この文にはマスターパスワードの6語が全部入っていて、生成AIを提供する会社に渡り、履歴にも残ることがあります。':
     'We do not recommend this, because it could leak. The sentence holds all 6 words of your master password. It goes to the company that runs the AI and may stay in your history there.',

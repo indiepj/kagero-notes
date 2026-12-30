@@ -1,5 +1,6 @@
+import example from '@/assets/picture-example-ja.webp'
 import { useToast } from '@/context/ToastContext'
-import { type TextKey, t } from '@/i18n'
+import { getLanguage, type TextKey, t } from '@/i18n'
 import { copyText } from '@/lib/copyText'
 import type { PassphraseWord } from '@/lib/passphrase/generate'
 
@@ -31,6 +32,26 @@ export function PictureHint({ scene, words }: { scene: TextKey; words: Passphras
             '漏れるおそれがあるので、おすすめはしません。この文にはマスターパスワードの6語が全部入っていて、生成AIを提供する会社に渡り、履歴にも残ることがあります。'
           )}
         </p>
+        {/* The names in the picture are Japanese */}
+        {getLanguage() === 'ja' && (
+          <figure className="space-y-1.5">
+            <img
+              src={example}
+              width={900}
+              height={505}
+              loading="lazy"
+              alt={t(
+                '生成AIで作った絵の例。よろいにやまどりが生え、ベルがおやこどんを植え、おりがみの木にいわが実っている。それぞれに、1から6までの番号と名前が付いている'
+              )}
+              className="h-auto w-full rounded-xl border border-[var(--kagero-border)]"
+            />
+            <figcaption className="text-[var(--kagero-text)]">
+              {t(
+                '例：「よろいにやまどりが生えて、ベルがおやこどんを植えると、おりがみの木にいわが実った。」を絵にしたもの。この6語は誰でも見られるので、使わないでください。'
+              )}
+            </figcaption>
+          </figure>
+        )}
         <p className="text-[var(--kagero-muted)]">
           {t(
             'ただ、絵にすると覚えやすくなることがあります。分かったうえで試すなら、次の文をコピーして、絵を作れる生成AIに貼り付けてください。'

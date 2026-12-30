@@ -72,7 +72,7 @@ export default defineConfig(({ command }) => ({
         // The first visit too is served by the worker at once, which key-handoff.js needs
         clientsClaim: true,
         cleanupOutdatedCaches: true,
-        globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,webp,ico,woff2}'],
         navigateFallbackDenylist: [/^\/api\//, /^\/licenses\.txt$/]
       }
     })
