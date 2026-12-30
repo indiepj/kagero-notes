@@ -457,7 +457,7 @@ export const en = {
     'Write it on paper exactly as shown, hyphens included. Do not swap any words. The sentence only helps you remember; it is not part of the master password.',
   '引き直しは数回までにしてください。選り好みするほど、予測しやすくなります。':
     'Draw again only a few times. The pickier you are, the easier it is to predict.',
-  このマスターパスワードを使う: 'Use this master password',
+  マスターパスワードにする: 'Use as master password',
   引き直す: 'Draw again',
   '時間がたったので、最初に戻りました': 'Too much time passed, so this started over',
   'もう一度、緊急用リカバリーキーを入力してください。': 'Please enter the recovery key again.',

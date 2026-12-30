@@ -208,7 +208,7 @@ export function PassphraseGenerator({
                     }}
                     className="kagero-btn-primary"
                   >
-                    {t('このマスターパスワードを使う')}
+                    {t('マスターパスワードにする')}
                   </button>
                 </div>
               </div>

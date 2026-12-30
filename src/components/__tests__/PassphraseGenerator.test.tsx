@@ -30,7 +30,7 @@ describe('PassphraseGenerator', () => {
     const value = (await screen.findByTestId('passphrase-value')).textContent ?? ''
     expect(value).toMatch(SIX_WORDS)
 
-    fireEvent.click(screen.getByRole('button', { name: 'このマスターパスワードを使う' }))
+    fireEvent.click(screen.getByRole('button', { name: 'マスターパスワードにする' }))
     expect(screen.queryByRole('dialog', { name: 'マスターパスワードの候補' })).toBeNull()
 
     const pw = document.getElementById('setup-pw') as HTMLInputElement
