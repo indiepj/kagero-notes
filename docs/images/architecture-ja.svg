@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800" role="img" aria-labelledby="t d" lang="ja">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="800" viewBox="0 0 1000 800" role="img" aria-labelledby="t d" lang="ja">
 <title id="t">Kageroの論理構成図</title><desc id="d">端末の中で暗号化し、暗号化したものだけを端末の保存領域とGoogle Driveに置く。Kageroのサーバーはアプリの配信、Google Driveにつなぐ手続き、利用数の集計だけを行い、メモも暗号鍵も受け取らない。</desc>
 <style>
 text{font:14px "Hiragino Sans","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI",system-ui,sans-serif;fill:#111314}
