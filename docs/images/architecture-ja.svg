@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800" role="img" aria-labelledby="t d" lang="ja">
+<title id="t">Kageroの論理構成図</title><desc id="d">端末の中で暗号化し、暗号化したものだけを端末の保存領域とGoogle Driveに置く。Kageroのサーバーはアプリの配信、Google Driveにつなぐ手続き、利用数の集計だけを行い、メモも暗号鍵も受け取らない。</desc>
+<style>
+text{font:14px "Hiragino Sans","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI",system-ui,sans-serif;fill:#111314}
+.h{font:28px "Hiragino Mincho ProN","Noto Serif JP","Noto Serif CJK JP","Yu Mincho",Georgia,serif}
+.s{font-weight:600;font-size:16px}.t{font-weight:600;font-size:15px}.m{fill:#5b6062;font-size:13px}.w{fill:#a8240f}
+.b{fill:#fff;stroke:#111314}.z{fill:#f0f1f1;stroke:#111314;stroke-width:2.5}.e{fill:url(#hatch);stroke:#111314}.p{fill:#fff}
+.k{fill:#111314}.kt{fill:#fff;font-weight:600;font-size:15px}.ks{fill:#d5d8d9;font-size:12px}
+.l{fill:none;stroke:#111314;stroke-width:1.5}.r{stroke:#c9cccd}.x{fill:#fff;stroke:#a8240f;stroke-width:1.5}
+</style>
+<defs><marker id="to" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#111314"/></marker>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#fff"/><path d="M0 0V7" stroke="#b9bdbf" stroke-width="2"/></pattern></defs>
+<rect width="1000" height="800" fill="#fff"/>
+<text x="24" y="48" class="h">Kageroの論理構成図</text>
+<text x="24" y="80" class="s">読めるメモも、そのままの暗号鍵も、Kageroは端末の外へ送りません。</text>
+<rect x="24" y="100" width="640" height="410" class="z"/>
+<text x="44" y="130" class="s">あなたの端末（ブラウザの中）</text>
+<text x="744" y="130" class="s">端末の外</text>
+<rect x="44" y="150" width="176" height="58" class="b"/>
+<text x="132" y="175" class="t" text-anchor="middle">マスターパスワード</text>
+<text x="132" y="195" class="m" text-anchor="middle">どこにも保存しません</text>
+<rect x="44" y="224" width="176" height="58" class="b"/>
+<text x="132" y="249" class="t" text-anchor="middle">緊急用リカバリーキー</text>
+<text x="132" y="269" class="m" text-anchor="middle">どこにも保存しません</text>
+<path d="M220 179 L292 208" class="l" marker-end="url(#to)"/>
+<path d="M220 253 L292 224" class="l" marker-end="url(#to)"/>
+<rect x="294" y="182" width="92" height="68" class="k"/>
+<text x="340.0" y="212" class="kt" text-anchor="middle">暗号鍵</text>
+<text x="340.0" y="234" class="ks" text-anchor="middle">1つだけ</text>
+<path d="M386 216 L407 216" class="l" marker-end="url(#to)"/>
+<rect x="408" y="182" width="96" height="68" class="k"/>
+<text x="456.0" y="212" class="kt" text-anchor="middle">メモの鍵</text>
+<text x="456.0" y="234" class="ks" text-anchor="middle">1件ごとに別</text>
+<path d="M504 216 L525 216" class="l" marker-end="url(#to)"/>
+<rect x="526" y="182" width="120" height="68" class="b"/>
+<text x="586.0" y="212" class="t" text-anchor="middle">読めるメモ</text>
+<text x="586.0" y="234" class="m" text-anchor="middle">画面に出す</text>
+<text x="44" y="312" class="m">ここにあるものは、開いている間だけメモリーに置きます。</text>
+<text x="44" y="332" class="m">ロックすると捨てます。</text>
+<path d="M586.0 250 L586.0 352" class="l" marker-end="url(#to)"/>
+<text x="576.0" y="306" class="t" text-anchor="end">暗号化</text>
+<rect x="44" y="354" width="602" height="136" class="b"/>
+<text x="60" y="382" class="t">端末の保存領域</text>
+<rect x="60" y="398" width="236" height="76" class="e"/>
+<rect x="68" y="408" width="220" height="56" class="p"/>
+<text x="178.0" y="432" class="t" text-anchor="middle">暗号化したメモ</text>
+<text x="178.0" y="452" class="m" text-anchor="middle">AES-256-GCM</text>
+<rect x="312" y="398" width="318" height="76" class="e"/>
+<rect x="320" y="408" width="302" height="56" class="p"/>
+<text x="471.0" y="432" class="t" text-anchor="middle">暗号化した暗号鍵</text>
+<text x="471.0" y="452" class="m" text-anchor="middle">マスターパスワードか緊急用リカバリーキーで開く</text>
+<rect x="744" y="150" width="232" height="160" class="b"/>
+<text x="760" y="177" class="t">Kageroのサーバー</text>
+<text x="760" y="201" class="m">Cloudflareで動いています</text>
+<text x="760" y="222">・アプリを配る</text>
+<text x="760" y="243">・Google Driveにつなぐ手続き</text>
+<text x="760" y="264">・利用数の合計を数える</text>
+<text x="760" y="294" class="t">メモも暗号鍵も届きません</text>
+<path d="M744 232 L667 232" class="l" marker-end="url(#to)"/>
+<text x="705" y="222" text-anchor="middle">アプリ</text>
+<rect x="744" y="354" width="232" height="136" class="b"/>
+<text x="760" y="381" class="t">あなたのGoogle Drive</text>
+<text x="760" y="404" class="m">同期を使う人だけ</text>
+<text x="760" y="425">・暗号化したメモ</text>
+<text x="760" y="446">・暗号化した暗号鍵</text>
+<text x="760" y="476" class="t">Googleにも中身は読めません</text>
+<path d="M648 432 L741 432" class="l" marker-end="url(#to)" marker-start="url(#to)"/>
+<text x="705" y="404" text-anchor="middle">暗号化</text>
+<text x="705" y="421" text-anchor="middle">したまま</text>
+<text x="24" y="554" class="s">誰に何が見えるか</text>
+<text x="520" y="554" class="t" text-anchor="middle">あなた</text>
+<text x="680" y="554" class="t" text-anchor="middle">Google</text>
+<text x="860" y="554" class="t" text-anchor="middle">Kageroの開発者</text>
+<path d="M24 568H976" class="l r"/>
+<text x="24" y="591">メモの題名と本文</text>
+<text x="520" y="591" class="t" text-anchor="middle">見える</text>
+<text x="680" y="591" class="m" text-anchor="middle">見えない</text>
+<text x="860" y="591" class="m" text-anchor="middle">見えない</text>
+<path d="M24 602H976" class="l r"/>
+<text x="24" y="625">マスターパスワードと緊急用リカバリーキー</text>
+<text x="520" y="625" class="t" text-anchor="middle">見える</text>
+<text x="680" y="625" class="m" text-anchor="middle">見えない</text>
+<text x="860" y="625" class="m" text-anchor="middle">見えない</text>
+<path d="M24 636H976" class="l r"/>
+<text x="24" y="659">メモの件数、おおよその長さ、日時（同期した場合）</text>
+<text x="520" y="659" class="t" text-anchor="middle">見える</text>
+<text x="680" y="659" class="t" text-anchor="middle">見える</text>
+<text x="860" y="659" class="m" text-anchor="middle">見えない</text>
+<path d="M24 670H976" class="l r"/>
+<rect x="24" y="690" width="952" height="92" class="x"/>
+<text x="44" y="718" class="t w">この図が成り立つのは、正しいアプリが届いているときだけです。</text>
+<text x="44" y="742">配信元（CloudflareとKageroの開発者）が乗っ取られたとき、端末がウイルスに感染したときは、守れません。</text>
+<text x="44" y="764">Kageroは、第三者による安全性の監査を受けていません。</text>
+</svg>

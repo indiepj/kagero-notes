@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800" role="img" aria-labelledby="t d" lang="en">
+<title id="t">How Kagero is built</title><desc id="d">Notes are encrypted on the device, and only the encrypted form is kept in its storage and on Google Drive. The server of Kagero delivers the app, sets up access to Google Drive and counts usage. It never receives notes or the encryption key.</desc>
+<style>
+text{font:14px "Hiragino Sans","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI",system-ui,sans-serif;fill:#111314}
+.h{font:28px "Hiragino Mincho ProN","Noto Serif JP","Noto Serif CJK JP","Yu Mincho",Georgia,serif}
+.s{font-weight:600;font-size:16px}.t{font-weight:600;font-size:15px}.m{fill:#5b6062;font-size:13px}.w{fill:#a8240f}
+.b{fill:#fff;stroke:#111314}.z{fill:#f0f1f1;stroke:#111314;stroke-width:2.5}.e{fill:url(#hatch);stroke:#111314}.p{fill:#fff}
+.k{fill:#111314}.kt{fill:#fff;font-weight:600;font-size:15px}.ks{fill:#d5d8d9;font-size:12px}
+.l{fill:none;stroke:#111314;stroke-width:1.5}.r{stroke:#c9cccd}.x{fill:#fff;stroke:#a8240f;stroke-width:1.5}
+</style>
+<defs><marker id="to" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#111314"/></marker>
+<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#fff"/><path d="M0 0V7" stroke="#b9bdbf" stroke-width="2"/></pattern></defs>
+<rect width="1000" height="800" fill="#fff"/>
+<text x="24" y="48" class="h">How Kagero is built</text>
+<text x="24" y="80" class="s">Kagero never sends readable notes, or the encryption key as it is, off your device.</text>
+<rect x="24" y="100" width="640" height="410" class="z"/>
+<text x="44" y="130" class="s">Your device (inside the browser)</text>
+<text x="744" y="130" class="s">Outside your device</text>
+<rect x="44" y="150" width="176" height="58" class="b"/>
+<text x="132" y="175" class="t" text-anchor="middle">Master password</text>
+<text x="132" y="195" class="m" text-anchor="middle">Never saved anywhere</text>
+<rect x="44" y="224" width="176" height="58" class="b"/>
+<text x="132" y="249" class="t" text-anchor="middle">Recovery key</text>
+<text x="132" y="269" class="m" text-anchor="middle">Never saved anywhere</text>
+<path d="M220 179 L292 208" class="l" marker-end="url(#to)"/>
+<path d="M220 253 L292 224" class="l" marker-end="url(#to)"/>
+<rect x="294" y="182" width="126" height="68" class="k"/>
+<text x="357.0" y="212" class="kt" text-anchor="middle">Encryption key</text>
+<text x="357.0" y="234" class="ks" text-anchor="middle">Just one</text>
+<path d="M420 216 L441 216" class="l" marker-end="url(#to)"/>
+<rect x="442" y="182" width="96" height="68" class="k"/>
+<text x="490.0" y="212" class="kt" text-anchor="middle">Note key</text>
+<text x="490.0" y="234" class="ks" text-anchor="middle">One per note</text>
+<path d="M538 216 L559 216" class="l" marker-end="url(#to)"/>
+<rect x="560" y="182" width="86" height="68" class="b"/>
+<text x="603.0" y="212" class="t" text-anchor="middle">Note</text>
+<text x="603.0" y="234" class="m" text-anchor="middle">Readable</text>
+<text x="44" y="312" class="m">What is up here is only in memory while Kagero is open.</text>
+<text x="44" y="332" class="m">Locking discards it.</text>
+<path d="M603.0 250 L603.0 352" class="l" marker-end="url(#to)"/>
+<text x="593.0" y="306" class="t" text-anchor="end">Encrypt</text>
+<rect x="44" y="354" width="602" height="136" class="b"/>
+<text x="60" y="382" class="t">Storage on the device</text>
+<rect x="60" y="398" width="236" height="76" class="e"/>
+<rect x="68" y="408" width="220" height="56" class="p"/>
+<text x="178.0" y="432" class="t" text-anchor="middle">Encrypted notes</text>
+<text x="178.0" y="452" class="m" text-anchor="middle">AES-256-GCM</text>
+<rect x="312" y="398" width="318" height="76" class="e"/>
+<rect x="320" y="408" width="302" height="56" class="p"/>
+<text x="471.0" y="432" class="t" text-anchor="middle">Encrypted encryption key</text>
+<text x="471.0" y="452" class="m" text-anchor="middle">Opens with the master password or recovery key</text>
+<rect x="744" y="150" width="232" height="160" class="b"/>
+<text x="760" y="177" class="t">The server of Kagero</text>
+<text x="760" y="201" class="m">Runs on Cloudflare</text>
+<text x="760" y="222">• Delivers the app</text>
+<text x="760" y="243">• Sets up Google Drive access</text>
+<text x="760" y="264">• Counts total usage</text>
+<text x="760" y="294" class="t">No notes, no encryption key</text>
+<path d="M744 232 L667 232" class="l" marker-end="url(#to)"/>
+<text x="705" y="222" text-anchor="middle">App</text>
+<rect x="744" y="354" width="232" height="136" class="b"/>
+<text x="760" y="381" class="t">Your Google Drive</text>
+<text x="760" y="404" class="m">Only if you turn on sync</text>
+<text x="760" y="425">• Encrypted notes</text>
+<text x="760" y="446">• Encrypted encryption key</text>
+<text x="760" y="476" class="t">Google cannot read them</text>
+<path d="M648 432 L741 432" class="l" marker-end="url(#to)" marker-start="url(#to)"/>
+<text x="705" y="404" text-anchor="middle">Still</text>
+<text x="705" y="421" text-anchor="middle">encrypted</text>
+<text x="24" y="554" class="s">Who can see what</text>
+<text x="520" y="554" class="t" text-anchor="middle">You</text>
+<text x="680" y="554" class="t" text-anchor="middle">Google</text>
+<text x="860" y="554" class="t" text-anchor="middle">Developer of Kagero</text>
+<path d="M24 568H976" class="l r"/>
+<text x="24" y="591">Titles and text of notes</text>
+<text x="520" y="591" class="t" text-anchor="middle">Yes</text>
+<text x="680" y="591" class="m" text-anchor="middle">No</text>
+<text x="860" y="591" class="m" text-anchor="middle">No</text>
+<path d="M24 602H976" class="l r"/>
+<text x="24" y="625">Master password and recovery key</text>
+<text x="520" y="625" class="t" text-anchor="middle">Yes</text>
+<text x="680" y="625" class="m" text-anchor="middle">No</text>
+<text x="860" y="625" class="m" text-anchor="middle">No</text>
+<path d="M24 636H976" class="l r"/>
+<text x="24" y="659">Number, rough length and dates of notes (if synced)</text>
+<text x="520" y="659" class="t" text-anchor="middle">Yes</text>
+<text x="680" y="659" class="t" text-anchor="middle">Yes</text>
+<text x="860" y="659" class="m" text-anchor="middle">No</text>
+<path d="M24 670H976" class="l r"/>
+<rect x="24" y="690" width="952" height="92" class="x"/>
+<text x="44" y="718" class="t w">All of this holds only while the app you are given is the real one.</text>
+<text x="44" y="742">It does not hold if whoever serves the app (Cloudflare, the developer) is taken over, or if your device has malware.</text>
+<text x="44" y="764">Kagero has not been audited by a third party.</text>
+</svg>
