@@ -384,11 +384,11 @@ export const en = {
   '{0}が{1}に手紙を書くと、{2}と{3}が{4}を連れて、{5}に引っ越してきた。':
     'The {0} wrote to the {1}, and the {2} and the {3} took the {4} along and moved into the {5}.',
   別の文にする: 'Another sentence',
-  'ChatGPTで絵にして覚える（おすすめしません）': 'Picture it with ChatGPT (not recommended)',
-  '漏れるおそれがあるので、おすすめはしません。この文にはマスターパスワードの6語が全部入っていて、OpenAIに渡り、ChatGPTの履歴にも残ります。':
-    'We do not recommend this, because it could leak. The sentence holds all 6 words of your master password. It goes to OpenAI and stays in your ChatGPT history.',
-  'ただ、絵にすると覚えやすくなることがあります。分かったうえで試すなら、次の文をコピーして、ChatGPTに貼り付けてください。':
-    'Still, a picture can make it easier to remember. If you accept the risk, copy the text below and paste it into ChatGPT.',
+  '生成AIで絵にして覚える（おすすめしません）': 'Picture it with generative AI (not recommended)',
+  '漏れるおそれがあるので、おすすめはしません。この文にはマスターパスワードの6語が全部入っていて、生成AIを提供する会社に渡り、履歴にも残ることがあります。':
+    'We do not recommend this, because it could leak. The sentence holds all 6 words of your master password. It goes to the company that runs the AI and may stay in your history there.',
+  'ただ、絵にすると覚えやすくなることがあります。分かったうえで試すなら、次の文をコピーして、絵を作れる生成AIに貼り付けてください。':
+    'Still, a picture can make it easier to remember. If you accept the risk, copy the text below and paste it into an AI that makes pictures.',
   '以下の文をイメージ化して。それぞれの登場人物には名前をキャプションして。':
     'Turn the sentence below into a picture. Caption each character with its name.',
   '覚えるための文（マスターパスワードには入りません）':
