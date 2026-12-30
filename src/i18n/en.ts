@@ -384,6 +384,8 @@ export const en = {
   '{0}が{1}に手紙を書くと、{2}と{3}が{4}を連れて、{5}に引っ越してきた。':
     'The {0} wrote to the {1}, and the {2} and the {3} took the {4} along and moved into the {5}.',
   別の文にする: 'Another sentence',
+  '覚えるための文（マスターパスワードには入りません）':
+    'A sentence to remember it by (not part of the master password)',
   マスターパスワードの入力に戻る: 'Back to the master password',
   '別の端末で書いた内容です。見比べて、要らないほうをゴミ箱へ移してください。':
     'Written on another device. Compare the two and move the one you don’t need to the trash.',

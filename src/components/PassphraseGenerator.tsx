@@ -3,13 +3,14 @@ import { useCallback, useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useModalBackHandler } from '@/hooks/useModalBackHandler'
 import { getLanguage, type TextKey, t } from '@/i18n'
-import { generatePassphrase, type Passphrase, type PassphraseWord } from '@/lib/passphrase/generate'
+import { generatePassphrase, type Passphrase } from '@/lib/passphrase/generate'
 import { SCENES } from '@/lib/passphrase/scene'
 import { IconButton } from './IconButton'
+import { Scene } from './Scene'
 
 interface PassphraseGeneratorProps {
   /** 生成したパスフレーズをマスターパスワード欄に入れる */
-  onUse: (value: string) => void
+  onUse: (phrase: Passphrase, scene: TextKey) => void
   /** 値が増えるたびに生成（または再抽選）を実行する */
   trigger?: number
   /** 「使う」を押した後に出す案内 */
@@ -20,16 +21,6 @@ interface PassphraseGeneratorProps {
 
 /** 引き直しがこの回数を超えたら、選り好みしすぎない旨を出す */
 const REDRAW_WARNING_THRESHOLD = 5
-
-/** The words in a sentence, in bold. The rest of the sentence is not part of the master password */
-function Scene({ scene, words }: { scene: TextKey; words: PassphraseWord[] }) {
-  return t(scene, ...words.map((_, i) => `{${i}}`))
-    .split(/(\{\d\})/)
-    .map((part) => {
-      const word = /^\{\d\}$/.test(part) ? words[Number(part[1])] : null
-      return word ? <strong key={part}>{word.kana || word.romaji}</strong> : part
-    })
-}
 
 export function PassphraseGenerator({
   onUse,
@@ -201,7 +192,7 @@ export function PassphraseGenerator({
                   <button
                     type="button"
                     onClick={() => {
-                      onUse(phrase.value)
+                      onUse(phrase, SCENES[scene])
                       setUsed(true)
                       setPhrase(null)
                       setDraws(0)

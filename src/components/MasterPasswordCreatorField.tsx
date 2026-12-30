@@ -1,10 +1,12 @@
 import { useState } from 'react'
-import { t } from '@/i18n'
+import { type TextKey, t } from '@/i18n'
+import type { Passphrase } from '@/lib/passphrase/generate'
 import type { usePasswordStrength } from '@/lib/passwordStrength'
 import { cn } from '@/lib/utils'
 import { MasterPasswordGuideModal } from './MasterPasswordGuideModal'
 import { PassphraseGenerator } from './PassphraseGenerator'
 import { PasswordInput } from './PasswordInput'
+import { Scene } from './Scene'
 import { strengthBarClass, strengthTextClass } from './strengthStyle'
 
 interface MasterPasswordCreatorFieldProps {
@@ -35,7 +37,8 @@ export function MasterPasswordCreatorField({
   const [showPassword, setShowPassword] = useState(false)
   const [showPwGuide, setShowPwGuide] = useState(false)
   const [genTrigger, setGenTrigger] = useState(0)
-  const [drawn, setDrawn] = useState('')
+  // Only for as long as this screen is open. The sentence is never saved
+  const [drawn, setDrawn] = useState<{ phrase: Passphrase; scene: TextKey } | null>(null)
 
   return (
     <div className="space-y-4">
@@ -60,9 +63,9 @@ export function MasterPasswordCreatorField({
           prominent
           trigger={genTrigger}
           usedHint=""
-          onUse={(generated) => {
-            onChange(generated)
-            setDrawn(generated)
+          onUse={(phrase, scene) => {
+            onChange(phrase.value)
+            setDrawn({ phrase, scene })
             onWrittenDownChange(false)
             setShowPassword(true)
           }}
@@ -113,7 +116,7 @@ export function MasterPasswordCreatorField({
               <p className="text-sm text-[var(--kagero-warn)]">{t(strength.warning)}</p>
             )}
             {/* The meter knows no Japanese: it takes a sentence in Latin letters for random ones */}
-            {isPasswordValid && value !== drawn && (
+            {isPasswordValid && value !== drawn?.phrase.value && (
               <p className="text-sm text-[var(--kagero-text)]">
                 {t(
                   '自分で考えた文は、表示される強度より弱いことがあります。確実なのは「ランダムな単語で作る」です。'
@@ -131,9 +134,21 @@ export function MasterPasswordCreatorField({
               {t('書き写すマスターパスワード')}
             </p>
             {showPassword ? (
-              <code className="block [overflow-wrap:anywhere] font-mono text-sm font-semibold tracking-wide text-[var(--kagero-accent)]">
-                {value}
-              </code>
+              <>
+                <code className="block [overflow-wrap:anywhere] font-mono text-sm font-semibold tracking-wide text-[var(--kagero-accent)]">
+                  {value}
+                </code>
+                {drawn?.phrase.value === value && (
+                  <div className="mt-2 text-sm leading-relaxed">
+                    <p className="text-[var(--kagero-muted)]">
+                      {t('覚えるための文（マスターパスワードには入りません）')}
+                    </p>
+                    <p data-testid="written-scene" className="text-[var(--kagero-text)]">
+                      <Scene scene={drawn.scene} words={drawn.phrase.words} />
+                    </p>
+                  </div>
+                )}
+              </>
             ) : (
               <button
                 type="button"
