@@ -56,7 +56,7 @@ The developer counts how often Kagero is opened, how many devices use it, and ho
 
 ## Tested on
 
-- **Chrome on macOS:** tested with a real Google Drive: sync, getting notes on another device, and replacing the encryption key. Editing on two devices at the same time has only been covered by automated tests.
+- **Chrome on macOS:** tested with a real Google Drive: sync, and getting notes on another device. Replacing the encryption key was tested with the earlier screens; with the current ones it has not been tested while connected to Google Drive. Editing on two devices at the same time has only been covered by automated tests.
 - **iPhone and iPad:** **not tested on real devices**, because the developer does not have one. Adding to the Home Screen, the layout while the keyboard is open, and saving backup files are the most likely to misbehave.
 
 Whatever you use, keep an encrypted backup somewhere else. Reports in [Issues](https://github.com/indiepj/kagero-notes/issues) are welcome.
