@@ -368,9 +368,21 @@ export const en = {
   '{0}と{1}が、{2}の上に{3}を並べると、{4}から{5}が出てきた。':
     'The {0} and the {1} covered the {2} with the {3}, and out of the {4} came the {5}.',
   '{0}をかぶった{1}が、{2}と{3}をかついで、{4}に乗って{5}に会いに行った。':
-    'With the {0} on its head, the {1} picked up the {2} and the {3} and rode the {4} to visit the {5}.',
+    'Wearing the {0}, the {1} picked up the {2} and the {3} and rode the {4} to visit the {5}.',
   '{0}の中から{1}が出てきて、{2}を{3}に投げると、{4}が{5}を抱えて逃げた。':
     'Out of the {0} came the {1}. It threw the {2} at the {3}, and the {4} ran off with the {5}.',
+  '{0}が{1}のふりをして、{2}と{3}をだますと、{4}が{5}を差し出した。':
+    'The {0} dressed up as the {1} and fooled the {2} and the {3}, so the {4} handed over the {5}.',
+  '{0}と{1}が踊ると、{2}が空から降ってきて、{3}と{4}が{5}に隠れた。':
+    'While the {0} and the {1} danced, the {2} fell from the sky, and the {3} and the {4} hid in the {5}.',
+  '{0}を{1}で磨くと、{2}が光り、{3}と{4}が{5}に吸い込まれた。':
+    'Someone polished the {0} with the {1}. The {2} lit up, and the {3} and the {4} were sucked into the {5}.',
+  '{0}に{1}が生えて、{2}が{3}を植えると、{4}の木に{5}が実った。':
+    'The {0} sprouted the {1}, the {2} planted the {3}, and on the {4} tree grew the {5}.',
+  '{0}が{1}を追いかけて、{2}と{3}を飛び越え、{4}に落ちて{5}を見つけた。':
+    'The {0} chased the {1}, jumped over the {2} and the {3}, fell into the {4} and found the {5}.',
+  '{0}が{1}に手紙を書くと、{2}と{3}が{4}を連れて、{5}に引っ越してきた。':
+    'The {0} wrote to the {1}, and the {2} and the {3} took the {4} along and moved into the {5}.',
   別の文にする: 'Another sentence',
   マスターパスワードの入力に戻る: 'Back to the master password',
   '別の端末で書いた内容です。見比べて、要らないほうをゴミ箱へ移してください。':

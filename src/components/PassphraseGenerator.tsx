@@ -160,13 +160,18 @@ export function PassphraseGenerator({
                   >
                     <Scene scene={SCENES[scene]} words={phrase.words} />
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => setScene((n) => (n + 1) % SCENES.length)}
-                    className="kagero-hit kagero-link text-sm"
-                  >
-                    {t('別の文にする')}
-                  </button>
+                  <div className="flex items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setScene((n) => (n + 1) % SCENES.length)}
+                      className="kagero-hit kagero-link text-sm"
+                    >
+                      {t('別の文にする')}
+                    </button>
+                    <span className="text-xs tabular-nums text-[var(--kagero-muted)]">
+                      {scene + 1}/{SCENES.length}
+                    </span>
+                  </div>
                 </div>
 
                 <p className="text-sm leading-relaxed text-[var(--kagero-muted)]">
