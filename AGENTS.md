@@ -6,7 +6,7 @@ AI エージェントは、作業の最初にこのファイルを読む。
 ## プロジェクト
 - Kagero：端末内で暗号化する E2E 暗号化メモ帳の PWA。ソース公開（コードは PolyForm Noncommercial 1.0.0。「オープンソース」「OSS」とは書かない）。
 - 構成：Vite / React 19 / TypeScript / Tailwind v4 / Dexie / Web Crypto（AES-256-GCM）/ Argon2id / Google Drive appDataFolder 同期 / Cloudflare Pages Functions。
-- 作業は `main` から切ったブランチで行う。ローカルのフォルダ名は変えない。
+- 作業は `main` から切ったブランチで行う。
 - 人向けの案内は `README.md`、`CONTRIBUTING.md`、`SECURITY.md`。設計書は `docs/INDEX.md`。
 
 ## 絶対に守ること
