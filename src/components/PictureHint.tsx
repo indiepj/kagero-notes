@@ -34,7 +34,11 @@ export function PictureHint({ scene, words }: { scene: TextKey; words: Passphras
         </p>
         {/* The names in the picture are Japanese */}
         {getLanguage() === 'ja' && (
-          <figure className="space-y-1.5">
+          <figure className="overflow-hidden rounded-xl border border-[var(--kagero-text)] bg-[var(--kagero-surface)]">
+            <figcaption className="flex items-center gap-2.5 bg-[var(--kagero-text)] px-3 py-2 text-[var(--kagero-surface)]">
+              <span className="shrink-0 text-base font-semibold">{t('見本')}</span>
+              <span>{t('あなたの6語ではありません。')}</span>
+            </figcaption>
             <img
               src={example}
               width={900}
@@ -43,13 +47,18 @@ export function PictureHint({ scene, words }: { scene: TextKey; words: Passphras
               alt={t(
                 '生成AIで作った絵の例。よろいにやまどりが生え、ベルがおやこどんを植え、おりがみの木にいわが実っている。それぞれに、1から6までの番号と名前が付いている'
               )}
-              className="h-auto w-full rounded-xl border border-[var(--kagero-border)]"
+              className="h-auto w-full"
             />
-            <figcaption className="text-[var(--kagero-text)]">
-              {t(
-                '例：「よろいにやまどりが生えて、ベルがおやこどんを植えると、おりがみの木にいわが実った。」を絵にしたもの。この6語は誰でも見られるので、使わないでください。'
-              )}
-            </figcaption>
+            <div className="space-y-1 p-3 text-[var(--kagero-text)]">
+              <p>
+                {t(
+                  '「よろいにやまどりが生えて、ベルがおやこどんを植えると、おりがみの木にいわが実った。」を絵にしたものです。'
+                )}
+              </p>
+              <p className="font-semibold">
+                {t('見本の6語は誰でも見られるので、使わないでください。')}
+              </p>
+            </div>
           </figure>
         )}
         <p className="text-[var(--kagero-muted)]">
